@@ -1,0 +1,624 @@
+{
+ "version": "photo-labels-3",
+ "prompt": "a photo of {}, a type of food.",
+ "negative_prompt": "a photo of {}.",
+ "labels": [
+  {
+   "label": "scrambled eggs",
+   "mention": "eggs"
+  },
+  {
+   "label": "fried eggs",
+   "mention": "eggs"
+  },
+  {
+   "label": "boiled eggs",
+   "mention": "eggs"
+  },
+  {
+   "label": "omelet",
+   "mention": "omelet"
+  },
+  {
+   "label": "pancakes",
+   "mention": "pancakes"
+  },
+  {
+   "label": "waffles",
+   "mention": "waffles"
+  },
+  {
+   "label": "french toast",
+   "mention": "french toast"
+  },
+  {
+   "label": "bowl of cereal with milk",
+   "mention": "cereal"
+  },
+  {
+   "label": "oatmeal",
+   "mention": "oatmeal"
+  },
+  {
+   "label": "toast",
+   "mention": "toast"
+  },
+  {
+   "label": "bagel",
+   "mention": "bagel"
+  },
+  {
+   "label": "muffin",
+   "mention": "muffin"
+  },
+  {
+   "label": "donut",
+   "mention": "doughnut"
+  },
+  {
+   "label": "croissant",
+   "mention": "croissant"
+  },
+  {
+   "label": "bacon",
+   "mention": "bacon"
+  },
+  {
+   "label": "sausage",
+   "mention": "sausage"
+  },
+  {
+   "label": "yogurt",
+   "mention": "yogurt"
+  },
+  {
+   "label": "fruit salad",
+   "mention": "fruit salad"
+  },
+  {
+   "label": "banana",
+   "mention": "banana"
+  },
+  {
+   "label": "apple",
+   "mention": "apple"
+  },
+  {
+   "label": "orange",
+   "mention": "orange"
+  },
+  {
+   "label": "grapes",
+   "mention": "grapes"
+  },
+  {
+   "label": "strawberries",
+   "mention": "strawberries"
+  },
+  {
+   "label": "watermelon",
+   "mention": "watermelon"
+  },
+  {
+   "label": "green salad",
+   "mention": "lettuce salad"
+  },
+  {
+   "label": "broccoli",
+   "mention": "broccoli"
+  },
+  {
+   "label": "carrots",
+   "mention": "carrots"
+  },
+  {
+   "label": "corn",
+   "mention": "corn"
+  },
+  {
+   "label": "green beans",
+   "mention": "green beans"
+  },
+  {
+   "label": "peas",
+   "mention": "peas"
+  },
+  {
+   "label": "potatoes",
+   "mention": "potatoes"
+  },
+  {
+   "label": "mashed potatoes",
+   "mention": "mashed potatoes"
+  },
+  {
+   "label": "french fries",
+   "mention": "french fries"
+  },
+  {
+   "label": "baked potato",
+   "mention": "baked potato"
+  },
+  {
+   "label": "sweet potato",
+   "mention": "sweet potato"
+  },
+  {
+   "label": "white rice",
+   "mention": "rice"
+  },
+  {
+   "label": "fried rice",
+   "mention": "fried rice"
+  },
+  {
+   "label": "rice and beans",
+   "mention": "rice and beans"
+  },
+  {
+   "label": "beans",
+   "mention": "beans"
+  },
+  {
+   "label": "spaghetti with tomato sauce",
+   "mention": "spaghetti with tomato sauce"
+  },
+  {
+   "label": "macaroni and cheese",
+   "mention": "macaroni and cheese"
+  },
+  {
+   "label": "lasagna",
+   "mention": "lasagna"
+  },
+  {
+   "label": "noodles",
+   "mention": "noodles"
+  },
+  {
+   "label": "ramen noodle soup",
+   "mention": "ramen"
+  },
+  {
+   "label": "pizza",
+   "mention": "pizza"
+  },
+  {
+   "label": "hamburger",
+   "mention": "hamburger"
+  },
+  {
+   "label": "cheeseburger",
+   "mention": "cheeseburger"
+  },
+  {
+   "label": "hot dog",
+   "mention": "hot dog"
+  },
+  {
+   "label": "sandwich",
+   "mention": "sandwich"
+  },
+  {
+   "label": "peanut butter and jelly sandwich",
+   "mention": "peanut butter and jelly sandwich"
+  },
+  {
+   "label": "grilled cheese sandwich",
+   "mention": "grilled cheese sandwich"
+  },
+  {
+   "label": "sub sandwich",
+   "mention": "submarine sandwich"
+  },
+  {
+   "label": "burrito",
+   "mention": "burrito"
+  },
+  {
+   "label": "tacos",
+   "mention": "taco"
+  },
+  {
+   "label": "quesadilla",
+   "mention": "quesadilla"
+  },
+  {
+   "label": "nachos",
+   "mention": "nachos"
+  },
+  {
+   "label": "fried chicken",
+   "mention": "fried chicken"
+  },
+  {
+   "label": "grilled chicken breast",
+   "mention": "chicken breast"
+  },
+  {
+   "label": "chicken nuggets",
+   "mention": "chicken nuggets"
+  },
+  {
+   "label": "chicken wings",
+   "mention": "chicken wings"
+  },
+  {
+   "label": "steak",
+   "mention": "steak"
+  },
+  {
+   "label": "pork chop",
+   "mention": "pork chop"
+  },
+  {
+   "label": "ham",
+   "mention": "ham"
+  },
+  {
+   "label": "meatloaf",
+   "mention": "meatloaf"
+  },
+  {
+   "label": "meatballs",
+   "mention": "meatballs"
+  },
+  {
+   "label": "fish fillet",
+   "mention": "fish"
+  },
+  {
+   "label": "fried fish",
+   "mention": "fried fish"
+  },
+  {
+   "label": "shrimp",
+   "mention": "shrimp"
+  },
+  {
+   "label": "canned tuna",
+   "mention": "tuna"
+  },
+  {
+   "label": "salmon",
+   "mention": "salmon"
+  },
+  {
+   "label": "chili",
+   "mention": "chili con carne"
+  },
+  {
+   "label": "soup",
+   "mention": "soup"
+  },
+  {
+   "label": "chicken noodle soup",
+   "mention": "chicken noodle soup"
+  },
+  {
+   "label": "stew",
+   "mention": "beef stew"
+  },
+  {
+   "label": "curry",
+   "mention": "curry"
+  },
+  {
+   "label": "stir fry vegetables",
+   "mention": "stir fry"
+  },
+  {
+   "label": "sushi",
+   "mention": "sushi"
+  },
+  {
+   "label": "dumplings",
+   "mention": "dumplings"
+  },
+  {
+   "label": "egg rolls",
+   "mention": "egg roll"
+  },
+  {
+   "label": "tortilla chips",
+   "mention": "tortilla chips"
+  },
+  {
+   "label": "potato chips",
+   "mention": "potato chips"
+  },
+  {
+   "label": "crackers",
+   "mention": "crackers"
+  },
+  {
+   "label": "popcorn",
+   "mention": "popcorn"
+  },
+  {
+   "label": "pretzels",
+   "mention": "pretzels"
+  },
+  {
+   "label": "nuts",
+   "mention": "nuts"
+  },
+  {
+   "label": "cookies",
+   "mention": "cookies"
+  },
+  {
+   "label": "cake",
+   "mention": "cake"
+  },
+  {
+   "label": "pie",
+   "mention": "pie"
+  },
+  {
+   "label": "ice cream",
+   "mention": "ice cream"
+  },
+  {
+   "label": "candy",
+   "mention": "candy"
+  },
+  {
+   "label": "chocolate bar",
+   "mention": "chocolate candy"
+  },
+  {
+   "label": "brownie",
+   "mention": "brownie"
+  },
+  {
+   "label": "cheese",
+   "mention": "cheese"
+  },
+  {
+   "label": "glass of milk",
+   "mention": "milk"
+  },
+  {
+   "label": "orange juice",
+   "mention": "orange juice"
+  },
+  {
+   "label": "soda",
+   "mention": "soda"
+  },
+  {
+   "label": "coffee",
+   "mention": "coffee"
+  },
+  {
+   "label": "tea",
+   "mention": "tea"
+  },
+  {
+   "label": "water",
+   "mention": "water"
+  },
+  {
+   "label": "energy drink",
+   "mention": "energy drink"
+  },
+  {
+   "label": "smoothie",
+   "mention": "smoothie"
+  },
+  {
+   "label": "bread",
+   "mention": "bread"
+  },
+  {
+   "label": "tortillas",
+   "mention": "tortilla"
+  },
+  {
+   "label": "biscuits",
+   "mention": "biscuit"
+  },
+  {
+   "label": "cornbread",
+   "mention": "cornbread"
+  },
+  {
+   "label": "corn dog",
+   "mention": "corn dog"
+  },
+  {
+   "label": "canned vegetables",
+   "mention": "canned vegetables"
+  },
+  {
+   "label": "canned fruit",
+   "mention": "canned fruit"
+  },
+  {
+   "label": "peanut butter",
+   "mention": "peanut butter"
+  },
+  {
+   "label": "granola bar",
+   "mention": "granola bar"
+  },
+  {
+   "label": "a can of peas",
+   "mention": "canned peas"
+  },
+  {
+   "label": "a can of green beans",
+   "mention": "green beans"
+  },
+  {
+   "label": "a can of corn",
+   "mention": "corn"
+  },
+  {
+   "label": "a can of mixed vegetables",
+   "mention": "canned vegetables"
+  },
+  {
+   "label": "a can of carrots",
+   "mention": "carrots"
+  },
+  {
+   "label": "a can of tomatoes",
+   "mention": "tomatoes"
+  },
+  {
+   "label": "a can of beans",
+   "mention": "beans"
+  },
+  {
+   "label": "a can of black beans",
+   "mention": "black beans"
+  },
+  {
+   "label": "a can of chili",
+   "mention": "chili con carne"
+  },
+  {
+   "label": "a can of soup",
+   "mention": "soup"
+  },
+  {
+   "label": "a can of cream of mushroom soup",
+   "mention": "cream of mushroom soup"
+  },
+  {
+   "label": "a can of chicken noodle soup",
+   "mention": "chicken noodle soup"
+  },
+  {
+   "label": "a can of tomato soup",
+   "mention": "tomato soup"
+  },
+  {
+   "label": "a can of tuna",
+   "mention": "tuna"
+  },
+  {
+   "label": "a can of chicken",
+   "mention": "canned chicken"
+  },
+  {
+   "label": "a can of salmon",
+   "mention": "salmon"
+  },
+  {
+   "label": "a can of fruit",
+   "mention": "canned fruit"
+  },
+  {
+   "label": "a can of peaches",
+   "mention": "peaches"
+  },
+  {
+   "label": "a can of pineapple",
+   "mention": "pineapple"
+  },
+  {
+   "label": "a can of evaporated milk",
+   "mention": "evaporated milk"
+  },
+  {
+   "label": "a box of macaroni and cheese",
+   "mention": "macaroni and cheese"
+  },
+  {
+   "label": "a box of pasta",
+   "mention": "pasta"
+  },
+  {
+   "label": "a box of cereal",
+   "mention": "cereal"
+  },
+  {
+   "label": "a box of crackers",
+   "mention": "crackers"
+  },
+  {
+   "label": "a box of rice",
+   "mention": "rice"
+  },
+  {
+   "label": "a bag of rice",
+   "mention": "rice"
+  },
+  {
+   "label": "a bag of dry beans",
+   "mention": "dry beans"
+  },
+  {
+   "label": "a jar of peanut butter",
+   "mention": "peanut butter"
+  },
+  {
+   "label": "a jar of pasta sauce",
+   "mention": "spaghetti sauce"
+  },
+  {
+   "label": "a carton of milk",
+   "mention": "milk"
+  },
+  {
+   "label": "a carton of eggs",
+   "mention": "eggs"
+  },
+  {
+   "label": "a loaf of bread",
+   "mention": "bread"
+  },
+  {
+   "label": "a box of oatmeal",
+   "mention": "oatmeal"
+  },
+  {
+   "label": "a bottle of juice",
+   "mention": "juice"
+  },
+  {
+   "label": "a can of soda",
+   "mention": "soda"
+  },
+  {
+   "label": "a bag of potatoes",
+   "mention": "potatoes"
+  },
+  {
+   "label": "a bag of apples",
+   "mention": "apple"
+  }
+ ],
+ "negatives": [
+  "a person",
+  "a selfie",
+  "an empty plate",
+  "a table",
+  "a room",
+  "a screenshot with text",
+  "a document",
+  "a hand",
+  "a cat",
+  "a dog",
+  "an animal",
+  "a pet",
+  "a plant",
+  "a flower",
+  "a landscape",
+  "a car",
+  "a street",
+  "a building",
+  "a toy",
+  "furniture",
+  "a metal shelf",
+  "a plastic bag",
+  "a printed recipe card",
+  "a paper with text",
+  "a logo",
+  "a wall",
+  "a shopping bag"
+ ]
+}

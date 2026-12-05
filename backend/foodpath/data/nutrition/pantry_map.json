@@ -1,0 +1,710 @@
+{
+  "version": "pantry-map-2026-11-08",
+  "status": "draft: FoodPath-curated, to be checked with partner pantries (what they actually stock and call things)",
+  "about": "Typical food-pantry categories mapped to USDA WWEIA food categories (and FNDDS description keywords that pick the pantry form: canned, dried, raw ...). The foods in each category give its nutrient profile, from which the guide decides 'take' / 'take, pick the right version' / 'go easy'. Attributes describe the category for the living-situation constraints. Curated example foods per category are matched to FNDDS foods so their versions and tags are real; when a category has examples, its stats come from those plain foods (FNDDS describes foods as eaten, often prepared with salt or fat).",
+  "attributes": {
+    "needs_cooking": "has to be cooked or needs hot water",
+    "perishable": "needs a fridge (or spoils within a day or two without one)",
+    "needs_can_opener": "usually in cans that need an opener",
+    "heavy": "heavy or bulky to carry",
+    "hard_texture": "hard to chew",
+    "meat": "meat, poultry or fish",
+    "animal": "from animals (meat, fish, dairy, eggs)"
+  },
+  "categories": [
+    {
+      "id": "canned_beans",
+      "label": "Canned beans",
+      "wweia": [
+        2802
+      ],
+      "include": "canned",
+      "attrs": [
+        "needs_can_opener",
+        "heavy"
+      ],
+      "staple": 1,
+      "why": "protein and fiber, ready to eat from the can",
+      "examples": [
+        {
+          "name": "Black beans",
+          "match": "black"
+        },
+        {
+          "name": "Kidney beans",
+          "match": "kidney"
+        },
+        {
+          "name": "Chickpeas",
+          "match": "chickpea"
+        },
+        {
+          "name": "Pinto beans",
+          "match": "pinto"
+        }
+      ]
+    },
+    {
+      "id": "canned_fish_chicken",
+      "label": "Canned tuna, salmon or chicken",
+      "wweia": [
+        2402,
+        2202,
+        2206
+      ],
+      "include": "canned",
+      "attrs": [
+        "needs_can_opener",
+        "meat",
+        "animal"
+      ],
+      "staple": 1,
+      "why": "protein that keeps without a fridge until opened",
+      "examples": [
+        {
+          "name": "Tuna",
+          "match": "tuna"
+        },
+        {
+          "name": "Salmon",
+          "match": "salmon"
+        },
+        {
+          "name": "Sardines",
+          "match": "sardine"
+        },
+        {
+          "name": "Chicken",
+          "match": "chicken"
+        }
+      ]
+    },
+    {
+      "id": "peanut_butter",
+      "label": "Peanut butter",
+      "wweia": [
+        2804
+      ],
+      "include": "peanut butter",
+      "attrs": [],
+      "staple": 1,
+      "why": "protein and energy, no cooking, keeps for weeks",
+      "examples": [
+        {
+          "name": "Peanut butter",
+          "match": "^peanut butter($|, (reduced|low))"
+        }
+      ]
+    },
+    {
+      "id": "nuts_seeds",
+      "label": "Nuts and seeds",
+      "wweia": [
+        2804
+      ],
+      "exclude": "butter",
+      "attrs": [
+        "hard_texture"
+      ],
+      "staple": 3,
+      "why": "protein and healthy fats, light to carry",
+      "examples": [
+        {
+          "name": "Peanuts",
+          "match": "^peanuts"
+        },
+        {
+          "name": "Almonds",
+          "match": "almond"
+        },
+        {
+          "name": "Sunflower seeds",
+          "match": "sunflower"
+        }
+      ]
+    },
+    {
+      "id": "canned_vegetables",
+      "label": "Canned vegetables",
+      "wweia": [
+        6402,
+        6404,
+        6406,
+        6407,
+        6408,
+        6409,
+        6411,
+        6412,
+        6413,
+        6416,
+        6418,
+        6420
+      ],
+      "include": "canned",
+      "attrs": [
+        "needs_can_opener",
+        "heavy"
+      ],
+      "staple": 1,
+      "why": "vegetables that keep for months",
+      "examples": [
+        {
+          "name": "Green beans",
+          "match": "green beans|beans, string"
+        },
+        {
+          "name": "Corn",
+          "match": "^corn"
+        },
+        {
+          "name": "Peas",
+          "match": "peas"
+        },
+        {
+          "name": "Carrots",
+          "match": "carrot"
+        },
+        {
+          "name": "Tomatoes",
+          "match": "^tomato"
+        }
+      ]
+    },
+    {
+      "id": "canned_fruit",
+      "label": "Canned fruit",
+      "wweia": [
+        6002,
+        6008,
+        6010,
+        6011,
+        6012,
+        6018,
+        6020,
+        6022
+      ],
+      "include": "canned",
+      "attrs": [
+        "needs_can_opener",
+        "heavy"
+      ],
+      "staple": 2,
+      "why": "fruit that keeps for months",
+      "examples": [
+        {
+          "name": "Peaches",
+          "match": "peach"
+        },
+        {
+          "name": "Pears",
+          "match": "pear"
+        },
+        {
+          "name": "Pineapple",
+          "match": "pineapple"
+        },
+        {
+          "name": "Fruit cocktail",
+          "match": "fruit cocktail|mixed fruit"
+        }
+      ]
+    },
+    {
+      "id": "fresh_fruit",
+      "label": "Fresh fruit (apples, bananas, oranges)",
+      "wweia": [
+        6002,
+        6004,
+        6006,
+        6012,
+        6020
+      ],
+      "include": "raw|nfs",
+      "exclude": "canned|juice|dried|cooked|baked|fried",
+      "attrs": [],
+      "staple": 2,
+      "why": "ready to eat; apples, bananas and oranges keep a few days without a fridge",
+      "examples": [
+        {
+          "name": "Apples",
+          "match": "^apple, raw"
+        },
+        {
+          "name": "Bananas",
+          "match": "^banana, raw"
+        },
+        {
+          "name": "Oranges",
+          "match": "^orange, raw"
+        }
+      ]
+    },
+    {
+      "id": "fresh_vegetables",
+      "label": "Fresh vegetables",
+      "wweia": [
+        6402,
+        6404,
+        6406,
+        6407,
+        6408,
+        6409,
+        6410,
+        6411,
+        6413,
+        6414
+      ],
+      "include": "raw",
+      "exclude": "canned",
+      "attrs": [
+        "perishable"
+      ],
+      "staple": 2,
+      "why": "vitamins and fiber",
+      "examples": [
+        {
+          "name": "Carrots",
+          "match": "^carrots, raw"
+        },
+        {
+          "name": "Onions",
+          "match": "^onions, raw"
+        },
+        {
+          "name": "Tomatoes",
+          "match": "^tomatoes, raw"
+        },
+        {
+          "name": "Cabbage",
+          "match": "^cabbage"
+        }
+      ]
+    },
+    {
+      "id": "dried_fruit",
+      "label": "Dried fruit and raisins",
+      "wweia": [
+        6016
+      ],
+      "exclude": "cooked",
+      "attrs": [],
+      "staple": 3,
+      "why": "light, keeps for weeks, no cooking",
+      "examples": [
+        {
+          "name": "Raisins",
+          "match": "^raisins"
+        },
+        {
+          "name": "Dried cranberries",
+          "match": "cranberr"
+        },
+        {
+          "name": "Prunes",
+          "match": "^prune"
+        }
+      ]
+    },
+    {
+      "id": "canned_soup",
+      "label": "Canned soup or chili",
+      "wweia": [
+        3802,
+        2802
+      ],
+      "include": "soup, canned|canned, prepared|ready-to-serve|chili",
+      "attrs": [
+        "needs_can_opener",
+        "heavy"
+      ],
+      "staple": 2,
+      "why": "a whole meal in a can",
+      "examples": [
+        {
+          "name": "Chicken noodle soup",
+          "match": "chicken.*noodle"
+        },
+        {
+          "name": "Vegetable soup",
+          "match": "vegetable"
+        },
+        {
+          "name": "Tomato soup",
+          "match": "tomato"
+        },
+        {
+          "name": "Chili",
+          "match": "chili"
+        }
+      ]
+    },
+    {
+      "id": "cereal",
+      "label": "Breakfast cereal",
+      "wweia": [
+        4602,
+        4604
+      ],
+      "attrs": [],
+      "staple": 2,
+      "why": "no cooking needed",
+      "examples": [
+        {
+          "name": "Corn flakes",
+          "match": "corn flakes"
+        },
+        {
+          "name": "Oat cereal",
+          "match": "cheerios|oat"
+        },
+        {
+          "name": "Bran flakes",
+          "match": "bran"
+        }
+      ]
+    },
+    {
+      "id": "oatmeal",
+      "label": "Oatmeal",
+      "wweia": [
+        4802
+      ],
+      "attrs": [
+        "needs_cooking"
+      ],
+      "staple": 2,
+      "why": "filling and cheap; needs hot water",
+      "examples": [
+        {
+          "name": "Oatmeal",
+          "match": "oatmeal"
+        }
+      ]
+    },
+    {
+      "id": "rice_grains",
+      "label": "Rice and grains",
+      "wweia": [
+        4002
+      ],
+      "attrs": [
+        "needs_cooking",
+        "heavy"
+      ],
+      "staple": 1,
+      "why": "a filling base for many meals",
+      "examples": [
+        {
+          "name": "White rice",
+          "match": "rice, white"
+        },
+        {
+          "name": "Brown rice",
+          "match": "brown"
+        }
+      ]
+    },
+    {
+      "id": "pasta",
+      "label": "Pasta and noodles",
+      "wweia": [
+        4004
+      ],
+      "include": "pasta|noodle|macaroni|spaghetti|couscous",
+      "attrs": [
+        "needs_cooking"
+      ],
+      "staple": 1,
+      "why": "a filling base for many meals",
+      "examples": [
+        {
+          "name": "Pasta",
+          "match": "^pasta"
+        },
+        {
+          "name": "Noodles",
+          "match": "^noodles"
+        }
+      ]
+    },
+    {
+      "id": "dry_beans",
+      "label": "Dry beans and lentils",
+      "wweia": [
+        2802
+      ],
+      "include": "from dried|dry, cooked|lentil",
+      "attrs": [
+        "needs_cooking",
+        "heavy"
+      ],
+      "staple": 2,
+      "why": "cheap protein and fiber, but they need long cooking",
+      "examples": [
+        {
+          "name": "Pinto beans",
+          "match": "pinto"
+        },
+        {
+          "name": "Black beans",
+          "match": "black"
+        },
+        {
+          "name": "Lentils",
+          "match": "lentil"
+        }
+      ]
+    },
+    {
+      "id": "bread",
+      "label": "Bread and tortillas",
+      "wweia": [
+        4202,
+        4204,
+        4208
+      ],
+      "exclude": "toasted|french toast|garlic",
+      "attrs": [],
+      "staple": 1,
+      "why": "ready to eat",
+      "examples": [
+        {
+          "name": "Whole-wheat bread",
+          "match": "whole wheat"
+        },
+        {
+          "name": "White bread",
+          "match": "bread, white"
+        },
+        {
+          "name": "Tortillas",
+          "match": "tortilla"
+        }
+      ]
+    },
+    {
+      "id": "crackers",
+      "label": "Crackers",
+      "wweia": [
+        5202,
+        5204
+      ],
+      "attrs": [],
+      "staple": 3,
+      "why": "light, keeps for weeks",
+      "examples": [
+        {
+          "name": "Saltines",
+          "match": "saltine"
+        },
+        {
+          "name": "Whole-grain crackers",
+          "match": "whole"
+        },
+        {
+          "name": "Rice cakes",
+          "match": "rice cake"
+        }
+      ]
+    },
+    {
+      "id": "milk",
+      "label": "Milk",
+      "wweia": [
+        1002,
+        1004,
+        1006,
+        1008
+      ],
+      "exclude": "evaporated|dry|powder",
+      "attrs": [
+        "perishable",
+        "animal"
+      ],
+      "staple": 2,
+      "why": "protein and calcium",
+      "examples": [
+        {
+          "name": "Low-fat milk",
+          "match": "low fat|1%"
+        },
+        {
+          "name": "Fat-free milk",
+          "match": "fat free|skim"
+        }
+      ]
+    },
+    {
+      "id": "shelf_stable_milk",
+      "label": "Shelf-stable or plant milk",
+      "wweia": [
+        1404,
+        1002,
+        1004,
+        1006,
+        1008
+      ],
+      "include": "soy milk|almond|evaporated|dry|powder",
+      "attrs": [],
+      "staple": 3,
+      "why": "calcium and protein without a fridge (until opened)",
+      "examples": [
+        {
+          "name": "Soy milk",
+          "match": "^soy milk"
+        },
+        {
+          "name": "Almond milk",
+          "match": "almond"
+        },
+        {
+          "name": "Evaporated milk",
+          "match": "evaporated"
+        }
+      ]
+    },
+    {
+      "id": "cheese_yogurt",
+      "label": "Cheese and yogurt",
+      "wweia": [
+        1602,
+        1604,
+        1820,
+        1822
+      ],
+      "attrs": [
+        "perishable",
+        "animal"
+      ],
+      "staple": 3,
+      "why": "protein and calcium",
+      "examples": [
+        {
+          "name": "Yogurt",
+          "match": "yogurt"
+        },
+        {
+          "name": "Cheese",
+          "match": "^cheese"
+        },
+        {
+          "name": "Cottage cheese",
+          "match": "cottage"
+        }
+      ]
+    },
+    {
+      "id": "eggs",
+      "label": "Eggs",
+      "wweia": [
+        2502
+      ],
+      "include": "^egg, whole|^egg, white|^egg white",
+      "attrs": [
+        "perishable",
+        "needs_cooking",
+        "animal"
+      ],
+      "staple": 2,
+      "why": "cheap protein",
+      "examples": [
+        {
+          "name": "Eggs",
+          "match": "^egg, whole"
+        }
+      ]
+    },
+    {
+      "id": "fresh_meat",
+      "label": "Fresh or frozen meat and chicken",
+      "wweia": [
+        2002,
+        2004,
+        2006,
+        2202,
+        2206
+      ],
+      "exclude": "canned",
+      "attrs": [
+        "perishable",
+        "needs_cooking",
+        "meat",
+        "animal"
+      ],
+      "staple": 2,
+      "why": "protein",
+      "examples": [
+        {
+          "name": "Chicken",
+          "match": "^chicken"
+        },
+        {
+          "name": "Ground beef",
+          "match": "ground beef|beef, ground"
+        },
+        {
+          "name": "Turkey",
+          "match": "^turkey"
+        }
+      ]
+    },
+    {
+      "id": "juice",
+      "label": "100% juice",
+      "wweia": [
+        7002,
+        7004,
+        7006,
+        7008
+      ],
+      "attrs": [
+        "heavy"
+      ],
+      "staple": 4,
+      "why": "vitamin C",
+      "examples": [
+        {
+          "name": "Orange juice",
+          "match": "^orange juice"
+        },
+        {
+          "name": "Apple juice",
+          "match": "^apple juice"
+        },
+        {
+          "name": "Tomato juice",
+          "match": "tomato"
+        }
+      ]
+    },
+    {
+      "id": "snacks_sweets",
+      "label": "Chips, cookies and candy",
+      "wweia": [
+        5002,
+        5004,
+        5008,
+        5504,
+        5702,
+        5704
+      ],
+      "attrs": [],
+      "staple": 5,
+      "why": "quick energy"
+    },
+    {
+      "id": "sweet_drinks",
+      "label": "Soda and fruit drinks",
+      "wweia": [
+        7202,
+        7204,
+        7206
+      ],
+      "attrs": [
+        "heavy"
+      ],
+      "staple": 5,
+      "why": "drinks"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+ "generator": "evaluation/personas/generate.py",
+ "seed": 1,
+ "n": 40,
+ "visit_date": "2026-12-08",
+ "sites_version": "in211-in-20261127-geo",
+ "strata": [
+  "senior_no_car",
+  "family_bus",
+  "veteran_bus",
+  "no_documents",
+  "pregnant_walk",
+  "rural_driver",
+  "hot_meal",
+  "anyone"
+ ],
+ "fixed": {
+  "time_of_day": "any time on the visit date",
+  "max_minutes": 40,
+  "why": "the same as FoodPath's defaults, for every system"
+ }
+}

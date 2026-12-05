@@ -1,0 +1,397 @@
+{
+  "version": "health-rules-2026-11-08",
+  "status": "draft: needs review by a registered dietitian before real users see condition-specific guidance",
+  "per": "100 g",
+  "thresholds_source": "NGQA (Zhang et al., ACL 2025) Table 4, as used to tag GLEN-Bench final_food_list.csv (recomputing gives 100% agreement): low = value <= low, high = value > high, per 100 g. These are EU/Codex-style per-100 g cut-offs, not US FDA per-serving label claims.",
+  "thresholds": {
+    "calorie": {
+      "unit": "kcal",
+      "low": 40,
+      "high": 225
+    },
+    "protein": {
+      "unit": "g",
+      "low": 10,
+      "high": 15
+    },
+    "carb": {
+      "unit": "g",
+      "low": 55,
+      "high": 75
+    },
+    "sugar": {
+      "unit": "g",
+      "low": 5,
+      "high": 22.5
+    },
+    "fiber": {
+      "unit": "g",
+      "low": 3,
+      "high": 6
+    },
+    "saturated_fat": {
+      "unit": "g",
+      "low": 1.5,
+      "high": 5
+    },
+    "cholesterol": {
+      "unit": "mg",
+      "low": 20,
+      "high": 40
+    },
+    "sodium": {
+      "unit": "mg",
+      "low": 120,
+      "high": 200
+    },
+    "potassium": {
+      "unit": "mg",
+      "low": 0,
+      "high": 525
+    },
+    "phosphorus": {
+      "unit": "mg",
+      "low": 0,
+      "high": 105
+    },
+    "iron": {
+      "unit": "mg",
+      "low": 0,
+      "high": 3.3
+    },
+    "calcium": {
+      "unit": "mg",
+      "low": 0,
+      "high": 150
+    },
+    "folic_acid": {
+      "unit": "ug",
+      "low": 0,
+      "high": 60
+    },
+    "vitamin_c": {
+      "unit": "mg",
+      "low": 0,
+      "high": 15
+    },
+    "vitamin_d": {
+      "unit": "ug",
+      "low": 0,
+      "high": 2.25
+    },
+    "vitamin_b12": {
+      "unit": "ug",
+      "low": 0,
+      "high": 0.36
+    }
+  },
+  "unusable_tags": [
+    "low_potassium",
+    "low_phosphorus",
+    "low_iron",
+    "low_calcium",
+    "low_folic_acid",
+    "low_vitamin_c",
+    "low_vitamin_d",
+    "low_vitamin_b12"
+  ],
+  "unusable_tags_reason": "their low threshold is 0, so 'low' only means 'contains none'",
+  "conditions": {
+    "hypertension": {
+      "label": "High blood pressure",
+      "aliases": [
+        "hypertension",
+        "high blood pressure",
+        "blood pressure",
+        "htn"
+      ],
+      "prefer": [
+        "low_sodium"
+      ],
+      "limit": [
+        "high_sodium"
+      ],
+      "source": "GLEN-Bench condition map (hypertension -> low_sodium); AHA sodium guidance cited by NGQA",
+      "tips": [
+        "Rinse canned beans and vegetables under water to wash off some of the salt.",
+        "If you see cans marked \"low sodium\" or \"no salt added\", take those."
+      ],
+      "meal_tips": [
+        "Skip extra salt and salty sauces, and go easy on soup broth."
+      ]
+    },
+    "diabetes": {
+      "label": "Diabetes",
+      "aliases": [
+        "diabetes",
+        "diabetic",
+        "type 2 diabetes",
+        "type 1 diabetes",
+        "t2d",
+        "prediabetes",
+        "high blood sugar"
+      ],
+      "prefer": [
+        "low_sugar",
+        "low_carb"
+      ],
+      "limit": [
+        "high_sugar"
+      ],
+      "source": "GLEN-Bench condition map (diabetes -> low_sugar, low_carb)",
+      "tips": [
+        "Take fruit packed in juice or water rather than in syrup.",
+        "Water or unsweetened drinks are better than soda or fruit drinks."
+      ],
+      "meal_tips": [
+        "Choose water or unsweetened drinks.",
+        "Fill half your plate with vegetables if they're offered."
+      ],
+      "go_easy_categories": {
+        "juice": "juice raises blood sugar quickly, even 100% juice",
+        "dried_fruit": "dried fruit has a lot of sugar in a small amount"
+      },
+      "go_easy_source": "FoodPath rule (common diabetes diet guidance): the per-100 g thresholds let juice and dried fruit pass; needs dietitian review"
+    },
+    "obesity": {
+      "label": "Weight management",
+      "aliases": [
+        "obesity",
+        "overweight",
+        "weight loss",
+        "lose weight"
+      ],
+      "prefer": [
+        "low_calorie"
+      ],
+      "limit": [
+        "high_calorie"
+      ],
+      "source": "GLEN-Bench condition map (obesity -> low_calorie)",
+      "tips": []
+    },
+    "dyslipidemia": {
+      "label": "High cholesterol",
+      "aliases": [
+        "high cholesterol",
+        "cholesterol",
+        "dyslipidemia",
+        "hyperlipidemia",
+        "heart disease"
+      ],
+      "prefer": [
+        "low_saturated_fat"
+      ],
+      "limit": [
+        "high_saturated_fat"
+      ],
+      "source": "GLEN-Bench condition map (dyslipidemia -> low_saturated_fat)",
+      "tips": [],
+      "meal_tips": [
+        "Choose baked or grilled over fried if there's a choice."
+      ]
+    },
+    "anemia": {
+      "label": "Anemia",
+      "aliases": [
+        "anemia",
+        "anaemia",
+        "low iron",
+        "iron deficiency"
+      ],
+      "prefer": [
+        "high_iron"
+      ],
+      "limit": [],
+      "source": "GLEN-Bench condition map (anemia -> high_iron)",
+      "tips": []
+    },
+    "liver_disease": {
+      "label": "Liver disease",
+      "aliases": [
+        "liver disease",
+        "cirrhosis",
+        "fatty liver",
+        "hepatitis"
+      ],
+      "prefer": [
+        "low_sodium"
+      ],
+      "limit": [
+        "high_sodium"
+      ],
+      "source": "GLEN-Bench condition map (liver_disease -> low_sodium)",
+      "tips": [],
+      "meal_tips": [
+        "Skip extra salt and salty sauces."
+      ]
+    },
+    "ckd": {
+      "label": "Kidney disease",
+      "aliases": [
+        "kidney disease",
+        "ckd",
+        "chronic kidney disease",
+        "renal",
+        "dialysis",
+        "kidney"
+      ],
+      "prefer": [
+        "low_sodium"
+      ],
+      "limit": [
+        "high_sodium"
+      ],
+      "care_team": true,
+      "source": "FoodPath override of GLEN-Bench (ckd -> low_protein)",
+      "override_reason": "protein needs in kidney disease depend on the stage and are higher on dialysis; steering everyone to low-protein food could harm some people. Only salt is steered; the guide tells the person to follow their kidney care team.",
+      "tips": [
+        "Kidney diets differ from person to person. Follow what your kidney doctor or dietitian told you about protein, potassium and phosphorus."
+      ],
+      "meal_tips": [
+        "Skip extra salt and salty sauces."
+      ]
+    }
+  },
+  "diets": {
+    "low_sodium": {
+      "label": "Low salt",
+      "aliases": [
+        "low sodium",
+        "low salt",
+        "low-sodium",
+        "low-salt",
+        "no salt"
+      ],
+      "prefer": [
+        "low_sodium"
+      ],
+      "limit": [
+        "high_sodium"
+      ],
+      "source": "GLEN-Bench (Low salt/Low sodium diet -> low_sodium)"
+    },
+    "low_sugar": {
+      "label": "Low sugar",
+      "aliases": [
+        "low sugar",
+        "sugar free",
+        "no sugar",
+        "low-sugar"
+      ],
+      "prefer": [
+        "low_sugar"
+      ],
+      "limit": [
+        "high_sugar"
+      ],
+      "source": "GLEN-Bench (Sugar free/Low sugar diet -> low_sugar)"
+    },
+    "low_calorie": {
+      "label": "Low calorie",
+      "aliases": [
+        "low calorie",
+        "low-calorie",
+        "diet"
+      ],
+      "prefer": [
+        "low_calorie"
+      ],
+      "limit": [
+        "high_calorie"
+      ],
+      "source": "GLEN-Bench (Weight loss/Low calorie diet -> low_calorie)"
+    },
+    "low_fat": {
+      "label": "Low fat",
+      "aliases": [
+        "low fat",
+        "low-fat",
+        "low cholesterol"
+      ],
+      "prefer": [
+        "low_cholesterol",
+        "low_saturated_fat"
+      ],
+      "limit": [
+        "high_saturated_fat",
+        "high_cholesterol"
+      ],
+      "source": "GLEN-Bench (Low fat/Low cholesterol diet -> low_cholesterol, low_saturated_fat)"
+    },
+    "low_carb": {
+      "label": "Low carb",
+      "aliases": [
+        "low carb",
+        "low-carb",
+        "keto",
+        "low carbohydrate"
+      ],
+      "prefer": [
+        "low_carb"
+      ],
+      "limit": [
+        "high_carb"
+      ],
+      "source": "GLEN-Bench (Low carbohydrate diet -> low_carb)"
+    },
+    "high_protein": {
+      "label": "High protein",
+      "aliases": [
+        "high protein",
+        "high-protein",
+        "more protein",
+        "muscle"
+      ],
+      "prefer": [
+        "high_protein"
+      ],
+      "limit": [],
+      "source": "GLEN-Bench (High protein diet -> high_protein)"
+    },
+    "weight_gain": {
+      "label": "Weight gain",
+      "aliases": [
+        "weight gain",
+        "gain weight",
+        "underweight"
+      ],
+      "prefer": [
+        "high_calorie",
+        "high_protein"
+      ],
+      "limit": [],
+      "source": "GLEN-Bench (Weight gain/Muscle building diet -> high_calorie, high_protein)"
+    },
+    "vegetarian": {
+      "label": "Vegetarian",
+      "aliases": [
+        "vegetarian",
+        "no meat"
+      ],
+      "exclude_attrs": [
+        "meat"
+      ],
+      "source": "FoodPath (category attribute)"
+    },
+    "vegan": {
+      "label": "Vegan",
+      "aliases": [
+        "vegan",
+        "plant based",
+        "plant-based"
+      ],
+      "exclude_attrs": [
+        "meat",
+        "animal"
+      ],
+      "source": "FoodPath (category attribute)"
+    }
+  },
+  "not_supported": {
+    "hyperuricemia": "GLEN maps gout to low_purine, but the food table has no purine data",
+    "depression": "GLEN maps it to high_folate_acid; too weak to show people as food guidance",
+    "sleep_disorder": "GLEN maps it to high_vitamin_d; too weak to show people as food guidance",
+    "allergy": "the food table has no allergen data: the guide always says to check labels and ask staff"
+  }
+}

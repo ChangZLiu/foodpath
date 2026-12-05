@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv*/
+# Node / builds
+node_modules/
+dist/
+dev-dist/
+*.tsbuildinfo
+test-results/
+playwright-report/
+frontend/ios/
+frontend/android/
+# local env overrides and credentials
+.env.local
+.env.*.local
+*.key
+*.pem
+# AWS CDK
+backend/infra/cdk.out/
+backend/infra/cdk.context.json
+backend/infra/cdk.outputs.json
+# large local assets (see README: Data)
+backend/models/*.onnx
+backend/otp/bin/
+backend/otp/graph/*
+!backend/otp/graph/build-config.json
+backend/otp/*.zip
+backend/data/research/*/pages/
+# evaluation run logs: download foodpath-eval-runs.tar.gz (see evaluation/runs/README.md)
+evaluation/runs/*/
+# OS / editors
+.DS_Store
+*.swp
+*~
+# Indiana 211 data: not redistributable
+backend/data/in211-*
+backend/data/wa211-*
+backend/data/raw/
+backend/data/research/

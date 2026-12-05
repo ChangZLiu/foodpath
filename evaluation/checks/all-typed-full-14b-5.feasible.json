@@ -1,0 +1,4200 @@
+{
+ "c0010-b": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0010-a": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0011-a": {
+  "usable_sites": 3,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-4904-9801-food-pantry",
+   "in211-4835-9515-food-pantry",
+   "in-found-osm-node-11135016283"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0011-b": {
+  "usable_sites": 3,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-4904-9801-food-pantry",
+   "in211-4835-9515-food-pantry",
+   "in-found-osm-node-11135016283"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0012-a": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-4835-9515-food-pantry",
+   "in-found-osm-node-11135016283"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0012-b": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-4835-9515-food-pantry",
+   "in-found-osm-node-11135016283"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0013-a": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-4904-9801-food-pantry",
+   "in-found-osm-node-11135016283"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0013-b": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-4904-9801-food-pantry",
+   "in-found-osm-node-11135016283"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0014-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0014-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0015-a": {
+  "usable_sites": 0,
+  "unknown_sites": 2,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0015-b": {
+  "usable_sites": 0,
+  "unknown_sites": 2,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0016-a": {
+  "usable_sites": 8,
+  "unknown_sites": 13,
+  "examples": [
+   "sb-beacon-health-system-memorial-hospital-of-south-bend-beacon-food-relief-collaborative-food",
+   "in211-3516-7402-food-pantry",
+   "sb-kingdom-life-christian-cathedral-food-pantry-707-sherman-ave",
+   "in211-3732-7758-food-pantry",
+   "sb-purple-porch-food-co-op-purple-porch-farmers-market-wednesday-123-n-hill-st"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0017-a": {
+  "usable_sites": 4,
+  "unknown_sites": 13,
+  "examples": [
+   "in211-3732-7758-food-pantry",
+   "sb-our-lady-of-the-road-st-peter-claver-catholic-worker-food-pantry-744-s-main-st",
+   "sb-unity-gardens-sharing-area-free-food-fridges-freezer-3701-prast-blvd-welcome-center-lasall",
+   "sb-unity-gardens-welcome-center-shop-and-south-bend-farmers-market-booth-3701-prast-blvd"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0018-b": {
+  "usable_sites": 1,
+  "unknown_sites": 2,
+  "examples": [
+   "in-found-search-grace-community-church-pantry-connersville"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": false
+ },
+ "c0019-a": {
+  "usable_sites": 1,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-42169-92810-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0023-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-osm-node-8747602252"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0023-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-osm-node-8747602252"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0024-b": {
+  "usable_sites": 13,
+  "unknown_sites": 15,
+  "examples": [
+   "in211-3510-7398-food-pantry",
+   "in211-3483-7362-food-pantry",
+   "in211-3516-7402-food-pantry",
+   "sb-emmaus-lutheran-church-emmaus-lutheran-church-food-pantry-929-e-milton-st",
+   "in211-3509-7397-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0024-a": {
+  "usable_sites": 13,
+  "unknown_sites": 15,
+  "examples": [
+   "in211-3510-7398-food-pantry",
+   "in211-3483-7362-food-pantry",
+   "in211-3516-7402-food-pantry",
+   "sb-emmaus-lutheran-church-emmaus-lutheran-church-food-pantry-929-e-milton-st",
+   "in211-3509-7397-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0025-a": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-3509-7397-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0025-b": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-3509-7397-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0026-a": {
+  "usable_sites": 4,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-3509-7397-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "sb-our-lady-of-the-road-st-peter-claver-catholic-worker-wednesday-mass-dinner-744-s-main-st",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0026-b": {
+  "usable_sites": 4,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-3509-7397-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "sb-our-lady-of-the-road-st-peter-claver-catholic-worker-wednesday-mass-dinner-744-s-main-st",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0027-a": {
+  "usable_sites": 5,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-3509-7397-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "sb-local-cup-near-northwest-neighborhood-pay-it-forward-cafe-and-outdoor-free-fridge-1009-por",
+   "sb-our-lady-of-the-road-st-peter-claver-catholic-worker-breakfast-drop-in-day-center-744-s-ma",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0027-b": {
+  "usable_sites": 5,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-3509-7397-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "sb-local-cup-near-northwest-neighborhood-pay-it-forward-cafe-and-outdoor-free-fridge-1009-por",
+   "sb-our-lady-of-the-road-st-peter-claver-catholic-worker-breakfast-drop-in-day-center-744-s-ma",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0028-a": {
+  "usable_sites": 3,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-3535-7425-soup-kitchen",
+   "sb-local-cup-near-northwest-neighborhood-pay-it-forward-cafe-and-outdoor-free-fridge-1009-por",
+   "sb-our-lady-of-the-road-st-peter-claver-catholic-worker-breakfast-drop-in-day-center-744-s-ma"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0029-a": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-kewanna-food-pantry-food-finders-partner-agency-46939"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0030-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0029-b": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-kewanna-food-pantry-food-finders-partner-agency-46939"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0031-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-6297-12326-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0031-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-6297-12326-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0032-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-6297-12326-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0033-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-6297-12326-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0032-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-6297-12326-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0033-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-6297-12326-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0034-a": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-334-2584-harvest-food-pantry",
+   "in-found-search-light-and-life-food-pantry-46123"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0034-b": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-334-2584-harvest-food-pantry",
+   "in-found-search-light-and-life-food-pantry-46123"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0035-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0035-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0036-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0036-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0037-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0037-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0038-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-harrison-county-community-services-mobile-food-pantry-unity-chapel-uni"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0038-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-harrison-county-community-services-mobile-food-pantry-unity-chapel-uni"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0039-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-rolling-prairie-food-pantry-46371"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0039-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-rolling-prairie-food-pantry-46371"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0040-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0040-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0041-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0041-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0042-b": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0043-a": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0043-b": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0045-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0044-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0045-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0046-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0047-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0048-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0048-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0049-a": {
+  "usable_sites": 3,
+  "unknown_sites": 2,
+  "examples": [
+   "sb-south-bend-farmers-market-farmers-market-snap-wic-and-senior-fmnp-accepted-1105-northside-",
+   "sb-south-bend-farmers-market-snap-double-up-match-1105-northside-blvd",
+   "in211-3526-7376-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0049-b": {
+  "usable_sites": 3,
+  "unknown_sites": 2,
+  "examples": [
+   "sb-south-bend-farmers-market-farmers-market-snap-wic-and-senior-fmnp-accepted-1105-northside-",
+   "sb-south-bend-farmers-market-snap-double-up-match-1105-northside-blvd",
+   "in211-3526-7376-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0050-a": {
+  "usable_sites": 2,
+  "unknown_sites": 2,
+  "examples": [
+   "sb-south-bend-farmers-market-farmers-market-snap-wic-and-senior-fmnp-accepted-1105-northside-",
+   "sb-south-bend-farmers-market-snap-double-up-match-1105-northside-blvd"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0051-a": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0051-b": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0052-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0053-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0053-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0054-a": {
+  "usable_sites": 0,
+  "unknown_sites": 2,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0054-b": {
+  "usable_sites": 0,
+  "unknown_sites": 2,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0055-a": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0056-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-3157-5807-emergency-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0056-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-3157-5807-emergency-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0058-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-3157-5807-emergency-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0057-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-3157-5807-emergency-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0058-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-3157-5807-emergency-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0069-a": {
+  "usable_sites": 3,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-3516-7402-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0068-b": {
+  "usable_sites": 5,
+  "unknown_sites": 5,
+  "examples": [
+   "in211-3516-7402-soup-kitchen",
+   "in211-3509-7397-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "sb-our-lady-of-the-road-st-peter-claver-catholic-worker-wednesday-mass-dinner-744-s-main-st",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0069-b": {
+  "usable_sites": 3,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-3516-7402-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0070-b": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-42362-93256-food-pantry",
+   "in211-2475-4747-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0070-a": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-42362-93256-food-pantry",
+   "in211-2475-4747-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0076-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0077-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0077-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0078-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0098-a": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-first-reformed-church-free-food-pantry-bluffton"
+  ],
+  "added_usable": 1,
+  "only_added": true
+ },
+ "c0098-b": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-first-reformed-church-free-food-pantry-bluffton"
+  ],
+  "added_usable": 1,
+  "only_added": true
+ },
+ "c0099-a": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-first-reformed-church-free-food-pantry-bluffton"
+  ],
+  "added_usable": 1,
+  "only_added": true
+ },
+ "c0099-b": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-first-reformed-church-free-food-pantry-bluffton"
+  ],
+  "added_usable": 1,
+  "only_added": true
+ },
+ "c0100-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-atlanta-christian-church-food-pantry-46031"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": false
+ },
+ "c0100-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-atlanta-christian-church-food-pantry-46031"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": false
+ },
+ "c0101-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0101-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0102-a": {
+  "usable_sites": 11,
+  "unknown_sites": 16,
+  "examples": [
+   "in211-3483-7362-food-pantry",
+   "sb-beacon-health-system-memorial-hospital-of-south-bend-beacon-food-relief-collaborative-food",
+   "in211-3516-7402-food-pantry",
+   "in211-120-236-food-pantry",
+   "sb-food-bank-of-northern-indiana-community-food-pantry-of-st-joseph-county-702-chapin-street"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0103-a": {
+  "usable_sites": 3,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-201-449-food-pantry",
+   "in-found-search-food-pantry-at-jay-county-west-bryant",
+   "in-found-search-food-pantry-at-trinity-umc-47371"
+  ],
+  "added_usable": 2,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0102-b": {
+  "usable_sites": 11,
+  "unknown_sites": 16,
+  "examples": [
+   "in211-3483-7362-food-pantry",
+   "sb-beacon-health-system-memorial-hospital-of-south-bend-beacon-food-relief-collaborative-food",
+   "in211-3516-7402-food-pantry",
+   "in211-120-236-food-pantry",
+   "sb-food-bank-of-northern-indiana-community-food-pantry-of-st-joseph-county-702-chapin-street"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0103-b": {
+  "usable_sites": 3,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-201-449-food-pantry",
+   "in-found-search-food-pantry-at-jay-county-west-bryant",
+   "in-found-search-food-pantry-at-trinity-umc-47371"
+  ],
+  "added_usable": 2,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0104-b": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-41121-91256-food-pantry",
+   "in-found-search-paoli-community-food-pantry-47454"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0104-a": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-41121-91256-food-pantry",
+   "in-found-search-paoli-community-food-pantry-47454"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0105-b": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-6400-12463-food-pantry",
+   "in-found-search-paoli-community-food-pantry-47454"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0105-a": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-6400-12463-food-pantry",
+   "in-found-search-paoli-community-food-pantry-47454"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0106-a": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-paoli-community-food-pantry-47454"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0107-a": {
+  "usable_sites": 3,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-3509-7397-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0108-a": {
+  "usable_sites": 2,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-3535-7425-soup-kitchen",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0107-b": {
+  "usable_sites": 3,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-3509-7397-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0108-b": {
+  "usable_sites": 2,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-3535-7425-soup-kitchen",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0109-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0110-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0111-a": {
+  "usable_sites": 0,
+  "unknown_sites": 3,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0110-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0111-b": {
+  "usable_sites": 0,
+  "unknown_sites": 3,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0112-a": {
+  "usable_sites": 0,
+  "unknown_sites": 3,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0112-b": {
+  "usable_sites": 0,
+  "unknown_sites": 3,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0113-a": {
+  "usable_sites": 5,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-2807-92834-food-pantry",
+   "in211-41022-91350-food-pantry",
+   "in211-2741-5275-breaking-bread-food-pantry",
+   "in211-2791-5339-food-pantry",
+   "in-found-search-grace-center-food-pantry-bloomington"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0114-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-willow-tree-ministries-food-pantry-portland"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0113-b": {
+  "usable_sites": 5,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-2807-92834-food-pantry",
+   "in211-41022-91350-food-pantry",
+   "in211-2741-5275-breaking-bread-food-pantry",
+   "in211-2791-5339-food-pantry",
+   "in-found-search-grace-center-food-pantry-bloomington"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0116-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0120-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0121-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-family-fellowship-food-pantry-shoals"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0122-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-faith-harvest-assembly-neighborhood-pantry-47124"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0123-a": {
+  "usable_sites": 3,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-6989-13482-food-pantry",
+   "in-found-search-floyd-county-library-community-corner-food-pantry-47150",
+   "in-found-search-revelation-tabernacle-food-pantry-new-albany"
+  ],
+  "added_usable": 2,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0123-b": {
+  "usable_sites": 3,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-6989-13482-food-pantry",
+   "in-found-search-floyd-county-library-community-corner-food-pantry-47150",
+   "in-found-search-revelation-tabernacle-food-pantry-new-albany"
+  ],
+  "added_usable": 2,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0124-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0125-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0125-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0126-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0126-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0127-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0127-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0128-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0128-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0130-a": {
+  "usable_sites": 1,
+  "unknown_sites": 2,
+  "examples": [
+   "in-found-search-first-reformed-church-free-food-pantry-bluffton"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0129-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0131-a": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-first-reformed-church-free-food-pantry-bluffton"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0130-b": {
+  "usable_sites": 1,
+  "unknown_sites": 2,
+  "examples": [
+   "in-found-search-first-reformed-church-free-food-pantry-bluffton"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0131-b": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-first-reformed-church-free-food-pantry-bluffton"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0133-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0133-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0134-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0134-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0135-a": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0135-b": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0136-b": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0137-a": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-food-pantry-at-trinity-umc-47371",
+   "in-found-search-food-pantry-at-north-meridian-united-methodist-47373"
+  ],
+  "added_usable": 2,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0136-a": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0138-a": {
+  "usable_sites": 2,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-1133-1899-food-and-clothing-pantry",
+   "in-found-search-salvation-army-clinton-county-food-pantry-46041"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0137-b": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-food-pantry-at-trinity-umc-47371",
+   "in-found-search-food-pantry-at-north-meridian-united-methodist-47373"
+  ],
+  "added_usable": 2,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0138-b": {
+  "usable_sites": 2,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-1133-1899-food-and-clothing-pantry",
+   "in-found-search-salvation-army-clinton-county-food-pantry-46041"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0001-a": {
+  "usable_sites": 1,
+  "unknown_sites": 2,
+  "examples": [
+   "in-found-search-blood-n-fire-ministries-food-pantry-47305"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0001-b": {
+  "usable_sites": 1,
+  "unknown_sites": 2,
+  "examples": [
+   "in-found-search-blood-n-fire-ministries-food-pantry-47305"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0002-a": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0002-b": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0003-a": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0004-a": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-bedford-community-care-center-food-pantry-47421",
+   "in-found-search-supporting-people-in-need-spin-food-pantry-47421"
+  ],
+  "added_usable": 2,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0005-b": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-bedford-community-care-center-food-pantry-47421",
+   "in-found-search-supporting-people-in-need-spin-food-pantry-47421"
+  ],
+  "added_usable": 2,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0006-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-area-sharing-kindness-ask-food-pantry-47918"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0006-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-area-sharing-kindness-ask-food-pantry-47918"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0007-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0008-b": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0009-a": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0009-b": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0016-b": {
+  "usable_sites": 8,
+  "unknown_sites": 13,
+  "examples": [
+   "sb-beacon-health-system-memorial-hospital-of-south-bend-beacon-food-relief-collaborative-food",
+   "in211-3516-7402-food-pantry",
+   "sb-kingdom-life-christian-cathedral-food-pantry-707-sherman-ave",
+   "in211-3732-7758-food-pantry",
+   "sb-purple-porch-food-co-op-purple-porch-farmers-market-wednesday-123-n-hill-st"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0017-b": {
+  "usable_sites": 4,
+  "unknown_sites": 13,
+  "examples": [
+   "in211-3732-7758-food-pantry",
+   "sb-our-lady-of-the-road-st-peter-claver-catholic-worker-food-pantry-744-s-main-st",
+   "sb-unity-gardens-sharing-area-free-food-fridges-freezer-3701-prast-blvd-welcome-center-lasall",
+   "sb-unity-gardens-welcome-center-shop-and-south-bend-farmers-market-booth-3701-prast-blvd"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0018-a": {
+  "usable_sites": 1,
+  "unknown_sites": 2,
+  "examples": [
+   "in-found-search-grace-community-church-pantry-connersville"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": false
+ },
+ "c0021-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0021-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0022-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0028-b": {
+  "usable_sites": 3,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-3535-7425-soup-kitchen",
+   "sb-local-cup-near-northwest-neighborhood-pay-it-forward-cafe-and-outdoor-free-fridge-1009-por",
+   "sb-our-lady-of-the-road-st-peter-claver-catholic-worker-breakfast-drop-in-day-center-744-s-ma"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0064-a": {
+  "usable_sites": 6,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-5423-10674-food-pantry",
+   "in211-5494-10785-food-pantry",
+   "in211-5917-11584-commodity-supplemental-food-program",
+   "in211-5643-11104-food-pantry",
+   "in211-5741-91889-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0065-a": {
+  "usable_sites": 4,
+  "unknown_sites": 5,
+  "examples": [
+   "in211-3516-7402-soup-kitchen",
+   "in211-3509-7397-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0066-a": {
+  "usable_sites": 4,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-3516-7402-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "sb-local-cup-near-northwest-neighborhood-pay-it-forward-cafe-and-outdoor-free-fridge-1009-por",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0066-b": {
+  "usable_sites": 4,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-3516-7402-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "sb-local-cup-near-northwest-neighborhood-pay-it-forward-cafe-and-outdoor-free-fridge-1009-por",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0067-a": {
+  "usable_sites": 4,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-3516-7402-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "sb-local-cup-near-northwest-neighborhood-pay-it-forward-cafe-and-outdoor-free-fridge-1009-por",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0067-b": {
+  "usable_sites": 4,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-3516-7402-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "sb-local-cup-near-northwest-neighborhood-pay-it-forward-cafe-and-outdoor-free-fridge-1009-por",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0068-a": {
+  "usable_sites": 5,
+  "unknown_sites": 5,
+  "examples": [
+   "in211-3516-7402-soup-kitchen",
+   "in211-3509-7397-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "sb-our-lady-of-the-road-st-peter-claver-catholic-worker-wednesday-mass-dinner-744-s-main-st",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0071-a": {
+  "usable_sites": 3,
+  "unknown_sites": 12,
+  "examples": [
+   "in211-3526-7376-food-pantry",
+   "sb-unity-gardens-sharing-area-free-food-fridges-freezer-3701-prast-blvd-welcome-center-lasall",
+   "sb-unity-gardens-welcome-center-shop-and-south-bend-farmers-market-booth-3701-prast-blvd"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0072-a": {
+  "usable_sites": 7,
+  "unknown_sites": 11,
+  "examples": [
+   "in211-3516-7402-food-pantry",
+   "sb-calvary-baptist-church-the-market-food-pantry-3001-w-cleveland-rd",
+   "in211-3732-7758-food-pantry",
+   "sb-south-bend-farmers-market-farmers-market-snap-wic-and-senior-fmnp-accepted-1105-northside-",
+   "sb-south-bend-farmers-market-snap-double-up-match-1105-northside-blvd"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0073-a": {
+  "usable_sites": 6,
+  "unknown_sites": 11,
+  "examples": [
+   "in211-3516-7402-food-pantry",
+   "sb-south-bend-farmers-market-farmers-market-snap-wic-and-senior-fmnp-accepted-1105-northside-",
+   "sb-south-bend-farmers-market-snap-double-up-match-1105-northside-blvd",
+   "in211-3526-7376-food-pantry",
+   "sb-unity-gardens-sharing-area-free-food-fridges-freezer-3701-prast-blvd-welcome-center-lasall"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0073-b": {
+  "usable_sites": 6,
+  "unknown_sites": 11,
+  "examples": [
+   "in211-3516-7402-food-pantry",
+   "sb-south-bend-farmers-market-farmers-market-snap-wic-and-senior-fmnp-accepted-1105-northside-",
+   "sb-south-bend-farmers-market-snap-double-up-match-1105-northside-blvd",
+   "in211-3526-7376-food-pantry",
+   "sb-unity-gardens-sharing-area-free-food-fridges-freezer-3701-prast-blvd-welcome-center-lasall"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0074-a": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-5909-11520-food-pantry",
+   "in-found-search-community-fellowship-outreach-ministries-food-pantry-46312"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0074-b": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-5909-11520-food-pantry",
+   "in-found-search-community-fellowship-outreach-ministries-food-pantry-46312"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0075-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-pantry-at-918-e-mckay-rd-46176"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0076-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0078-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0079-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0079-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0080-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0080-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0082-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-6411-94341-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0082-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-6411-94341-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0084-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0084-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0085-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0086-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0086-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0087-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0088-a": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-689-1224-food-pantry",
+   "in-found-search-avilla-food-pantry-avilla"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0088-b": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-689-1224-food-pantry",
+   "in-found-search-avilla-food-pantry-avilla"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0089-a": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-food-pantry-at-154-n-main-st-47460"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0089-b": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-food-pantry-at-154-n-main-st-47460"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0090-b": {
+  "usable_sites": 1,
+  "unknown_sites": 2,
+  "examples": [
+   "in-found-search-food-pantry-at-154-n-main-st-47460"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0091-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0091-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0092-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0092-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0093-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0094-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0094-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0095-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0095-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0109-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0114-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-willow-tree-ministries-food-pantry-portland"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0115-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-willow-tree-ministries-food-pantry-portland"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0116-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0117-b": {
+  "usable_sites": 2,
+  "unknown_sites": 3,
+  "examples": [
+   "in-found-search-echo-community-healthcare-masiha-mobile-pantry-47713",
+   "in-found-search-the-river-at-evansville-food-pantry-47714"
+  ],
+  "added_usable": 2,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0118-a": {
+  "usable_sites": 8,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-41022-91350-food-pantry",
+   "in211-2450-4647-commodity-supplemental-food-program",
+   "in211-2791-5339-food-pantry",
+   "in211-8611-14199-food-pantry",
+   "in211-2776-5310-food-pantry"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0118-b": {
+  "usable_sites": 8,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-41022-91350-food-pantry",
+   "in211-2450-4647-commodity-supplemental-food-program",
+   "in211-2791-5339-food-pantry",
+   "in211-8611-14199-food-pantry",
+   "in211-2776-5310-food-pantry"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0119-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0119-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0121-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-family-fellowship-food-pantry-shoals"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0124-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0129-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0132-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0139-a": {
+  "usable_sites": 2,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-1133-1899-food-and-clothing-pantry",
+   "in-found-search-salvation-army-clinton-county-food-pantry-46041"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0139-b": {
+  "usable_sites": 2,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-1133-1899-food-and-clothing-pantry",
+   "in-found-search-salvation-army-clinton-county-food-pantry-46041"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0140-a": {
+  "usable_sites": 1,
+  "unknown_sites": 2,
+  "examples": [
+   "in-found-search-salvation-army-clinton-county-food-pantry-46041"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0140-b": {
+  "usable_sites": 1,
+  "unknown_sites": 2,
+  "examples": [
+   "in-found-search-salvation-army-clinton-county-food-pantry-46041"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0141-a": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0142-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0142-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0143-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0143-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0144-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0144-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0145-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0145-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0146-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-dunkirk-food-pantry-47336"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0146-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-dunkirk-food-pantry-47336"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0147-a": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-3178-6250-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0147-b": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-3178-6250-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0148-a": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-5917-11584-commodity-supplemental-food-program",
+   "in211-5553-10927-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0148-b": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-5917-11584-commodity-supplemental-food-program",
+   "in211-5553-10927-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0149-a": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-5917-11584-commodity-supplemental-food-program",
+   "in211-6866-11676-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0149-b": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-5917-11584-commodity-supplemental-food-program",
+   "in211-6866-11676-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0150-a": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-macy-food-pantry-macy"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0151-b": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-newton-county-community-services-food-pantry-47963"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0152-a": {
+  "usable_sites": 3,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-692-1229-food-pantry",
+   "in211-2476-4752-food-pantry",
+   "in-found-search-salvation-army-muncie-food-pantry-47303"
+  ],
+  "added_usable": 1,
+  "only_added": false
+ },
+ "c0152-b": {
+  "usable_sites": 3,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-692-1229-food-pantry",
+   "in211-2476-4752-food-pantry",
+   "in-found-search-salvation-army-muncie-food-pantry-47303"
+  ],
+  "added_usable": 1,
+  "only_added": false
+ },
+ "c0153-b": {
+  "usable_sites": 3,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-692-1229-food-pantry",
+   "in211-2471-4741-food-pantry",
+   "in-found-search-salvation-army-muncie-food-pantry-47303"
+  ],
+  "added_usable": 1,
+  "only_added": false
+ },
+ "c0154-b": {
+  "usable_sites": 3,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-692-1229-food-pantry",
+   "in211-2471-4741-food-pantry",
+   "in-found-search-salvation-army-muncie-food-pantry-47303"
+  ],
+  "added_usable": 1,
+  "only_added": false
+ },
+ "c0155-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0155-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0156-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0156-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0157-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-neighbor-to-neighbor-food-pantry-winamac-nazarene-church-46996"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0157-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-neighbor-to-neighbor-food-pantry-winamac-nazarene-church-46996"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0158-a": {
+  "usable_sites": 3,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-food-pantry-at-jay-county-west-bryant",
+   "in-found-search-food-pantry-at-trinity-umc-47371",
+   "in-found-search-food-pantry-at-north-meridian-united-methodist-47373"
+  ],
+  "added_usable": 3,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0158-b": {
+  "usable_sites": 3,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-food-pantry-at-jay-county-west-bryant",
+   "in-found-search-food-pantry-at-trinity-umc-47371",
+   "in-found-search-food-pantry-at-north-meridian-united-methodist-47373"
+  ],
+  "added_usable": 3,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0159-a": {
+  "usable_sites": 1,
+  "unknown_sites": 3,
+  "examples": [
+   "in-found-search-first-reformed-church-free-food-pantry-bluffton"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": false
+ },
+ "c0159-b": {
+  "usable_sites": 1,
+  "unknown_sites": 3,
+  "examples": [
+   "in-found-search-first-reformed-church-free-food-pantry-bluffton"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": false
+ },
+ "c0160-a": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-turning-point-church-food-pantry-47170"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0020-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0005-a": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-bedford-community-care-center-food-pantry-47421",
+   "in-found-search-supporting-people-in-need-spin-food-pantry-47421"
+  ],
+  "added_usable": 2,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0007-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0008-a": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0019-b": {
+  "usable_sites": 1,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-42169-92810-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0020-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0022-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0030-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0042-a": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0044-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0046-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0047-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0050-b": {
+  "usable_sites": 2,
+  "unknown_sites": 2,
+  "examples": [
+   "sb-south-bend-farmers-market-farmers-market-snap-wic-and-senior-fmnp-accepted-1105-northside-",
+   "sb-south-bend-farmers-market-snap-double-up-match-1105-northside-blvd"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0052-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0055-b": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0057-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-3157-5807-emergency-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0059-a": {
+  "usable_sites": 13,
+  "unknown_sites": 15,
+  "examples": [
+   "in211-3510-7398-food-pantry",
+   "in211-3483-7362-food-pantry",
+   "in211-3516-7402-food-pantry",
+   "in211-3520-7407-food-pantry",
+   "in211-3509-7397-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0059-b": {
+  "usable_sites": 13,
+  "unknown_sites": 15,
+  "examples": [
+   "in211-3510-7398-food-pantry",
+   "in211-3483-7362-food-pantry",
+   "in211-3516-7402-food-pantry",
+   "in211-3520-7407-food-pantry",
+   "in211-3509-7397-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0060-a": {
+  "usable_sites": 7,
+  "unknown_sites": 17,
+  "examples": [
+   "in211-3510-7398-food-pantry",
+   "in211-3483-7362-food-pantry",
+   "sb-food-bank-of-northern-indiana-community-food-pantry-of-st-joseph-county-702-chapin-street",
+   "in211-3732-7758-food-pantry",
+   "sb-our-lady-of-the-road-st-peter-claver-catholic-worker-food-pantry-744-s-main-st"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0061-a": {
+  "usable_sites": 5,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-428-766-food-pantry",
+   "in211-812-1378-food-pantry",
+   "in211-42166-92805-food-and-clothing-pantry",
+   "in211-94-142-food-pantry",
+   "in-found-search-church-without-walls-food-pantry-46516"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0061-b": {
+  "usable_sites": 5,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-428-766-food-pantry",
+   "in211-812-1378-food-pantry",
+   "in211-42166-92805-food-and-clothing-pantry",
+   "in211-94-142-food-pantry",
+   "in-found-search-church-without-walls-food-pantry-46516"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0062-a": {
+  "usable_sites": 8,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-5423-10674-food-pantry",
+   "in211-5494-10785-food-pantry",
+   "in211-5609-11046-food-pantry",
+   "in211-5873-11462-food-pantry",
+   "in211-5917-11584-commodity-supplemental-food-program"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0062-b": {
+  "usable_sites": 8,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-5423-10674-food-pantry",
+   "in211-5494-10785-food-pantry",
+   "in211-5609-11046-food-pantry",
+   "in211-5873-11462-food-pantry",
+   "in211-5917-11584-commodity-supplemental-food-program"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0063-a": {
+  "usable_sites": 10,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-5423-10674-food-pantry",
+   "in211-5494-10785-food-pantry",
+   "in211-10762-54254-food-pantry",
+   "in211-5917-11584-commodity-supplemental-food-program",
+   "in211-5643-11104-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0063-b": {
+  "usable_sites": 10,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-5423-10674-food-pantry",
+   "in211-5494-10785-food-pantry",
+   "in211-10762-54254-food-pantry",
+   "in211-5917-11584-commodity-supplemental-food-program",
+   "in211-5643-11104-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0064-b": {
+  "usable_sites": 6,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-5423-10674-food-pantry",
+   "in211-5494-10785-food-pantry",
+   "in211-5917-11584-commodity-supplemental-food-program",
+   "in211-5643-11104-food-pantry",
+   "in211-5741-91889-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0065-b": {
+  "usable_sites": 4,
+  "unknown_sites": 5,
+  "examples": [
+   "in211-3516-7402-soup-kitchen",
+   "in211-3509-7397-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0072-b": {
+  "usable_sites": 7,
+  "unknown_sites": 11,
+  "examples": [
+   "in211-3516-7402-food-pantry",
+   "sb-calvary-baptist-church-the-market-food-pantry-3001-w-cleveland-rd",
+   "in211-3732-7758-food-pantry",
+   "sb-south-bend-farmers-market-farmers-market-snap-wic-and-senior-fmnp-accepted-1105-northside-",
+   "sb-south-bend-farmers-market-snap-double-up-match-1105-northside-blvd"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0075-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-pantry-at-918-e-mckay-rd-46176"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0081-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0083-a": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-4453-8878-food-pantry",
+   "in211-4500-8935-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0083-b": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-4453-8878-food-pantry",
+   "in211-4500-8935-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0085-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0087-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0090-a": {
+  "usable_sites": 1,
+  "unknown_sites": 2,
+  "examples": [
+   "in-found-search-food-pantry-at-154-n-main-st-47460"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0093-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0096-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0096-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0097-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0106-b": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-paoli-community-food-pantry-47454"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0115-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-willow-tree-ministries-food-pantry-portland"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0117-a": {
+  "usable_sites": 2,
+  "unknown_sites": 3,
+  "examples": [
+   "in-found-search-echo-community-healthcare-masiha-mobile-pantry-47713",
+   "in-found-search-the-river-at-evansville-food-pantry-47714"
+  ],
+  "added_usable": 2,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0003-b": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0060-b": {
+  "usable_sites": 7,
+  "unknown_sites": 17,
+  "examples": [
+   "in211-3510-7398-food-pantry",
+   "in211-3483-7362-food-pantry",
+   "sb-food-bank-of-northern-indiana-community-food-pantry-of-st-joseph-county-702-chapin-street",
+   "in211-3732-7758-food-pantry",
+   "sb-our-lady-of-the-road-st-peter-claver-catholic-worker-food-pantry-744-s-main-st"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0071-b": {
+  "usable_sites": 3,
+  "unknown_sites": 12,
+  "examples": [
+   "in211-3526-7376-food-pantry",
+   "sb-unity-gardens-sharing-area-free-food-fridges-freezer-3701-prast-blvd-welcome-center-lasall",
+   "sb-unity-gardens-welcome-center-shop-and-south-bend-farmers-market-booth-3701-prast-blvd"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0097-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0120-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0122-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-faith-harvest-assembly-neighborhood-pantry-47124"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0161-a": {
+  "usable_sites": 1,
+  "unknown_sites": 3,
+  "examples": [
+   "in-found-search-first-reformed-church-free-food-pantry-bluffton"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": false
+ },
+ "c0161-b": {
+  "usable_sites": 1,
+  "unknown_sites": 3,
+  "examples": [
+   "in-found-search-first-reformed-church-free-food-pantry-bluffton"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": false
+ },
+ "c0162-a": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-first-reformed-church-free-food-pantry-bluffton",
+   "in-found-search-baptist-church-of-ossian-food-pantry-ossian"
+  ],
+  "added_usable": 2,
+  "only_added": true,
+  "anchor_usable": false
+ },
+ "c0162-b": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-first-reformed-church-free-food-pantry-bluffton",
+   "in-found-search-baptist-church-of-ossian-food-pantry-ossian"
+  ],
+  "added_usable": 2,
+  "only_added": true,
+  "anchor_usable": false
+ },
+ "c0163-a": {
+  "usable_sites": 2,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-43593-94649-food-pantry",
+   "in-found-search-love-chapel-outreach-pantry-at-taylorsville-united-methodist-church-47"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0163-b": {
+  "usable_sites": 2,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-43593-94649-food-pantry",
+   "in-found-search-love-chapel-outreach-pantry-at-taylorsville-united-methodist-church-47"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0164-a": {
+  "usable_sites": 3,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-7214-13793-food-pantry",
+   "in211-4212-8480-food-pantry",
+   "in211-7184-13754-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0164-b": {
+  "usable_sites": 3,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-7214-13793-food-pantry",
+   "in211-4212-8480-food-pantry",
+   "in211-7184-13754-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0165-a": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-7214-13793-food-pantry",
+   "in211-7184-13754-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0165-b": {
+  "usable_sites": 2,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-7214-13793-food-pantry",
+   "in211-7184-13754-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0166-a": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0166-b": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0167-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0167-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0168-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0168-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0169-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0169-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0170-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0170-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0171-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0171-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0172-a": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-supporting-people-in-need-spin-food-pantry-47421",
+   "in-found-search-mitchell-church-of-christ-bread-of-life-food-pantry-47446"
+  ],
+  "added_usable": 2,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0172-b": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-supporting-people-in-need-spin-food-pantry-47421",
+   "in-found-search-mitchell-church-of-christ-bread-of-life-food-pantry-47446"
+  ],
+  "added_usable": 2,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0173-a": {
+  "usable_sites": 3,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-bedford-community-care-center-food-pantry-47421",
+   "in-found-search-supporting-people-in-need-spin-food-pantry-47421",
+   "in-found-search-mitchell-church-of-christ-bread-of-life-food-pantry-47446"
+  ],
+  "added_usable": 3,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0173-b": {
+  "usable_sites": 3,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-bedford-community-care-center-food-pantry-47421",
+   "in-found-search-supporting-people-in-need-spin-food-pantry-47421",
+   "in-found-search-mitchell-church-of-christ-bread-of-life-food-pantry-47446"
+  ],
+  "added_usable": 3,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0174-a": {
+  "usable_sites": 1,
+  "unknown_sites": 2,
+  "examples": [
+   "in-found-search-fayette-county-school-corporation-kids-kupboard-pantry-little-spartans"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0150-b": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-macy-food-pantry-macy"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0081-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0004-b": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-bedford-community-care-center-food-pantry-47421",
+   "in-found-search-supporting-people-in-need-spin-food-pantry-47421"
+  ],
+  "added_usable": 2,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0132-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0141-b": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0151-a": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-newton-county-community-services-food-pantry-47963"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0160-b": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-turning-point-church-food-pantry-47170"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0153-a": {
+  "usable_sites": 3,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-692-1229-food-pantry",
+   "in211-2471-4741-food-pantry",
+   "in-found-search-salvation-army-muncie-food-pantry-47303"
+  ],
+  "added_usable": 1,
+  "only_added": false
+ },
+ "c0154-a": {
+  "usable_sites": 3,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-692-1229-food-pantry",
+   "in211-2471-4741-food-pantry",
+   "in-found-search-salvation-army-muncie-food-pantry-47303"
+  ],
+  "added_usable": 1,
+  "only_added": false
+ },
+ "c0174-b": {
+  "usable_sites": 1,
+  "unknown_sites": 2,
+  "examples": [
+   "in-found-search-fayette-county-school-corporation-kids-kupboard-pantry-little-spartans"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0175-b": {
+  "usable_sites": 2,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-334-2584-harvest-food-pantry",
+   "in-found-search-light-and-life-food-pantry-46123"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0176-a": {
+  "usable_sites": 3,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-2188-3788-food-pantry",
+   "in-found-search-zionsville-presbyterian-church-food-pantry-46077",
+   "in-found-search-merciful-help-center-choice-food-pantry-46032"
+  ],
+  "added_usable": 2,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0175-a": {
+  "usable_sites": 2,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-334-2584-harvest-food-pantry",
+   "in-found-search-light-and-life-food-pantry-46123"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0176-b": {
+  "usable_sites": 3,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-2188-3788-food-pantry",
+   "in-found-search-zionsville-presbyterian-church-food-pantry-46077",
+   "in-found-search-merciful-help-center-choice-food-pantry-46032"
+  ],
+  "added_usable": 2,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0178-a": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-bedford-community-care-center-food-pantry-47421",
+   "in-found-search-supporting-people-in-need-spin-food-pantry-47421"
+  ],
+  "added_usable": 2,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0177-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-merciful-help-center-choice-food-pantry-46032"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0178-b": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-bedford-community-care-center-food-pantry-47421",
+   "in-found-search-supporting-people-in-need-spin-food-pantry-47421"
+  ],
+  "added_usable": 2,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0179-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-supporting-people-in-need-spin-food-pantry-47421"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0180-a": {
+  "usable_sites": 3,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-689-1224-food-pantry",
+   "in211-25831-75373-food-pantry",
+   "in-found-search-eckhart-public-library-community-pantry-46706"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0179-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-supporting-people-in-need-spin-food-pantry-47421"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0180-b": {
+  "usable_sites": 3,
+  "unknown_sites": 1,
+  "examples": [
+   "in211-689-1224-food-pantry",
+   "in211-25831-75373-food-pantry",
+   "in-found-search-eckhart-public-library-community-pantry-46706"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0181-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-eckhart-public-library-community-pantry-46706"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0177-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-merciful-help-center-choice-food-pantry-46032"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0185-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-community-harvest-food-bank-farm-wagon-fresh-fruits-and-vegetables-sou"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0181-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-eckhart-public-library-community-pantry-46706"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0182-a": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0182-b": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0183-a": {
+  "usable_sites": 2,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-1909-3283-food-pantry",
+   "in-found-search-st-john-s-episcopal-church-food-pantry-46516"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0183-b": {
+  "usable_sites": 2,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-1909-3283-food-pantry",
+   "in-found-search-st-john-s-episcopal-church-food-pantry-46516"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0184-a": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-41258-91533-food-pantry",
+   "in-found-search-st-john-s-episcopal-church-food-pantry-46516"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0184-b": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-41258-91533-food-pantry",
+   "in-found-search-st-john-s-episcopal-church-food-pantry-46516"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0185-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-community-harvest-food-bank-farm-wagon-fresh-fruits-and-vegetables-sou"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0186-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0186-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0187-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0187-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0188-a": {
+  "usable_sites": 2,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-692-1229-food-pantry",
+   "in211-805-1370-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0188-b": {
+  "usable_sites": 2,
+  "unknown_sites": 3,
+  "examples": [
+   "in211-692-1229-food-pantry",
+   "in211-805-1370-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0189-a": {
+  "usable_sites": 1,
+  "unknown_sites": 5,
+  "examples": [
+   "in211-692-1229-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0189-b": {
+  "usable_sites": 1,
+  "unknown_sites": 5,
+  "examples": [
+   "in211-692-1229-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0190-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0190-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0191-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0191-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0192-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0192-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0193-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-covington-community-food-pantry-47932"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0193-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in-found-search-covington-community-food-pantry-47932"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0194-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0194-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0195-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0195-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0196-a": {
+  "usable_sites": 2,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-4347-8723-food-pantry",
+   "in-found-search-impact-center-food-pantry-46725"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0196-b": {
+  "usable_sites": 2,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-4347-8723-food-pantry",
+   "in-found-search-impact-center-food-pantry-46725"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0197-a": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-4281-8641-food-pantry",
+   "in-found-search-community-cupboard-food-pantry-winchester-center-listed-at-421-west-ca"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0197-b": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-4281-8641-food-pantry",
+   "in-found-search-community-cupboard-food-pantry-winchester-center-listed-at-421-west-ca"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0198-a": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-4281-8641-food-pantry",
+   "in-found-search-community-cupboard-food-pantry-winchester-center-listed-at-421-west-ca"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0198-b": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-4281-8641-food-pantry",
+   "in-found-search-community-cupboard-food-pantry-winchester-center-listed-at-421-west-ca"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0199-a": {
+  "usable_sites": 3,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-4281-8641-food-pantry",
+   "in211-5018-10002-food-pantry",
+   "in-found-search-community-cupboard-food-pantry-winchester-center-listed-at-421-west-ca"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0199-b": {
+  "usable_sites": 3,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-4281-8641-food-pantry",
+   "in211-5018-10002-food-pantry",
+   "in-found-search-community-cupboard-food-pantry-winchester-center-listed-at-421-west-ca"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0200-a": {
+  "usable_sites": 4,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-105-161-senior-farmers-market-nutrition-program",
+   "in211-4281-8641-food-pantry",
+   "in-found-search-peru-first-church-of-the-nazarene-food-pantry-46970",
+   "in-found-search-community-cupboard-food-pantry-winchester-center-listed-at-421-west-ca"
+  ],
+  "added_usable": 2,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0200-b": {
+  "usable_sites": 4,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-105-161-senior-farmers-market-nutrition-program",
+   "in211-4281-8641-food-pantry",
+   "in-found-search-peru-first-church-of-the-nazarene-food-pantry-46970",
+   "in-found-search-community-cupboard-food-pantry-winchester-center-listed-at-421-west-ca"
+  ],
+  "added_usable": 2,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0201-a": {
+  "usable_sites": 2,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-2401-4516-food-pantry",
+   "in-found-search-church-food-pantry-46131"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0201-b": {
+  "usable_sites": 2,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-2401-4516-food-pantry",
+   "in-found-search-church-food-pantry-46131"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0202-a": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-church-food-pantry-46131"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0202-b": {
+  "usable_sites": 1,
+  "unknown_sites": 1,
+  "examples": [
+   "in-found-search-church-food-pantry-46131"
+  ],
+  "added_usable": 1,
+  "only_added": true,
+  "anchor_usable": true
+ },
+ "c0203-a": {
+  "usable_sites": 5,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-4551-9029-commodity-supplemental-food-program",
+   "in211-4551-9029-mobile-food-pantry-locator",
+   "in211-4561-9050-food-distribution",
+   "in211-4561-9050-food-pantry",
+   "in-found-search-mother-hubbard-s-cupboard-food-pantry-14th-chestnut-community-center-4"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0203-b": {
+  "usable_sites": 5,
+  "unknown_sites": 2,
+  "examples": [
+   "in211-4551-9029-commodity-supplemental-food-program",
+   "in211-4551-9029-mobile-food-pantry-locator",
+   "in211-4561-9050-food-distribution",
+   "in211-4561-9050-food-pantry",
+   "in-found-search-mother-hubbard-s-cupboard-food-pantry-14th-chestnut-community-center-4"
+  ],
+  "added_usable": 1,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0204-a": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0204-b": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0205-a": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0205-b": {
+  "usable_sites": 0,
+  "unknown_sites": 1,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0206-a": {
+  "usable_sites": 4,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-3516-7402-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "sb-local-cup-near-northwest-neighborhood-pay-it-forward-cafe-and-outdoor-free-fridge-1009-por",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0206-b": {
+  "usable_sites": 4,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-3516-7402-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "sb-local-cup-near-northwest-neighborhood-pay-it-forward-cafe-and-outdoor-free-fridge-1009-por",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0207-a": {
+  "usable_sites": 5,
+  "unknown_sites": 5,
+  "examples": [
+   "in211-3516-7402-soup-kitchen",
+   "in211-3509-7397-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "sb-our-lady-of-the-road-st-peter-claver-catholic-worker-wednesday-mass-dinner-744-s-main-st",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0207-b": {
+  "usable_sites": 5,
+  "unknown_sites": 5,
+  "examples": [
+   "in211-3516-7402-soup-kitchen",
+   "in211-3509-7397-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "sb-our-lady-of-the-road-st-peter-claver-catholic-worker-wednesday-mass-dinner-744-s-main-st",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0208-a": {
+  "usable_sites": 3,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-3516-7402-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0208-b": {
+  "usable_sites": 3,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-3516-7402-soup-kitchen",
+   "in211-3535-7425-soup-kitchen",
+   "in211-4261-8586-soup-kitchen"
+  ],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": true
+ },
+ "c0209-a": {
+  "usable_sites": 0,
+  "unknown_sites": 2,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0209-b": {
+  "usable_sites": 0,
+  "unknown_sites": 2,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0210-a": {
+  "usable_sites": 0,
+  "unknown_sites": 2,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0210-b": {
+  "usable_sites": 0,
+  "unknown_sites": 2,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false,
+  "anchor_usable": false
+ },
+ "c0211-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0211-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0212-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0212-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0213-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "c0213-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "d0003-a": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-3178-6250-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "d0003-b": {
+  "usable_sites": 1,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-3178-6250-food-pantry"
+  ],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "d0001-b": {
+  "usable_sites": 3,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-2291-75514-food-pantry",
+   "in211-3395-91306-food-pantry",
+   "in-found-search-iglesia-tierra-prometida-food-pantry-gleaners-network-46205"
+  ],
+  "added_usable": 1,
+  "only_added": false
+ },
+ "d0002-b": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-2255-3958-food-pantry",
+   "in-found-search-church-food-pantry-46131"
+  ],
+  "added_usable": 1,
+  "only_added": false
+ },
+ "d0002-a": {
+  "usable_sites": 2,
+  "unknown_sites": 0,
+  "examples": [
+   "in211-2255-3958-food-pantry",
+   "in-found-search-church-food-pantry-46131"
+  ],
+  "added_usable": 1,
+  "only_added": false
+ },
+ "d0001-a": {
+  "usable_sites": 3,
+  "unknown_sites": 4,
+  "examples": [
+   "in211-2291-75514-food-pantry",
+   "in211-3395-91306-food-pantry",
+   "in-found-search-iglesia-tierra-prometida-food-pantry-gleaners-network-46205"
+  ],
+  "added_usable": 1,
+  "only_added": false
+ },
+ "d0004-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "d0005-a": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "d0004-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ },
+ "d0005-b": {
+  "usable_sites": 0,
+  "unknown_sites": 0,
+  "examples": [],
+  "added_usable": 0,
+  "only_added": false
+ }
+}

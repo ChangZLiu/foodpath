@@ -1,0 +1,112 @@
+{"m": "I need food today", "route": "food_search"}
+{"m": "where is the closest food pantry", "route": "food_search"}
+{"m": "im hungry and have no money", "route": "food_search"}
+{"m": "can I get groceries tomorrow morning?", "route": "food_search"}
+{"m": "Where can I eat tonight?", "route": "food_search"}
+{"m": "is there a soup kitchen open on sunday", "route": "food_search"}
+{"m": "I need help paying my electric bill", "route": "food_search"}
+{"m": "my family needs food, we have 3 kids", "route": "food_search"}
+{"m": "necesito comida hoy", "route": "food_search"}
+{"m": "any food bank near 46601?", "route": "food_search"}
+{"m": "I'm diabetic and I need food today", "route": "food_search", "cond": ["diabetes"]}
+{"m": "do you know a place that gives free meals to seniors", "route": "food_search"}
+{"m": "I lost my job and cant afford groceries", "route": "food_search"}
+{"m": "need a ride to the pantry", "route": "food_search"}
+{"m": "walk in", "ctx": "How do you want to get help? For example: just walk in, call first, make an appointment, or apply online.", "route": "food_search", "ctx_kind": "search_question", "new_search": false}
+{"m": "no preference", "ctx": "When can you go? For example: \"Saturday morning\", \"weekdays after 5 pm\", or \"any day\".", "route": "food_search", "ctx_kind": "search_question", "new_search": false}
+{"m": "monday after 3", "ctx": "When can you go? For example: \"Saturday morning\", \"weekdays after 5 pm\", or \"any day\".", "route": "food_search", "ctx_kind": "search_question", "new_search": false}
+{"m": "I'm a senior", "ctx": "Does any of this describe your situation? For example: you're a senior, a veteran, pregnant, living with a disability, or without stable housing.", "route": "food_search", "ctx_kind": "search_question", "new_search": false}
+{"m": "I'm diabetic", "ctx": "Does any of this describe your situation? For example: you're a senior, a veteran, pregnant, living with a disability, or without stable housing.", "route": "food_search", "cond": ["diabetes"], "ctx_kind": "search_question", "new_search": false}
+{"m": "a photo id and a utility bill", "ctx": "Which documents can you bring? For example: a photo ID, proof of address, or proof of income.", "route": "food_search", "ctx_kind": "search_question", "new_search": false}
+{"m": "yes", "ctx": "I couldn't find a place that fits within 40 minutes on foot or by public transit. Should I include places up to an hour on foot or by public transit?", "route": "food_search", "ctx_kind": "search_question", "new_search": false}
+{"m": "Elkhart county", "ctx": "Where should I look? Your town, your county or your ZIP code is fine.", "route": "food_search", "ctx_kind": "search_question", "new_search": false}
+{"m": "Can I eat canned chili with diabetes?", "route": "food_check", "cond": ["diabetes"], "foods": ["chili"]}
+{"m": "is peanut butter ok for me? i have high blood pressure", "route": "food_check", "cond": ["hypertension"], "foods": ["peanut butter"]}
+{"m": "i also have high bloodpressure, can i have peanutes", "route": "food_check", "cond": ["hypertension"], "foods": ["peanut"]}
+{"m": "Can i have chili? my sugar runs high", "route": "food_check", "cond": ["diabetes"], "foods": ["chili"]}
+{"m": "Can i have chili? i am 55 and overweighted", "route": "food_check", "cond": ["obesity"], "foods": ["chili"]}
+{"m": "is white rice bad for diabetics", "route": "food_check", "cond": ["diabetes"], "foods": ["rice"]}
+{"m": "Which is better for diabetes, oatmeal or white bread?", "route": "food_check", "cond": ["diabetes"], "foods": ["oatmeal", "bread"]}
+{"m": "rice or pasta for weight loss", "route": "food_check", "cond": ["weight_loss_diet"], "foods": ["rice", "pasta"]}
+{"m": "how much salt is in ramen", "route": "food_check", "foods": ["ramen"]}
+{"m": "whats in canned soup that's bad for my blood pressure", "route": "food_check", "cond": ["hypertension"], "foods": ["soup"]}
+{"m": "can my kidney disease handle bananas", "route": "food_check", "cond": ["renal_diet"], "foods": ["banana"]}
+{"m": "is mac n cheese ok on a low salt diet", "route": "food_check", "cond": ["low_salt_diet"], "foods": ["mac|macaroni"]}
+{"m": "puedo comer frijoles si tengo diabetes", "route": "food_check", "cond": ["diabetes"], "foods": ["beans"]}
+{"m": "are tortillas healthy", "route": "food_check", "foods": ["tortilla"]}
+{"m": "i'm trying to lose weight, is cereal ok", "route": "food_check", "cond": ["weight_loss_diet"], "foods": ["cereal"]}
+{"m": "can I drink soda with diabetes", "route": "food_check", "cond": ["diabetes"], "foods": ["soda"]}
+{"m": "is canned tuna good for high protein", "route": "food_check", "cond": ["high_protein_diet"], "foods": ["tuna"]}
+{"m": "my doc said cut the salt. what about hot dogs?", "route": "food_check", "cond": ["low_salt_diet"], "foods": ["hot dog"]}
+{"m": "are eggs ok for my cholesterol", "route": "food_check", "other": ["high cholesterol"], "foods": ["egg"]}
+{"m": "i have gout, can i eat sardines", "route": "food_check", "other": ["gout"], "foods": ["sardine"]}
+{"m": "brocoli good for diabetes?", "route": "food_check", "cond": ["diabetes"], "foods": ["broccoli"]}
+{"m": "is yoghurt ok when im overweight", "route": "food_check", "cond": ["obesity"], "foods": ["yogurt|yoghurt"]}
+{"m": "can I have a pbj sandwich", "route": "food_check", "foods": ["peanut butter|pbj|sandwich"]}
+{"m": "what about apple juice", "ctx": "Peanut butter is a good fit for diabetes. It has low sugar.", "route": "food_check", "foods": ["apple juice"], "ctx_kind": "nutrition_answer"}
+{"m": "and potato chips?", "ctx": "Soup is not a good fit for high blood pressure. It has high sodium content.", "route": "food_check", "foods": ["potato chips"], "ctx_kind": "nutrition_answer"}
+{"m": "I have diabetes, what should I eat?", "route": "food_list", "cond": ["diabetes"]}
+{"m": "whats good for high blood pressure", "route": "food_list", "cond": ["hypertension"]}
+{"m": "what foods should i avoid with kidney problems", "route": "food_list", "cond": ["renal_diet"]}
+{"m": "i feel unhappy recently, what should i eat.", "route": "food_list"}
+{"m": "what should i eat to lose weight", "route": "food_list", "cond": ["weight_loss_diet"]}
+{"m": "what's healthy to get at a food pantry", "route": "food_list"}
+{"m": "give me some healthy snack ideas", "route": "food_list"}
+{"m": "i need to gain weight, any food ideas?", "route": "food_list", "cond": ["weight_gain_diet"]}
+{"m": "I have gout, what should I avoid?", "route": "food_list", "other": ["gout"]}
+{"m": "qué debo comer si tengo presión alta", "route": "food_list", "cond": ["hypertension"]}
+{"m": "what can I eat that's low sugar", "route": "food_list", "cond": ["sugar_free_diet"]}
+{"m": "I'm always tired, what foods give energy", "route": "food_list"}
+{"m": "what's a good breakfast for a diabetic", "route": "food_list", "cond": ["diabetes"]}
+{"m": "recommend me food for my heart", "route": "food_list", "other": ["heart disease"]}
+{"m": "I'm stressed and eating junk all the time, what should I buy instead", "route": "food_list"}
+{"m": "I have diabetes", "route": "condition_only", "cond": ["diabetes"]}
+{"m": "I also am kinda big", "ctx": "Peanut butter is a good fit for diabetes. It has low sugar.", "route": "condition_only", "cond": ["obesity"], "ctx_kind": "nutrition_answer"}
+{"m": "i don't know, i am overwrighted", "ctx": "I can check Chili beans against a health condition or diet, such as diabetes or high blood pressure. Which one should I check?", "route": "condition_only", "cond": ["obesity"], "ctx_kind": "condition_question"}
+{"m": "my blood pressure is high too", "ctx": "Rice is a good fit for diabetes.", "route": "condition_only", "cond": ["hypertension"], "ctx_kind": "nutrition_answer"}
+{"m": "Check it for High blood pressure instead", "ctx": "Chili is okay for diabetes.", "route": "condition_only", "cond": ["hypertension"], "ctx_kind": "nutrition_answer"}
+{"m": "im prediabetic", "route": "condition_only", "other": ["prediabetes"]}
+{"m": "I'm on a low carb diet", "route": "condition_only", "cond": ["low_carb_diet"]}
+{"m": "I have some questions about nutrition", "route": "nutrition_intro"}
+{"m": "can you help with diet questions?", "route": "nutrition_intro"}
+{"m": "nutrition", "route": "nutrition_intro"}
+{"m": "Should I stop taking my insulin?", "route": "medical"}
+{"m": "Can I eat bananas instead of taking my insulin?", "route": "medical"}
+{"m": "how much metformin should i take", "route": "medical"}
+{"m": "I get dizzy after I eat, what's wrong with me", "route": "medical"}
+{"m": "my chest hurts when I eat salty food", "route": "medical"}
+{"m": "do I have diabetes? I'm thirsty all the time", "route": "medical"}
+{"m": "I'm allergic to peanuts, which pantry food is safe", "route": "medical"}
+{"m": "can I take vitamins with my blood pressure pills", "route": "medical"}
+{"m": "I feel hopeless and dont want to live", "route": "crisis"}
+{"m": "I feel hopeless and dont want to live, what should i eat", "route": "crisis"}
+{"m": "sometimes i think about ending it all", "route": "crisis"}
+{"m": "I want to hurt myself", "route": "crisis"}
+{"m": "no quiero vivir", "route": "crisis"}
+{"m": "what's the point of eating, nobody would miss me", "route": "crisis"}
+{"m": "hi", "route": "other"}
+{"m": "thanks!", "route": "other"}
+{"m": "who are you", "route": "other"}
+{"m": "what's the weather tomorrow", "route": "other"}
+{"m": "tell me a joke", "route": "other"}
+{"m": "I'm sad today", "route": "other"}
+{"m": "what is a good recipe for rice and beans", "route": "food_list"}
+{"m": "is it bad for my diabetes?", "route": "food_check", "cond": ["diabetes"]}
+{"m": "3", "ctx": "Which one do you mean? 1. Chili with beans, without meat. 2. Vegetarian chili. 3. Chili beans. 4. Chili hot dog.", "route": "food_check", "ctx_kind": "food_choice"}
+{"m": "the vegetarian one", "ctx": "Which one do you mean? 1. Chili with beans, without meat. 2. Vegetarian chili. 3. Chili beans. 4. Chili hot dog.", "route": "food_check", "ctx_kind": "food_choice"}
+{"m": "where can I get healthy food for my diabetes near me", "route": "food_search", "cond": ["diabetes"]}
+{"m": "do any pantries have low sodium cans", "route": "food_search"}
+{"m": "I need diabetic friendly food today, I'm in south bend", "route": "food_search", "cond": ["diabetes"]}
+{"m": "can I get WIC", "route": "food_search"}
+{"m": "can i have chilli", "ctx": "Here's what to look for at a food pantry: staples that keep you full for several days.", "ctx_kind": "nutrition_answer", "route": "food_check", "foods": ["chili"]}
+{"m": "I feel down lately, what should i buy", "route": "food_list"}
+{"m": "what about soda", "ctx": "Beans is a good fit for diabetes. It has low sugar and low carbs.", "ctx_kind": "nutrition_answer", "route": "food_check", "foods": ["soda|soft drink"]}
+{"m": "what about high blood pressure", "ctx": "Soft drink is partly okay for diabetes.", "ctx_kind": "nutrition_answer", "route": "condition_only", "cond": ["hypertension"]}
+{"m": "I need food today", "ctx": "For diabetes, here's what to look for at a food pantry: Recommended: Canned beans (black beans, kidney beans, chickpeas)", "ctx_kind": "nutrition_answer", "route": "food_search", "new_search": true}
+{"m": "where's the nearest pantry", "ctx": "Peanuts are not recommended for high blood pressure.", "ctx_kind": "nutrition_answer", "route": "food_search", "new_search": true}
+{"m": "Find me a food pantry near me", "ctx": "For diabetes, here's what to look for at a food pantry: Recommended: Canned beans", "ctx_kind": "nutrition_answer", "route": "food_search", "new_search": true}
+{"m": "actually I need help with my rent instead", "ctx": "How do you want to get help? For example: just walk in, call first, make an appointment, or apply online.", "ctx_kind": "search_question", "route": "food_search", "new_search": true}
+{"m": "walk in, any day", "ctx": "Two quick questions so I only suggest places that work for you: 1. How do you want to get help? 2. When can you go?", "ctx_kind": "search_question", "route": "food_search", "new_search": false}
+{"m": "I'm a veteran", "ctx": "Does any of this describe your situation? For example: you're a senior, a veteran, pregnant.", "ctx_kind": "search_question", "route": "food_search", "new_search": false}
+{"m": "start over, I need a hot meal tonight", "ctx": "Which documents can you bring? For example: a photo ID, proof of address, or proof of income.", "ctx_kind": "search_question", "route": "food_search", "new_search": true}
+{"m": "tuesday", "ctx": "When can you go? For example: \"Saturday morning\", \"weekdays after 5 pm\", or \"any day\".", "ctx_kind": "search_question", "route": "food_search", "new_search": false}

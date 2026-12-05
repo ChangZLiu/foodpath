@@ -1,0 +1,24 @@
+{
+  "version": "living-constraints-2026-11-08",
+  "status": "draft: FoodPath-curated, to be reviewed with shelter and street-outreach partners",
+  "about": "Practical limits that change what is worth taking from a pantry, common for people experiencing homelessness (PEH) and others without a stable kitchen. Each flag removes or adjusts pantry categories by their attributes (pantry_map.json).",
+  "flags": {
+    "no_kitchen": {"label": "No place to cook", "question": "Can you cook or heat food where you're staying?",
+                   "skip_attrs": ["needs_cooking"], "skip_reason": "needs cooking",
+                   "tip": "Canned beans, chili, soup, tuna and chicken are already cooked: they are safe to eat cold, straight from the can."},
+    "no_refrigeration": {"label": "No fridge", "question": "Do you have a fridge?",
+                         "skip_attrs": ["perishable"], "skip_reason": "needs a fridge",
+                         "tip": "Without a fridge, eat an opened can or package within 2 hours (1 hour when it's hot out), so pick small cans and single servings."},
+    "no_can_opener": {"label": "No can opener", "question": "Do you have a can opener?",
+                      "adjust_attrs": {"needs_can_opener": "Pick cans with a pull-tab lid, or ask the pantry if they have a can opener to give."}},
+    "limited_storage": {"label": "Little space to store or carry", "question": "Do you have to carry everything with you?",
+                        "adjust_attrs": {"heavy": "Heavy: take only what you can carry."},
+                        "tip": "Take smaller packs and single servings if they have them."},
+    "dental_problems": {"label": "Hard to chew", "question": "Is it hard for you to chew hard foods?",
+                        "skip_attrs": ["hard_texture"], "skip_reason": "hard to chew"}
+  },
+  "assume_when_eligibility": {
+    "homeless": ["no_kitchen", "no_refrigeration", "no_can_opener", "limited_storage"]
+  },
+  "assume_reason": "You told me you don't have a stable place to stay, so I assumed you can't cook or keep food cold. Tell me if that's wrong."
+}

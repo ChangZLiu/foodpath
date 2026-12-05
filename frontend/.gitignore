@@ -1,0 +1,10 @@
+node_modules
+dist
+dev-dist
+*.tsbuildinfo
+.env.local
+.env.*.local
+test-results
+playwright-report
+ios
+android

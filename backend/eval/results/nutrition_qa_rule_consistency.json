@@ -1,0 +1,206 @@
+{
+  "rows": 13802,
+  "tags": {
+    "rows_compared": 13802,
+    "food_not_in_our_table": 0,
+    "equal_with_our_boundary (<= low, > high)": 290,
+    "equal_with_strict_boundary (< low, > high)": 290,
+    "differences": [
+      {
+        "side": "ours_only",
+        "tag": "low_fiber",
+        "n": 12904
+      },
+      {
+        "side": "ours_only",
+        "tag": "high_phosphorus",
+        "n": 6643
+      },
+      {
+        "side": "ours_only",
+        "tag": "high_vitamin_b12",
+        "n": 5132
+      },
+      {
+        "side": "ours_only",
+        "tag": "high_calcium",
+        "n": 1242
+      },
+      {
+        "side": "ours_only",
+        "tag": "high_iron",
+        "n": 683
+      },
+      {
+        "side": "ours_only",
+        "tag": "high_vitamin_c",
+        "n": 592
+      },
+      {
+        "side": "ours_only",
+        "tag": "high_folic_acid",
+        "n": 417
+      },
+      {
+        "side": "ours_only",
+        "tag": "high_vitamin_d",
+        "n": 240
+      },
+      {
+        "side": "ours_only",
+        "tag": "high_fiber",
+        "n": 102
+      },
+      {
+        "side": "ours_only",
+        "tag": "high_potassium",
+        "n": 51
+      },
+      {
+        "side": "ours_only",
+        "tag": "low_protein",
+        "n": 17
+      }
+    ]
+  },
+  "edges": {
+    "rows_compared": 13802,
+    "equal": 13801,
+    "rows_with_opioid_misuse (excluded from our rules)": 1079,
+    "differences": [
+      {
+        "side": "ours_only",
+        "relation": "contradict",
+        "condition": "weight_gain_diet",
+        "tag": "low_protein",
+        "n": 1
+      }
+    ],
+    "examples": [
+      {
+        "food": "Taquito, beef or pork",
+        "statuses": [
+          "diabetes",
+          "weight_gain_diet"
+        ],
+        "gold": [
+          [
+            "diabetes",
+            "match",
+            "low_carb"
+          ],
+          [
+            "diabetes",
+            "match",
+            "low_sugar"
+          ],
+          [
+            "weight_gain_diet",
+            "match",
+            "high_calorie"
+          ]
+        ],
+        "ours": [
+          [
+            "diabetes",
+            "match",
+            "low_carb"
+          ],
+          [
+            "diabetes",
+            "match",
+            "low_sugar"
+          ],
+          [
+            "weight_gain_diet",
+            "contradict",
+            "low_protein"
+          ],
+          [
+            "weight_gain_diet",
+            "match",
+            "high_calorie"
+          ]
+        ]
+      }
+    ]
+  },
+  "verdict": {
+    "rows": 12724,
+    "spec_rule_vs_gold_yes_no": {
+      "good_fit / Yes": 5971,
+      "mixed / No": 673,
+      "mixed / Yes": 306,
+      "not_recommended / No": 5774
+    },
+    "agreement_where_spec_rule_decides": 1.0,
+    "rows_where_foodpath_all_requirements_rule_changes_the_spec_verdict": 1012
+  },
+  "requirements_seen_in_gold_edges": {
+    "Diabetic diet": {
+      "low_carb": 1017,
+      "low_sugar": 786,
+      "opposite:high_sugar": 137,
+      "opposite:high_carb": 18
+    },
+    "High protein diet": {
+      "opposite:low_protein": 1376,
+      "high_protein": 279
+    },
+    "Low carbohydrate diet": {
+      "low_carb": 2365,
+      "opposite:high_carb": 76
+    },
+    "Low fat/Low cholesterol diet": {
+      "low_cholesterol": 1425,
+      "opposite:high_cholesterol": 1226,
+      "low_saturated_fat": 1154,
+      "opposite:high_saturated_fat": 722
+    },
+    "Low salt/Low sodium diet": {
+      "opposite:high_sodium": 990,
+      "low_sodium": 63
+    },
+    "Renal/Kidney diet": {
+      "low_protein": 648,
+      "opposite:high_protein": 85
+    },
+    "Sugar free/Low sugar diet": {
+      "low_sugar": 1995,
+      "opposite:high_sugar": 354
+    },
+    "Weight gain/Muscle building diet": {
+      "opposite:low_protein": 716,
+      "high_calorie": 134,
+      "high_protein": 103,
+      "opposite:low_calorie": 25
+    },
+    "Weight loss/Low calorie diet": {
+      "opposite:high_calorie": 632,
+      "low_calorie": 78
+    },
+    "diabetes": {
+      "low_carb": 1726,
+      "low_sugar": 1302,
+      "opposite:high_sugar": 227,
+      "opposite:high_carb": 32
+    },
+    "hypertension": {
+      "opposite:high_sodium": 2904,
+      "low_sodium": 154
+    },
+    "obesity": {
+      "opposite:high_calorie": 1901,
+      "low_calorie": 215
+    },
+    "opioid_misuse": {
+      "opposite:low_protein": 870,
+      "opposite:high_sodium": 863,
+      "low_sugar": 538,
+      "opposite:high_sugar": 275,
+      "high_protein": 88,
+      "low_sodium": 40
+    }
+  },
+  "kb_version": "GLEN-Benchmark-45be443+qa-rules-2026-11-09"
+}

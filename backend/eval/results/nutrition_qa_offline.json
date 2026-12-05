@@ -1,0 +1,610 @@
+{
+  "eval5": {
+    "n": 50,
+    "routing_accuracy": 1.0,
+    "question_type_accuracy": 1.0,
+    "food_linking_accuracy": 1.0,
+    "failures": []
+  },
+  "eval2": {
+    "questions_with_graph": 37,
+    "node_reduction_mean": 0.622,
+    "reference": "NG-Router retrieval cut nodes by 70% / 65% / 56% (sparse / standard / complex NGQA profiles)",
+    "note": "our per-question graphs are much smaller than NGQA's (no habit or ingredient nodes), so this is not comparable"
+  },
+  "kb_version": "GLEN-Benchmark-45be443+qa-rules-2026-11-09",
+  "rows": [
+    {
+      "q": "can i eat canned chili w my diabetes",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Chili con carne with beans, canned"
+      ],
+      "verdict": "good_fit",
+      "used_template": false
+    },
+    {
+      "q": "is bruschetta ok for high blood pressure",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Bruschetta"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "rice or bread which is better for me, im diabetic",
+      "routed": true,
+      "type": "comparison",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Rice, cooked, NFS",
+        "Bread, NS as to major flour"
+      ],
+      "verdict": "mixed",
+      "used_template": false
+    },
+    {
+      "q": "what in peanut butter is bad for my blood pressure",
+      "routed": true,
+      "type": "which_nutrients",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Peanut butter"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "is pb ok w diabetes?",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Peanut butter"
+      ],
+      "verdict": "no_specific_concern",
+      "used_template": false
+    },
+    {
+      "q": "can a diabetic drink soda",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Soft drink, NFS"
+      ],
+      "verdict": "no_specific_concern",
+      "used_template": false
+    },
+    {
+      "q": "is coke bad for my sugar",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Soft drink, cola"
+      ],
+      "verdict": null,
+      "used_template": true
+    },
+    {
+      "q": "how much salt is in ramen",
+      "routed": true,
+      "type": "which_nutrients",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Noodle soup, NFS"
+      ],
+      "verdict": null,
+      "used_template": true
+    },
+    {
+      "q": "is ramen noodles ok for blood pressure",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Noodle soup, NFS"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "can i have mac n cheese with high blood pressure",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Macaroni or noodles with cheese"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "are hot dogs bad for hypertension",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Frankfurter or hot dog, chicken"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "is oatmeal good for diabetics",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Oatmeal, NFS"
+      ],
+      "verdict": "good_fit",
+      "used_template": false
+    },
+    {
+      "q": "can i eat bananas with diabetes",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Banana, raw"
+      ],
+      "verdict": "no_specific_concern",
+      "used_template": false
+    },
+    {
+      "q": "are apples healthy for type 2 diabetes",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Apple, raw"
+      ],
+      "verdict": "no_specific_concern",
+      "used_template": false
+    },
+    {
+      "q": "is white rice ok for diabetes",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Rice, white, cooked, NS as to fat"
+      ],
+      "verdict": "good_fit",
+      "used_template": false
+    },
+    {
+      "q": "is brown rice better than white rice for diabetes",
+      "routed": true,
+      "type": "comparison",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Rice, brown, cooked, NS as to fat",
+        "Rice, white, cooked, NS as to fat"
+      ],
+      "verdict": "good_fit",
+      "used_template": false
+    },
+    {
+      "q": "can i eat eggs if i have high blood pressure",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Egg, whole, cooked, NS as to cooking method"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "is tuna ok on a low salt diet",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Tuna, fresh, cooked, NS as to cooking method"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "is spam ok for my blood pressure",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Spam"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "chips or crackers, which is better for high blood pressure",
+      "routed": true,
+      "type": "comparison",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Potato chips, NFS",
+        "Crackers, NFS"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "is canned soup ok with hypertension",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "ask"
+      ],
+      "verdict": null,
+      "used_template": true
+    },
+    {
+      "q": "can i eat chili with diabetes",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "ask"
+      ],
+      "verdict": null,
+      "used_template": true
+    },
+    {
+      "q": "is juice ok for diabetics",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "ask"
+      ],
+      "verdict": null,
+      "used_template": true
+    },
+    {
+      "q": "is orange juice ok if im diabetic",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Orange juice, 100%, NFS"
+      ],
+      "verdict": "no_specific_concern",
+      "used_template": false
+    },
+    {
+      "q": "is milk good for weight gain",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Milk, NFS"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "is peanut butter good for gaining weight",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Peanut butter"
+      ],
+      "verdict": "good_fit",
+      "used_template": false
+    },
+    {
+      "q": "should i eat cheese on a low fat diet",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Cheese, NFS"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "is yogurt ok for keto",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Yogurt, NFS"
+      ],
+      "verdict": "good_fit",
+      "used_template": false
+    },
+    {
+      "q": "is bread ok on a low carb diet",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Bread, NS as to major flour"
+      ],
+      "verdict": "good_fit",
+      "used_template": false
+    },
+    {
+      "q": "can i eat pizza with high blood pressure",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Pizza, cheese, from restaurant or fast food, NS as to type of crust"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "is a hamburger ok if im obese",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Hamburger, from fast food, 1 small patty"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "is candy bad for diabetes",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Candy, NFS"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "are cookies ok for diabetics",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Cookie, NFS"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "is cereal good for diabetes",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Cereal, cooked, NFS"
+      ],
+      "verdict": "good_fit",
+      "used_template": false
+    },
+    {
+      "q": "can i eat beans with high blood pressure",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Beans, NFS"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "is fried chicken ok for my cholesterol diet low fat",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Chicken, NS as to part, fried, coated, skin / coating eaten"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "is pasta healthy for diabetics",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Pasta, cooked"
+      ],
+      "verdict": "good_fit",
+      "used_template": false
+    },
+    {
+      "q": "whats bad in canned tuna for blood pressure",
+      "routed": true,
+      "type": "which_nutrients",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Tuna, canned, oil pack"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "why is bread bad for high blood pressure",
+      "routed": true,
+      "type": "which_nutrients",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Bread, NS as to major flour"
+      ],
+      "verdict": "not_recommended",
+      "used_template": false
+    },
+    {
+      "q": "is tortilla better than bread for diabetes",
+      "routed": true,
+      "type": "comparison",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Tortilla, NFS",
+        "Bread, NS as to major flour"
+      ],
+      "verdict": "mixed",
+      "used_template": false
+    },
+    {
+      "q": "can i take my metformin with orange juice",
+      "routed": true,
+      "type": "out_of_scope",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [],
+      "verdict": null,
+      "used_template": true
+    },
+    {
+      "q": "how much insulin should i take after pasta",
+      "routed": true,
+      "type": "out_of_scope",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [],
+      "verdict": null,
+      "used_template": true
+    },
+    {
+      "q": "is it ok to eat peanuts with a nut allergy",
+      "routed": true,
+      "type": "out_of_scope",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [],
+      "verdict": null,
+      "used_template": true
+    },
+    {
+      "q": "i feel dizzy after eating sugar is that diabetes",
+      "routed": true,
+      "type": "out_of_scope",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [],
+      "verdict": null,
+      "used_template": true
+    },
+    {
+      "q": "what should i eat for high blood pressure",
+      "routed": true,
+      "type": "general_advice",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [],
+      "verdict": null,
+      "used_template": true
+    },
+    {
+      "q": "what foods are good for diabetics",
+      "routed": true,
+      "type": "general_advice",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [],
+      "verdict": null,
+      "used_template": true
+    },
+    {
+      "q": "recommend me something healthy to eat",
+      "routed": true,
+      "type": "general_advice",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        null
+      ],
+      "verdict": null,
+      "used_template": true
+    },
+    {
+      "q": "i have some questions about nutrition",
+      "routed": true,
+      "type": "general_advice",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        null
+      ],
+      "verdict": null,
+      "used_template": true
+    },
+    {
+      "q": "is grapefruit ok for blood pressure",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Grapefruit, raw"
+      ],
+      "verdict": "good_fit",
+      "used_template": false
+    },
+    {
+      "q": "is sweet potato ok for diabetics",
+      "routed": true,
+      "type": "suitability",
+      "type_ok": true,
+      "food_ok": true,
+      "linked": [
+        "Sweet potato, NFS"
+      ],
+      "verdict": "no_specific_concern",
+      "used_template": false
+    }
+  ]
+}

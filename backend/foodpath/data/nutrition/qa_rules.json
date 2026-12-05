@@ -1,0 +1,422 @@
+{
+  "version": "qa-rules-2026-11-09",
+  "status": "draft: interim values from the Nutrition Q&A Module Spec (2026-11-09), which copies NG-Router (arXiv 2510.09854) Appendix B Tables 5 and 7; replace with the NGQA release files when obtained and report any difference. Ships only after clinical sign-off.",
+  "per": "100 g",
+  "boundary": {
+    "rule": "low = value <= low threshold, high = value > high threshold",
+    "why": "the spec's open question defaults to strict inequality, but recomputing GLEN-Bench's published NGQA tags (final_food_list.csv, 9,639 foods) with '<= low' and '> high' reproduces them exactly, and the pantry guide already tags with this rule; confirm with Kaiwen"
+  },
+  "thresholds": {
+    "calorie": {
+      "unit": "kcal",
+      "low": 40,
+      "high": 225,
+      "nrv": 2000,
+      "label": "calories",
+      "source": "NG-Router App. B Table 5 (NGQA; WHO / UK FSA / EU / Codex)"
+    },
+    "carb": {
+      "unit": "g",
+      "low": 55,
+      "high": 75,
+      "nrv": null,
+      "label": "carbohydrates",
+      "source": "NG-Router App. B Table 5"
+    },
+    "protein": {
+      "unit": "g",
+      "low": 10,
+      "high": 15,
+      "nrv": 50,
+      "label": "protein",
+      "source": "NG-Router App. B Table 5"
+    },
+    "saturated_fat": {
+      "unit": "g",
+      "low": 1.5,
+      "high": 5,
+      "nrv": 20,
+      "label": "saturated fat",
+      "source": "NG-Router App. B Table 5"
+    },
+    "cholesterol": {
+      "unit": "mg",
+      "low": 20,
+      "high": 40,
+      "nrv": 300,
+      "label": "cholesterol",
+      "source": "NG-Router App. B Table 5"
+    },
+    "sugar": {
+      "unit": "g",
+      "low": 5,
+      "high": 22.5,
+      "nrv": null,
+      "label": "sugar",
+      "source": "NG-Router App. B Table 5"
+    },
+    "fiber": {
+      "unit": "g",
+      "low": 3,
+      "high": 6,
+      "nrv": null,
+      "label": "fiber",
+      "source": "NG-Router App. B Table 5"
+    },
+    "sodium": {
+      "unit": "mg",
+      "low": 120,
+      "high": 200,
+      "nrv": 2000,
+      "label": "sodium",
+      "source": "NG-Router App. B Table 5"
+    },
+    "potassium": {
+      "unit": "mg",
+      "low": 0,
+      "high": 525,
+      "nrv": 3500,
+      "label": "potassium",
+      "source": "NG-Router App. B Table 5"
+    },
+    "phosphorus": {
+      "unit": "mg",
+      "low": 0,
+      "high": 105,
+      "nrv": 700,
+      "label": "phosphorus",
+      "source": "NG-Router App. B Table 5"
+    },
+    "iron": {
+      "unit": "mg",
+      "low": 0,
+      "high": 3.3,
+      "nrv": 22,
+      "label": "iron",
+      "source": "NG-Router App. B Table 5"
+    },
+    "calcium": {
+      "unit": "mg",
+      "low": 0,
+      "high": 150,
+      "nrv": 1000,
+      "label": "calcium",
+      "source": "NG-Router App. B Table 5"
+    },
+    "folic_acid": {
+      "unit": "ug",
+      "low": 0,
+      "high": 60,
+      "nrv": 400,
+      "label": "folic acid",
+      "source": "NG-Router App. B Table 5"
+    },
+    "vitamin_c": {
+      "unit": "mg",
+      "low": 0,
+      "high": 15,
+      "nrv": 100,
+      "label": "vitamin C",
+      "source": "NG-Router App. B Table 5"
+    },
+    "vitamin_d": {
+      "unit": "ug",
+      "low": 0,
+      "high": 2.25,
+      "nrv": 15,
+      "label": "vitamin D",
+      "source": "NG-Router App. B Table 5"
+    },
+    "vitamin_b12": {
+      "unit": "ug",
+      "low": 0,
+      "high": 0.36,
+      "nrv": 2.4,
+      "label": "vitamin B12",
+      "source": "NG-Router App. B Table 5"
+    }
+  },
+  "requirements": {
+    "obesity": {
+      "label": "obesity",
+      "kind": "condition",
+      "requires": [
+        "low_calorie"
+      ],
+      "aliases": [
+        "obesity",
+        "obese",
+        "overweight"
+      ],
+      "source": "NG-Router App. B Table 7"
+    },
+    "hypertension": {
+      "label": "high blood pressure",
+      "kind": "condition",
+      "requires": [
+        "low_sodium"
+      ],
+      "aliases": [
+        "hypertension",
+        "high blood pressure",
+        "blood pressure",
+        "htn"
+      ],
+      "source": "NG-Router App. B Table 7"
+    },
+    "diabetes": {
+      "label": "diabetes",
+      "kind": "condition",
+      "requires": [
+        "low_sugar",
+        "low_carb"
+      ],
+      "aliases": [
+        "diabetes",
+        "diabetic",
+        "type 2 diabetes",
+        "type 1 diabetes",
+        "t2d",
+        "high blood sugar"
+      ],
+      "source": "NG-Router App. B Table 7"
+    },
+    "weight_loss_diet": {
+      "label": "a low-calorie diet",
+      "kind": "diet",
+      "requires": [
+        "low_calorie"
+      ],
+      "aliases": [
+        "weight loss",
+        "lose weight",
+        "losing weight",
+        "low calorie",
+        "low-calorie",
+        "low calorie diet"
+      ],
+      "source": "NG-Router App. B Table 7"
+    },
+    "low_fat_diet": {
+      "label": "a low-fat diet",
+      "kind": "diet",
+      "requires": [
+        "low_cholesterol",
+        "low_saturated_fat"
+      ],
+      "aliases": [
+        "low fat",
+        "low-fat",
+        "low cholesterol diet",
+        "low-cholesterol diet",
+        "low fat diet"
+      ],
+      "source": "NG-Router App. B Table 7"
+    },
+    "low_salt_diet": {
+      "label": "a low-salt diet",
+      "kind": "diet",
+      "requires": [
+        "low_sodium"
+      ],
+      "aliases": [
+        "low salt",
+        "low-salt",
+        "low sodium",
+        "low-sodium",
+        "salt-free",
+        "salt free",
+        "no salt diet"
+      ],
+      "source": "NG-Router App. B Table 7"
+    },
+    "sugar_free_diet": {
+      "label": "a low-sugar diet",
+      "kind": "diet",
+      "requires": [
+        "low_sugar"
+      ],
+      "aliases": [
+        "sugar free",
+        "sugar-free",
+        "low sugar",
+        "low-sugar",
+        "no sugar diet"
+      ],
+      "source": "NG-Router App. B Table 7"
+    },
+    "diabetic_diet": {
+      "label": "a diabetic diet",
+      "kind": "diet",
+      "requires": [
+        "low_sugar",
+        "low_carb"
+      ],
+      "aliases": [
+        "diabetic diet"
+      ],
+      "source": "NG-Router App. B Table 7"
+    },
+    "weight_gain_diet": {
+      "label": "a weight-gain diet",
+      "kind": "diet",
+      "requires": [
+        "high_calorie",
+        "high_protein"
+      ],
+      "aliases": [
+        "weight gain",
+        "gain weight",
+        "gaining weight",
+        "build muscle",
+        "building muscle",
+        "muscle building",
+        "bulking"
+      ],
+      "source": "NG-Router App. B Table 7"
+    },
+    "low_carb_diet": {
+      "label": "a low-carb diet",
+      "kind": "diet",
+      "requires": [
+        "low_carb"
+      ],
+      "aliases": [
+        "low carb",
+        "low-carb",
+        "low carbohydrate",
+        "keto"
+      ],
+      "source": "NG-Router App. B Table 7"
+    },
+    "high_protein_diet": {
+      "label": "a high-protein diet",
+      "kind": "diet",
+      "requires": [
+        "high_protein"
+      ],
+      "aliases": [
+        "high protein",
+        "high-protein",
+        "more protein"
+      ],
+      "source": "NG-Router App. B Table 7"
+    },
+    "renal_diet": {
+      "label": "a kidney diet",
+      "kind": "diet",
+      "requires": [
+        "low_protein"
+      ],
+      "aliases": [
+        "kidney disease",
+        "kidney diet",
+        "renal diet",
+        "renal",
+        "ckd",
+        "chronic kidney disease"
+      ],
+      "source": "NG-Router App. B Table 7",
+      "review": "conflicts with the pantry guide, which does not apply low_protein for kidney disease (protein needs depend on the stage and are higher on dialysis); 'dialysis' is deliberately not an alias and is answered as unknown. Needs the clinical reviewer's decision."
+    }
+  },
+  "unknown_condition_terms": {
+    "prediabetes": "prediabetes",
+    "pre-diabetes": "prediabetes",
+    "prediabetic": "prediabetes",
+    "pre-diabetic": "prediabetes",
+    "dialysis": "dialysis",
+    "high cholesterol": "high cholesterol",
+    "cholesterol": "high cholesterol",
+    "heart disease": "heart disease",
+    "heart failure": "heart failure",
+    "stroke": "stroke",
+    "gout": "gout",
+    "celiac": "celiac disease",
+    "coeliac": "celiac disease",
+    "gluten": "gluten intolerance",
+    "lactose": "lactose intolerance",
+    "anemia": "anemia",
+    "anaemia": "anemia",
+    "liver disease": "liver disease",
+    "fatty liver": "liver disease",
+    "cirrhosis": "liver disease",
+    "hepatitis": "liver disease",
+    "cancer": "cancer",
+    "chemo": "cancer treatment",
+    "crohn": "Crohn's disease",
+    "colitis": "colitis",
+    "ibs": "IBS",
+    "acid reflux": "acid reflux",
+    "gerd": "acid reflux",
+    "pregnant": "pregnancy",
+    "pregnancy": "pregnancy",
+    "breastfeeding": "breastfeeding",
+    "pcos": "PCOS",
+    "thyroid": "a thyroid condition",
+    "osteoporosis": "osteoporosis",
+    "hiv": "HIV",
+    "copd": "COPD",
+    "dementia": "dementia",
+    "eating disorder": "an eating disorder",
+    "anorexia": "an eating disorder"
+  },
+  "excluded": {
+    "opioid_misuse": "present in the source table; the app does not accept, infer or reason about substance use",
+    "health_indicator_thresholds": "source Table 6 (BMI, blood pressure, glucose, ...) labels survey respondents from lab values; users state their own conditions and the app never asks for or interprets lab results",
+    "dietary_habits": "NGQA habit nodes are not modeled: not collected, and NG-Router's own retrieval scored them as noise",
+    "ingredients": "the packaged FNDDS table (via GLEN-Bench) has no ingredient lists, so ingredient nodes are not built yet"
+  },
+  "food_aliases": {
+    "soda": "soft drink",
+    "pop": "soft drink",
+    "coke": "soft drink cola",
+    "chips": "potato chips",
+    "potato chip": "potato chips",
+    "mac and cheese": "macaroni or noodles with cheese",
+    "mac n cheese": "macaroni or noodles with cheese",
+    "pb": "peanut butter",
+    "oj": "orange juice",
+    "ramen": "ramen noodle soup",
+    "instant noodles": "ramen noodle soup",
+    "pbj": "peanut butter jelly sandwich",
+    "fries": "french fries",
+    "hotdog": "frankfurter or hot dog",
+    "hot dog": "frankfurter or hot dog",
+    "spaghetti": "spaghetti",
+    "oats": "oatmeal",
+    "yoghurt": "yogurt"
+  },
+  "texts": {
+    "disclaimer": "This is general nutrition information, not medical advice.",
+    "referral": "I can't help with medicines, doses, symptoms, diagnoses or allergies. Please ask a doctor, pharmacist or dietitian. If you feel very unwell, call 911.",
+    "general_advice": "I can't make a food list for a health condition yet. I can find food near you, and the plan shows what to look for there. Tell me your city or ZIP code to start.",
+    "intro": "Sure. Ask me about a food, for example \"Can I eat canned chili with diabetes?\" Tell me any health condition or diet you want me to check it against.",
+    "no_conditions": "I can check {food} against a health condition or diet, such as diabetes or high blood pressure. Which one should I check?",
+    "no_food": "I couldn't find \"{mention}\" in our food data. Could you name the food another way?",
+    "no_mention": "Which food would you like me to check?",
+    "unknown_condition": "I can't advise on {conditions}. Please ask a doctor or dietitian about it.",
+    "unavailable": "I can't answer nutrition questions yet. I can help you find food near you: tell me your city or ZIP code.",
+    "clarify_food": "Which one do you mean?",
+    "resume": "Back to finding help: {question}",
+    "condition_unknown": "Without a health condition or diet I can't say whether {food} fits you. If you tell me one later, for example diabetes, high blood pressure or being overweight, I'll check it.",
+    "condition_none": "None of these",
+    "not_covered": "(not covered)",
+    "list_intro_for": "For {conditions}, here's what to look for at a food pantry:",
+    "list_intro": "Here's what to look for at a food pantry: staples that keep you full for several days.",
+    "list_take": "Recommended:",
+    "list_avoid": "Not recommended, or go easy on:",
+    "list_tailor": "Tell me a health condition or diet, and I'll tailor this list.",
+    "list_mood": "I'm sorry you've been feeling this way. Regular meals help keep your energy steady.",
+    "list_mood_note": "Food can't fix low mood. If you've felt this way for a couple of weeks, a doctor or counselor can help.",
+    "list_crisis": "If you're thinking about hurting yourself, please call or text 988 now (Suicide & Crisis Lifeline: free, any time). You don't have to go through this alone.",
+    "list_crisis_more": "When you're ready, I can also help you find food near you.",
+    "offer_unclear": "Sorry, I couldn't tell what you're asking. I can answer questions about foods and what to eat, for example \"Is oatmeal OK with diabetes?\" or \"What can I eat without a kitchen?\" Did you want to find a food pantry instead?",
+    "offer_search": "It sounds like you're looking for food help. Do you want me to search for a food pantry near you? I'll ask where you are first.",
+    "offer_search_option": "Find a food pantry near me",
+    "offer_ask_option": "Ask a nutrition question",
+    "list_intro_living": "Without {limits}, here's what works best from a food pantry:",
+    "list_intro_for_living": "For {conditions}, without {limits}, here's what to look for at a food pantry:",
+    "list_skipped": "Left out: {items}."
+  }
+}

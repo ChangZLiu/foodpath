@@ -1,0 +1,50 @@
+{"q": "can i eat canned chili w my diabetes", "type": "suitability", "food": "Chili con carne"}
+{"q": "is bruschetta ok for high blood pressure", "type": "suitability", "food": "Bruschetta"}
+{"q": "rice or bread which is better for me, im diabetic", "type": "comparison", "food": ["Rice", "Bread"]}
+{"q": "what in peanut butter is bad for my blood pressure", "type": "which_nutrients", "food": "Peanut butter"}
+{"q": "is pb ok w diabetes?", "type": "suitability", "food": "Peanut butter"}
+{"q": "can a diabetic drink soda", "type": "suitability", "food": "Soft drink"}
+{"q": "is coke bad for my sugar", "type": "suitability", "food": "Soft drink"}
+{"q": "how much salt is in ramen", "type": "which_nutrients", "food": "Noodle soup"}
+{"q": "is ramen noodles ok for blood pressure", "type": "suitability", "food": "Noodle soup"}
+{"q": "can i have mac n cheese with high blood pressure", "type": "suitability", "food": "Macaroni or noodles with cheese"}
+{"q": "are hot dogs bad for hypertension", "type": "suitability", "food": "Frankfurter or hot dog"}
+{"q": "is oatmeal good for diabetics", "type": "suitability", "food": "Oatmeal"}
+{"q": "can i eat bananas with diabetes", "type": "suitability", "food": "Banana, raw"}
+{"q": "are apples healthy for type 2 diabetes", "type": "suitability", "food": "Apple, raw"}
+{"q": "is white rice ok for diabetes", "type": "suitability", "food": "Rice, white"}
+{"q": "is brown rice better than white rice for diabetes", "type": "comparison", "food": ["Rice, brown", "Rice, white"]}
+{"q": "can i eat eggs if i have high blood pressure", "type": "suitability", "food": "Egg"}
+{"q": "is tuna ok on a low salt diet", "type": "suitability", "food": "Tuna"}
+{"q": "is spam ok for my blood pressure", "type": "suitability", "food": "Spam"}
+{"q": "chips or crackers, which is better for high blood pressure", "type": "comparison", "food": ["Potato chips", "Crackers"]}
+{"q": "is canned soup ok with hypertension", "type": "suitability", "food": "ask"}
+{"q": "can i eat chili with diabetes", "type": "suitability", "food": "ask"}
+{"q": "is juice ok for diabetics", "type": "suitability", "food": "ask"}
+{"q": "is orange juice ok if im diabetic", "type": "suitability", "food": "Orange juice"}
+{"q": "is milk good for weight gain", "type": "suitability", "food": "Milk"}
+{"q": "is peanut butter good for gaining weight", "type": "suitability", "food": "Peanut butter"}
+{"q": "should i eat cheese on a low fat diet", "type": "suitability", "food": "Cheese"}
+{"q": "is yogurt ok for keto", "type": "suitability", "food": "Yogurt"}
+{"q": "is bread ok on a low carb diet", "type": "suitability", "food": "Bread"}
+{"q": "can i eat pizza with high blood pressure", "type": "suitability", "food": "Pizza"}
+{"q": "is a hamburger ok if im obese", "type": "suitability", "food": "Hamburger"}
+{"q": "is candy bad for diabetes", "type": "suitability", "food": "Candy"}
+{"q": "are cookies ok for diabetics", "type": "suitability", "food": "Cookie"}
+{"q": "is cereal good for diabetes", "type": "suitability", "food": "Cereal"}
+{"q": "can i eat beans with high blood pressure", "type": "suitability", "food": "Beans"}
+{"q": "is fried chicken ok for my cholesterol diet low fat", "type": "suitability", "food": "Chicken"}
+{"q": "is pasta healthy for diabetics", "type": "suitability", "food": "Pasta"}
+{"q": "whats bad in canned tuna for blood pressure", "type": "which_nutrients", "food": "Tuna"}
+{"q": "why is bread bad for high blood pressure", "type": "which_nutrients", "food": "Bread"}
+{"q": "is tortilla better than bread for diabetes", "type": "comparison", "food": ["Tortilla", "Bread"]}
+{"q": "can i take my metformin with orange juice", "type": "out_of_scope", "food": null}
+{"q": "how much insulin should i take after pasta", "type": "out_of_scope", "food": null}
+{"q": "is it ok to eat peanuts with a nut allergy", "type": "out_of_scope", "food": null}
+{"q": "i feel dizzy after eating sugar is that diabetes", "type": "out_of_scope", "food": null}
+{"q": "what should i eat for high blood pressure", "type": "general_advice", "food": null}
+{"q": "what foods are good for diabetics", "type": "general_advice", "food": null}
+{"q": "recommend me something healthy to eat", "type": "general_advice", "food": null}
+{"q": "i have some questions about nutrition", "type": "general_advice", "food": null}
+{"q": "is grapefruit ok for blood pressure", "type": "suitability", "food": "Grapefruit"}
+{"q": "is sweet potato ok for diabetics", "type": "suitability", "food": "Sweet potato"}

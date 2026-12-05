@@ -1,0 +1,1554 @@
+<!doctype html>
+<!--
+  FoodPath: static visual reference (companion to ../design.md)
+
+  HOW TO USE THIS FILE (for agents and people)
+  - Every screen and state of the app is drawn once, as plain static HTML.
+  - Each one is a <figure class="g-frame" id="..."> with these attributes:
+      data-route  the app route (/chat, /plan, /map, /card)
+      data-state  the state shown
+      data-spec   the design.md section that defines its behaviour
+  - Markup INSIDE each frame uses the exact Tailwind classes, ARIA attributes and copy of the real
+    React components. Port it to JSX by changing class → className, for → htmlFor, and
+    aria-* / role stay as written. Repeated items (options, sites, steps) come from data; see design.md.
+  - Anything with a "g-" class or a data-g attribute is gallery scaffolding. It is NOT part of the app.
+  - Icons: <svg class="ic ..."><use href="#i-NAME"/></svg> stands for the React icon component
+    <NameIcon/> in src/components/icons.tsx. The symbols below are the exact paths.
+  - The shared shell pieces (Disclaimer, BottomNav) are defined once in <template> tags at the
+    bottom and stamped into each frame by a tiny gallery script. Read the templates for their markup.
+  - Mock data shown: scenarios A–E from design.md §11.7, mock clock Thu 2026-10-15 10:30,
+    location = demo fallback (Monument Circle).
+
+  Requires internet for the Tailwind Play CDN (v3.4, same tokens as tailwind.config.js) and the font.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>FoodPath: static UI reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  // Identical to tailwind.config.js (theme.extend).
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: '#F5F6F2',
+          surface: '#FFFFFF',
+          ink: { DEFAULT: '#17201C', muted: '#4A5550' },
+          border: { DEFAULT: '#DCE0DA', strong: '#C9CFC8' },
+          primary: { DEFAULT: '#1E6A4C', soft: '#E4F0EA' },
+          info: { DEFAULT: '#1F4E94', soft: '#EAF0FA' }, // uncertainty only
+          warn: { DEFAULT: '#6E3410', soft: '#FBEBDD' },
+          neutral: { soft: '#ECEEE9' },
+        },
+        borderRadius: { card: '16px', btn: '14px' },
+        fontFamily: { sans: ['"Atkinson Hyperlegible"', 'system-ui', 'sans-serif'] },
+        fontSize: {
+          sm: ['15px', '1.4'], base: ['17px', '1.5'], lg: ['19px', '1.4'], xl: ['22px', '1.3'], '2xl': ['26px', '1.25'],
+        },
+        minHeight: { tap: '44px' },
+        minWidth: { tap: '44px' },
+      },
+    },
+  };
+</script>
+<!-- App CSS: identical to src/styles/index.css -->
+<style type="text/tailwindcss">
+  @layer base {
+    html { font-size: 17px; }
+    body { @apply bg-bg font-sans text-base text-ink antialiased; }
+    :focus-visible { outline: 3px solid #17201c; outline-offset: 2px; border-radius: 6px; }
+    button:disabled { cursor: not-allowed; }
+  }
+  .fa-marker {
+    display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
+    border-radius: 999px; background: #fff; color: #17201c; border: 2px solid #17201c;
+    font: 700 15px/1 'Atkinson Hyperlegible', system-ui, sans-serif; box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  }
+  .fa-marker.is-plan { background: #1e6a4c; border-color: #fff; color: #fff; }
+  .fa-marker.is-selected { background: #17201c; border-color: #fff; color: #fff; font-size: 17px; }
+  @media print {
+    .no-print, .leaflet-container { display: none !important; }
+    html, body { background: #fff !important; }
+    .print-card { border-color: #000 !important; break-inside: avoid; }
+  }
+</style>
+<!-- Icon defaults (React icons: 24 viewBox, no fill, currentColor stroke 2, round caps/joins) -->
+<style>
+  .ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .ic-bold { stroke-width: 2.5; }
+  /* ---------- Gallery-only scaffolding (not part of the app) ---------- */
+  .g-page { max-width: 1680px; margin: 0 auto; padding: 32px 24px 80px; }
+  .g-h1 { font-size: 30px; font-weight: 700; margin: 0 0 6px; }
+  .g-h2 { font-size: 24px; font-weight: 700; margin: 48px 0 6px; padding-top: 12px; border-top: 2px solid #17201C; }
+  .g-lead { color: #4A5550; max-width: 900px; margin: 0 0 12px; }
+  .g-toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 15px; margin: 12px 0 0; }
+  .g-toc a { color: #1E6A4C; }
+  .g-row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; margin-top: 16px; }
+  .g-frame { margin: 0; width: 390px; }
+  .g-device { width: 390px; height: 780px; border-radius: 28px; overflow: hidden; position: relative;
+              box-shadow: 0 0 0 10px #0f1512, 0 18px 40px rgb(0 0 0 / .25); background: #F5F6F2; }
+  .g-cap { margin-top: 22px; font-size: 14px; line-height: 1.45; color: #4A5550; }
+  .g-cap b { color: #17201C; }
+  .g-cap code { font-size: 13px; background: #ECEEE9; border-radius: 4px; padding: 0 4px; }
+  .g-panel { background: #fff; border: 1px solid #DCE0DA; border-radius: 16px; padding: 18px; }
+  .g-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #4A5550; margin: 0 0 8px; }
+  .g-swatch { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .g-swatch i { width: 36px; height: 36px; border-radius: 10px; border: 1px solid #C9CFC8; flex: none; }
+  .g-map { position: relative; height: 100%; background:
+            linear-gradient(90deg, transparent 48%, #fff 48%, #fff 52%, transparent 52%) 0 0 / 70px 70px,
+            linear-gradient(0deg, transparent 46%, #fff 46%, #fff 54%, transparent 54%) 0 0 / 70px 70px, #E8ECE6; }
+  .g-map .pin { position: absolute; width: 30px; height: 30px; }
+  .g-map .pin.sel { width: 38px; height: 38px; }
+  .g-map .you { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #1F6FEB; border: 3px solid #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .15); }
+  .g-map .attr { position: absolute; right: 0; bottom: 0; background: rgb(255 255 255 / .8); font-size: 11px; padding: 0 4px; }
+</style>
+</head>
+<body>
+<!-- ================= ICON SPRITE (exact paths from src/components/icons.tsx) ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1E6A4C" stroke="none"/><path d="M14 32h36a18 18 0 0 1-36 0z" fill="#fff" stroke="none"/><path d="M34 12c6 2 8 8 4 14-6-1-8-8-4-14z" fill="#E4F0EA" stroke="none"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 10v4M12 17v.5"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-eat" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.5 1.5-3 5-3 8h3"/></symbol>
+  <symbol id="i-prepare" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 18v3M16 18v3M8.5 14.5h.01M15.5 14.5h.01"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.5"/><path d="M10 21l2-6 3 3v3M9 12l2-4 3 1 2 3M11 8l-1 5"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 1 1 .9-7.9A5 5 0 0 1 17.6 11 3.5 3.5 0 0 1 17 18H7z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.7M14 10.3A10 10 0 0 1 19 13M2 9.5a15 15 0 0 1 4.5-2.8M11 5.1A15 15 0 0 1 22 9.5"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<div class="g-page">
+  <h1 class="g-h1">FoodPath: static UI reference</h1>
+  <p class="g-lead">Every screen and state of the FoodPath PWA, drawn as static HTML with the real Tailwind classes and copy.
+    Behaviour, data and mock logic live in <code>design.md</code>; this file is the source of truth for <b>markup and visuals</b>.
+    Mock clock: Thu Oct 15, 2026, 10:30 AM. Location: demo fallback (downtown Indianapolis).</p>
+  <nav class="g-toc" aria-label="Gallery contents">
+    <a href="#tokens">Tokens</a><a href="#components">Components</a>
+    <a href="#chat-empty">chat-empty</a><a href="#chat-question">chat-question</a><a href="#chat-loading">chat-loading</a>
+    <a href="#chat-plan-ready">chat-plan-ready</a><a href="#chat-correct">chat-correct</a><a href="#chat-answer">chat-answer</a>
+    <a href="#chat-skip">chat-skip</a><a href="#chat-error">chat-error</a><a href="#chat-revised">chat-revised</a>
+    <a href="#plan-empty">plan-empty</a><a href="#plan-full">plan-full</a><a href="#plan-revised">plan-revised</a><a href="#plan-skip">plan-skip</a>
+    <a href="#map-plan">map-plan</a><a href="#map-noplan">map-noplan</a><a href="#map-empty">map-empty</a>
+    <a href="#card-default">card-default</a><a href="#card-health">card-health</a>
+    <a href="#inspector">inspector</a><a href="#gate">gate</a><a href="#offline">offline</a>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <h2 class="g-h2" id="tokens">Design tokens <small class="text-sm text-ink-muted">(design.md §9)</small></h2>
+  <div class="g-row">
+    <div class="g-panel" style="width:390px">
+      <p class="g-label">Colours</p>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="g-swatch"><i style="background:#F5F6F2"></i>bg #F5F6F2<br>page</div>
+        <div class="g-swatch"><i style="background:#FFFFFF"></i>surface #FFF<br>cards</div>
+        <div class="g-swatch"><i style="background:#17201C"></i>ink #17201C</div>
+        <div class="g-swatch"><i style="background:#4A5550"></i>ink-muted #4A5550</div>
+        <div class="g-swatch"><i style="background:#DCE0DA"></i>border #DCE0DA</div>
+        <div class="g-swatch"><i style="background:#C9CFC8"></i>border-strong #C9CFC8</div>
+        <div class="g-swatch"><i style="background:#1E6A4C"></i>primary #1E6A4C</div>
+        <div class="g-swatch"><i style="background:#E4F0EA"></i>primary-soft #E4F0EA</div>
+        <div class="g-swatch"><i style="background:#1F4E94"></i>info #1F4E94<br>uncertainty only</div>
+        <div class="g-swatch"><i style="background:#EAF0FA"></i>info-soft #EAF0FA</div>
+        <div class="g-swatch"><i style="background:#6E3410"></i>warn #6E3410</div>
+        <div class="g-swatch"><i style="background:#FBEBDD"></i>warn-soft #FBEBDD</div>
+        <div class="g-swatch"><i style="background:#ECEEE9"></i>neutral-soft #ECEEE9</div>
+      </div>
+    </div>
+    <div class="g-panel" style="width:390px">
+      <p class="g-label">Type: Atkinson Hyperlegible 400 / 700</p>
+      <p class="text-2xl font-bold">2xl 26px: hero, chat heading</p>
+      <p class="text-xl font-bold">xl 22px: page titles</p>
+      <p class="text-lg font-bold">lg 19px: step titles, brand</p>
+      <p class="text-base">base 17px: body (html font-size 17px)</p>
+      <p class="text-sm text-ink-muted">sm 15px: meta, hints, chips</p>
+      <p class="g-label mt-4">Radius / size</p>
+      <p class="text-sm"><code>rounded-card</code> 16px · <code>rounded-btn</code> 14px · chips <code>rounded-[999px]</code><br>
+        <code>min-h-tap</code>/<code>min-w-tap</code> 44px on every control · primary CTAs <code>min-h-[52px]</code><br>
+        Focus: 3px solid ink outline, 2px offset.</p>
+    </div>
+    <div class="g-panel" style="width:390px">
+      <p class="g-label">Icons (&lt;Name&gt;Icon)</p>
+      <div class="grid grid-cols-4 gap-3 text-sm text-ink">
+        <span class="flex flex-col items-center"><svg class="ic" style="width:32px;height:32px"><use href="#i-logo"/></svg>Logo</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-chat"/></svg>Chat</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-plan"/></svg>Plan</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-map"/></svg>Map / Go</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-send"/></svg>Send</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-mic"/></svg>Mic</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-back"/></svg>Back</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-chevron"/></svg>Chevron</span>
+        <span class="flex flex-col items-center"><svg class="ic ic-bold"><use href="#i-check"/></svg>Check (2.5)</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-info"/></svg>Info</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-alert"/></svg>Alert</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-external"/></svg>External</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-eat"/></svg>Eat</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-prepare"/></svg>Prepare</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-bus"/></svg>Bus</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-walk"/></svg>Walk</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-cloud"/></svg>Cloud</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-refresh"/></svg>Refresh</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-offline"/></svg>Offline</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-pencil"/></svg>Pencil</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-phone"/></svg>Phone</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-share"/></svg>Share</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-print"/></svg>Print</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-book"/></svg>Book</span>
+        <span class="flex flex-col items-center"><svg class="ic"><use href="#i-close"/></svg>Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <h2 class="g-h2" id="components">Components <small class="text-sm text-ink-muted">(isolated, one per block; data-component = React name)</small></h2>
+  <div class="g-row">
+    <div class="g-panel space-y-3" style="width:390px">
+      <p class="g-label">Buttons</p>
+      <!-- Primary CTA (Directions, Go to Chat, Share, Continue) -->
+      <a data-component="PrimaryCta" class="flex min-h-[52px] items-center justify-center gap-2 rounded-btn bg-primary px-4 font-bold text-white">Directions <svg class="ic" style="width:18px;height:18px"><use href="#i-external"/></svg></a>
+      <!-- Secondary CTA (Save or share, Other places, Print) -->
+      <a data-component="SecondaryCta" class="flex min-h-[52px] items-center justify-center rounded-btn border border-border-strong bg-surface px-3 font-bold text-primary">Save or share</a>
+      <!-- Option button (QuestionCard options, follow-ups, replan buttons) -->
+      <div class="flex flex-wrap gap-2">
+        <button data-component="optionBtn" type="button" class="min-h-tap rounded-btn border border-border-strong bg-surface px-4 font-bold text-primary disabled:opacity-50">Yes</button>
+        <button type="button" disabled class="min-h-tap rounded-btn border border-border-strong bg-surface px-4 font-bold text-primary disabled:opacity-50">Disabled</button>
+        <!-- Skip / Cancel: text button -->
+        <button data-component="SkipButton" type="button" class="min-h-tap rounded-btn px-4 text-ink-muted underline underline-offset-2 disabled:opacity-50">Skip</button>
+      </div>
+      <!-- Quick start (Chat empty state) -->
+      <button data-component="QuickStart" type="button" class="min-h-[52px] w-full rounded-btn border border-border-strong bg-surface px-4 text-left font-bold text-primary">I need food today</button>
+      <p class="g-label pt-2">Filter pills (Map), aria-pressed</p>
+      <div role="group" aria-label="When" class="flex flex-wrap gap-2">
+        <button type="button" aria-pressed="false" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-border-strong bg-surface">Open now</button>
+        <button type="button" aria-pressed="true" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-primary bg-primary font-bold text-white"><svg class="ic ic-bold" style="width:14px;height:14px"><use href="#i-check"/></svg>Today</button>
+        <button type="button" aria-pressed="false" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-border-strong bg-surface">This week</button>
+      </div>
+    </div>
+
+    <div class="g-panel space-y-3" style="width:390px">
+      <p class="g-label">NeedChip: stated / assumed / skipped</p>
+      <div class="flex flex-wrap gap-2">
+        <button data-component="NeedChip" data-status="stated" type="button" aria-label="Diabetes. Change in chat" class="inline-flex min-h-tap items-center rounded-[999px] border-2 px-3 text-sm font-bold border-transparent bg-primary-soft text-primary">Diabetes</button>
+        <button data-component="NeedChip" data-status="assumed" type="button" aria-label="Assumed: Can't cook. Change in chat" class="inline-flex min-h-tap items-center rounded-[999px] border-2 px-3 text-sm font-bold border-dashed border-primary bg-surface text-primary">Assumed: Can't cook</button>
+        <button data-component="NeedChip" data-status="skipped" type="button" aria-label="Skipped: Health needs. Change in chat" class="inline-flex min-h-tap items-center rounded-[999px] border-2 px-3 text-sm font-bold border-dashed border-border-strong bg-neutral-soft text-ink-muted">Skipped: Health needs</button>
+      </div>
+      <p class="g-label pt-2">FitBadge: in_plan / unsure / poor_fit</p>
+      <div class="flex flex-wrap gap-2">
+        <span data-component="FitBadge" class="inline-flex items-center gap-1 rounded-[999px] px-2.5 py-0.5 text-sm font-bold bg-primary text-white"><svg class="ic ic-bold" style="width:14px;height:14px"><use href="#i-check"/></svg>In your plan</span>
+        <span data-component="FitBadge" class="inline-flex items-center gap-1 rounded-[999px] px-2.5 py-0.5 text-sm font-bold bg-info-soft text-info"><svg class="ic" style="width:14px;height:14px"><use href="#i-info"/></svg>Unsure</span>
+        <span data-component="FitBadge" class="inline-flex items-center gap-1 rounded-[999px] px-2.5 py-0.5 text-sm font-bold bg-neutral-soft text-ink-muted">Poor fit</span>
+      </div>
+      <p class="g-label pt-2">WhyChip</p>
+      <p data-component="WhyChip" class="mt-2 inline-flex items-start gap-1.5 rounded-[999px] bg-info-soft px-3 py-1.5 text-sm text-info">
+        <svg class="ic mt-px" style="width:18px;height:18px"><use href="#i-info"/></svg>
+        <span><span class="font-bold">Why I'm asking: </span>Some free meals are high in sugar or salt. This changes which place and food I suggest.</span>
+      </p>
+      <p class="g-label pt-2">SourceChips (Answer sources)</p>
+      <div data-component="SourceChips" class="mt-3">
+        <p class="text-sm font-bold text-ink-muted">Sources</p>
+        <ul class="mt-1 flex flex-wrap gap-2">
+          <li><a href="https://www.myplate.gov/" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-tap items-center gap-1.5 rounded-[999px] border border-border-strong px-3 text-sm"><svg class="ic" style="width:16px;height:16px"><use href="#i-book"/></svg>MyPlate (USDA)<svg class="ic" style="width:14px;height:14px"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <!-- source without url -->
+          <li><span class="inline-flex min-h-tap items-center gap-1.5 rounded-[999px] border border-border px-3 text-sm"><svg class="ic" style="width:16px;height:16px"><use href="#i-book"/></svg>FoodPath demo site data</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="g-panel space-y-3" style="width:390px">
+      <p class="g-label">UncertaintyBox: kind=verify (source + phone)</p>
+      <div data-component="UncertaintyBox" data-kind="verify" class="rounded-btn bg-info-soft p-3 text-info">
+        <p class="flex items-start gap-2 font-bold"><svg class="ic mt-0.5" style="width:20px;height:20px"><use href="#i-info"/></svg><span><span class="sr-only">Not confirmed: </span>Today’s hours aren’t confirmed.</span></p>
+        <p class="mt-1 pl-7">If it’s closed when you get there, you could miss this meal. Call before you leave.</p>
+        <div class="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-0 pl-7 text-sm">
+          <span>Community Compass · Updated Oct 2</span>
+          <a href="https://www.indyhunger.org/" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-tap items-center gap-1.5 rounded-btn font-bold underline underline-offset-2">Check source<svg class="ic" style="width:16px;height:16px"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          <a href="tel:3175550142" class="inline-flex min-h-tap items-center gap-1.5 rounded-btn font-bold underline underline-offset-2"><svg class="ic" style="width:16px;height:16px"><use href="#i-phone"/></svg>Call (317) 555-0142</a>
+        </div>
+      </div>
+      <p class="g-label pt-2">UncertaintyBox: kind=ask</p>
+      <div data-component="UncertaintyBox" data-kind="ask" class="rounded-btn bg-info-soft p-3 text-info">
+        <p class="flex items-start gap-2 font-bold"><svg class="ic mt-0.5" style="width:20px;height:20px"><use href="#i-info"/></svg><span><span class="sr-only">Not confirmed: </span>I don’t know if you can cook.</span></p>
+        <p class="mt-1 pl-7">I assumed you can’t and picked a hot meal. If you can, a pantry could give you food for several days.</p>
+        <div class="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-0 pl-7 text-sm">
+          <!-- navigate('/chat', { state: { reopen: question_id } }) -->
+          <button type="button" class="inline-flex min-h-tap items-center gap-1.5 rounded-btn font-bold underline underline-offset-2"><svg class="ic" style="width:16px;height:16px"><use href="#i-chat"/></svg>Answer in chat</button>
+        </div>
+      </div>
+      <p class="g-label pt-2">Plan pending + ErrorBubble</p>
+      <p role="status" class="flex items-center gap-2 font-bold text-primary"><span class="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" aria-hidden="true"></span>Updating your plan…</p>
+    </div>
+
+    <div class="g-panel space-y-3" style="width:390px">
+      <p class="g-label">ReplanActions: "Something else is wrong" expanded</p>
+      <section data-component="ReplanActions" aria-label="Something not right?" class="no-print">
+        <h2 class="mb-2 font-bold">Something not right?</h2>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="min-h-tap rounded-btn border border-border-strong bg-surface px-3 font-bold text-primary disabled:opacity-50">It's closed</button>
+          <button type="button" class="min-h-tap rounded-btn border border-border-strong bg-surface px-3 font-bold text-primary disabled:opacity-50">Can't get there</button>
+          <button type="button" aria-expanded="true" class="min-h-tap rounded-btn border border-border-strong bg-surface px-3 font-bold text-primary disabled:opacity-50">Something else is wrong</button>
+        </div>
+        <form class="mt-2 flex gap-2" onsubmit="return false">
+          <label for="g-replan-note" class="sr-only">What's wrong?</label>
+          <input id="g-replan-note" placeholder="What's wrong?" value="The line is very long" class="min-h-tap min-w-0 flex-1 rounded-btn border border-border-strong bg-surface px-3" />
+          <button type="submit" class="min-h-tap rounded-btn bg-primary px-4 font-bold text-white disabled:opacity-50">Send</button>
+        </form>
+      </section>
+      <p class="g-label pt-2">PlanStep 2 variant: transit + go.why (scenario D, dinner, no ID)</p>
+      <ol>
+        <li data-component="PlanStep" class="relative scroll-mt-4 pl-12">
+          <span aria-hidden="true" class="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full font-bold border-2 border-primary bg-surface text-primary">2</span>
+          <section aria-label="Step 2 of 3: Go" class="rounded-card border bg-surface p-4 border-border-strong">
+            <div class="flex items-center justify-between gap-2">
+              <span class="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-ink-muted"><span class="text-primary"><svg class="ic" style="width:16px;height:16px"><use href="#i-bus"/></svg></span>Go</span>
+              <span class="rounded-[999px] bg-neutral-soft px-2.5 py-0.5 text-sm font-bold">5:07 PM</span>
+            </div>
+            <h3 class="mt-1 text-lg font-bold">Go to Eastside Supper Table</h3>
+            <div class="mt-1 space-y-2">
+              <p class="font-bold">Bus 10 · about 8 min, including a short walk</p>
+              <p>Leave by 5:07 PM, arrive by 5:15 PM</p>
+              <p class="text-ink-muted">Dinner 5:00 PM – 7:30 PM · Free</p>
+              <p class="text-ink-muted">Hot dinner · no ID needed</p>
+              <p>Downtown Evening Meal is closer but checks photo ID, so I picked a place that doesn’t.</p>
+            </div>
+          </section>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <h2 class="g-h2">Chat <small class="text-sm text-ink-muted">/chat · design.md §10.1</small></h2>
+  <div class="g-row">
+
+    <!-- chat-empty -->
+    <figure class="g-frame" id="chat-empty" data-route="/chat" data-state="empty (with ?scenario=A)" data-spec="§10.1">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <header class="flex items-center justify-between px-4 pt-3 pb-2">
+            <div class="flex select-none items-center gap-2"><svg class="ic" style="width:32px;height:32px"><use href="#i-logo"/></svg><span class="text-lg font-bold">FoodPath</span></div>
+            <button type="button" aria-label="Switch language. Current: English" class="no-print min-h-tap rounded-full border border-border-strong bg-surface px-4 text-sm"><span class="font-bold">EN</span><span class="text-ink-muted"> · </span><span class="text-ink-muted">ES</span></button>
+          </header>
+          <main class="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+            <h1 class="sr-only">FoodPath</h1>
+            <div class="pt-4">
+              <h2 class="text-2xl font-bold">What do you need today?</h2>
+              <p class="mt-2 text-ink-muted">Ask a question, or tell me what you need. I'll only ask what changes your plan.</p>
+              <p class="mt-3 flex items-start gap-2 rounded-btn border border-border bg-surface p-3 text-sm"><svg class="ic mt-0.5 text-ink-muted" style="width:18px;height:18px"><use href="#i-info"/></svg>Your answers are sent to an AI service to make your plan. Don't include your name or phone number.</p>
+              <div class="mt-4 flex flex-col gap-2">
+                <button type="button" class="min-h-[52px] rounded-btn border border-border-strong bg-surface px-4 text-left font-bold text-primary">I need food today</button>
+                <button type="button" class="min-h-[52px] rounded-btn border border-border-strong bg-surface px-4 text-left font-bold text-primary">Where can I eat tonight?</button>
+                <button type="button" class="min-h-[52px] rounded-btn border border-border-strong bg-surface px-4 text-left font-bold text-primary">What does low sodium mean?</button>
+              </div>
+              <!-- Only in mock mode with ?scenario= -->
+              <div class="mt-4 rounded-btn border border-dashed border-border-strong p-3 text-sm text-ink-muted">
+                <p class="font-bold">Demo scenario A: Clarification + Why</p>
+                <ol class="mt-1 list-decimal pl-5"><li>Tap “I need food today”</li><li>Can you cook? → No</li><li>Health? → Diabetes</li></ol>
+              </div>
+            </div>
+            <div role="log" aria-live="polite" aria-label="Conversation" class="flex flex-col gap-3 pt-2"></div>
+          </main>
+          <!-- ChatInput -->
+          <form class="border-t border-border bg-surface px-3 pt-2 pb-1" onsubmit="return false">
+            <div class="flex items-center gap-2">
+              <button type="button" aria-label="Voice input" class="flex min-h-tap min-w-tap items-center justify-center rounded-full text-ink-muted hover:bg-neutral-soft"><svg class="ic"><use href="#i-mic"/></svg></button>
+              <label for="chat-input-1" class="sr-only">Message</label>
+              <input id="chat-input-1" placeholder="Type a message…" aria-describedby="chat-hint-1" autocomplete="off" class="min-h-tap min-w-0 flex-1 rounded-btn border border-border-strong bg-bg px-3 disabled:opacity-60" />
+              <button type="submit" disabled aria-label="Send" class="flex min-h-tap min-w-tap items-center justify-center rounded-full bg-primary text-white disabled:opacity-40"><svg class="ic"><use href="#i-send"/></svg></button>
+            </div>
+            <p id="chat-hint-1" class="px-1 pt-1 text-sm text-ink-muted" aria-live="polite">Don't include your name or phone number.</p>
+          </form>
+          <div data-g-shell="chat"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>chat-empty</b> · No entries yet. The AI note and quick starts are always shown; the dashed scenario box appears only with <code>?scenario=</code> in mock mode. Send is disabled while the input is empty.</figcaption>
+    </figure>
+
+    <!-- chat-question -->
+    <figure class="g-frame" id="chat-question" data-route="/chat" data-state="open question" data-spec="§10.1, §11.3">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <header class="flex items-center justify-between px-4 pt-3 pb-2">
+            <div class="flex select-none items-center gap-2"><svg class="ic" style="width:32px;height:32px"><use href="#i-logo"/></svg><span class="text-lg font-bold">FoodPath</span></div>
+            <button type="button" aria-label="Switch language. Current: English" class="no-print min-h-tap rounded-full border border-border-strong bg-surface px-4 text-sm"><span class="font-bold">EN</span><span class="text-ink-muted"> · </span><span class="text-ink-muted">ES</span></button>
+          </header>
+          <main class="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+            <h1 class="sr-only">FoodPath</h1>
+            <div role="log" aria-live="polite" aria-label="Conversation" class="flex flex-col gap-3 pt-2">
+              <!-- Bubble role=user -->
+              <div class="flex justify-end"><div class="max-w-[85%] rounded-card rounded-br-md bg-primary px-4 py-2.5 text-white">I need food today</div></div>
+              <!-- QuestionCard -->
+              <div class="space-y-2">
+                <div class="flex justify-start"><div class="max-w-[90%] rounded-card rounded-bl-md border border-border bg-surface px-4 py-2.5">
+                  <p class="font-bold">Can you cook or heat food today?</p>
+                  <p class="mt-2 inline-flex items-start gap-1.5 rounded-[999px] bg-info-soft px-3 py-1.5 text-sm text-info"><svg class="ic mt-px" style="width:18px;height:18px"><use href="#i-info"/></svg><span><span class="font-bold">Why I'm asking: </span>If you can cook, a pantry can give you food for several days. If not, a hot meal is better.</span></p>
+                </div></div>
+                <div class="flex flex-wrap gap-2 pl-1">
+                  <button type="button" class="min-h-tap rounded-btn border border-border-strong bg-surface px-4 font-bold text-primary disabled:opacity-50">Yes</button>
+                  <button type="button" class="min-h-tap rounded-btn border border-border-strong bg-surface px-4 font-bold text-primary disabled:opacity-50">No</button>
+                  <button type="button" class="min-h-tap rounded-btn px-4 text-ink-muted underline underline-offset-2 disabled:opacity-50">Skip</button>
+                </div>
+                <p class="pl-1 text-sm text-ink-muted">Tap an answer, or type your own.</p>
+              </div>
+            </div>
+          </main>
+          <form class="border-t border-border bg-surface px-3 pt-2 pb-1" onsubmit="return false">
+            <div class="flex items-center gap-2">
+              <button type="button" aria-label="Voice input" class="flex min-h-tap min-w-tap items-center justify-center rounded-full text-ink-muted hover:bg-neutral-soft"><svg class="ic"><use href="#i-mic"/></svg></button>
+              <label for="chat-input-2" class="sr-only">Message</label>
+              <input id="chat-input-2" placeholder="Type a message…" autocomplete="off" class="min-h-tap min-w-0 flex-1 rounded-btn border border-border-strong bg-bg px-3 disabled:opacity-60" />
+              <button type="submit" disabled aria-label="Send" class="flex min-h-tap min-w-tap items-center justify-center rounded-full bg-primary text-white disabled:opacity-40"><svg class="ic"><use href="#i-send"/></svg></button>
+            </div>
+            <p class="px-1 pt-1 text-sm text-ink-muted" aria-live="polite">Don't include your name or phone number.</p>
+          </form>
+          <div data-g-shell="chat"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>chat-question</b> · Scenario A, first question. A typed message now answers this question. Skip appears only when <code>skippable</code>; the hint appears only when <code>allow_free_text</code>.</figcaption>
+    </figure>
+
+    <!-- chat-loading -->
+    <figure class="g-frame" id="chat-loading" data-route="/chat" data-state="turn pending" data-spec="§10.1, §8.1">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <header class="flex items-center justify-between px-4 pt-3 pb-2">
+            <div class="flex select-none items-center gap-2"><svg class="ic" style="width:32px;height:32px"><use href="#i-logo"/></svg><span class="text-lg font-bold">FoodPath</span></div>
+            <button type="button" aria-label="Switch language. Current: English" class="no-print min-h-tap rounded-full border border-border-strong bg-surface px-4 text-sm"><span class="font-bold">EN</span><span class="text-ink-muted"> · </span><span class="text-ink-muted">ES</span></button>
+          </header>
+          <main class="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+            <div role="log" aria-live="polite" aria-label="Conversation" class="flex flex-col gap-3 pt-2">
+              <div class="flex justify-end"><div class="max-w-[85%] rounded-card rounded-br-md bg-primary px-4 py-2.5 text-white">I need food today</div></div>
+              <!-- AnsweredRow (canEdit=false while pending: no pencil) -->
+              <div class="flex items-center gap-2 rounded-btn bg-neutral-soft py-1 pl-3 pr-1 text-sm min-h-tap">
+                <svg class="ic ic-bold text-primary" style="width:18px;height:18px"><use href="#i-check"/></svg>
+                <span class="text-ink-muted">Can cook today?</span><span class="font-bold">No</span><span class="flex-1"></span>
+              </div>
+              <!-- LoadingBubble -->
+              <div class="flex justify-start"><div class="max-w-[90%] rounded-card rounded-bl-md border border-border bg-surface px-4 py-2.5">
+                <span class="flex items-center gap-3" role="status">
+                  <span class="flex gap-1" aria-hidden="true">
+                    <span class="h-2 w-2 animate-bounce rounded-full bg-primary" style="animation-delay:0ms"></span>
+                    <span class="h-2 w-2 animate-bounce rounded-full bg-primary" style="animation-delay:150ms"></span>
+                    <span class="h-2 w-2 animate-bounce rounded-full bg-primary" style="animation-delay:300ms"></span>
+                  </span>
+                  <span class="text-ink-muted">Checking places and hours…</span>
+                </span>
+              </div></div>
+            </div>
+          </main>
+          <form class="border-t border-border bg-surface px-3 pt-2 pb-1" onsubmit="return false">
+            <div class="flex items-center gap-2">
+              <button type="button" aria-label="Voice input" class="flex min-h-tap min-w-tap items-center justify-center rounded-full text-ink-muted hover:bg-neutral-soft"><svg class="ic"><use href="#i-mic"/></svg></button>
+              <label for="chat-input-3" class="sr-only">Message</label>
+              <input id="chat-input-3" disabled placeholder="Type a message…" autocomplete="off" class="min-h-tap min-w-0 flex-1 rounded-btn border border-border-strong bg-bg px-3 disabled:opacity-60" />
+              <button type="submit" disabled aria-label="Send" class="flex min-h-tap min-w-tap items-center justify-center rounded-full bg-primary text-white disabled:opacity-40"><svg class="ic"><use href="#i-send"/></svg></button>
+            </div>
+            <p class="px-1 pt-1 text-sm text-ink-muted" aria-live="polite">Don't include your name or phone number.</p>
+          </form>
+          <div data-g-shell="chat"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>chat-loading</b> · While a turn is in flight, input and options are disabled. Status text is the streamed <code>progress</code>, or rotates the 3 <code>chat.loading</code> strings every 4 s.</figcaption>
+    </figure>
+
+    <!-- chat-plan-ready -->
+    <figure class="g-frame" id="chat-plan-ready" data-route="/chat" data-state="plan ready (scenario A)" data-spec="§10.1">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <header class="flex items-center justify-between px-4 pt-3 pb-2">
+            <div class="flex select-none items-center gap-2"><svg class="ic" style="width:32px;height:32px"><use href="#i-logo"/></svg><span class="text-lg font-bold">FoodPath</span></div>
+            <button type="button" aria-label="Switch language. Current: English" class="no-print min-h-tap rounded-full border border-border-strong bg-surface px-4 text-sm"><span class="font-bold">EN</span><span class="text-ink-muted"> · </span><span class="text-ink-muted">ES</span></button>
+          </header>
+          <main class="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+            <div role="log" aria-live="polite" aria-label="Conversation" class="flex flex-col gap-3 pt-2">
+              <div class="flex justify-end"><div class="max-w-[85%] rounded-card rounded-br-md bg-primary px-4 py-2.5 text-white">I need food today</div></div>
+              <!-- AnsweredRow with pencil (canEdit: idle, no open question, latest for that question, has options) -->
+              <div class="flex items-center gap-2 rounded-btn bg-neutral-soft py-1 pl-3 pr-1 text-sm">
+                <svg class="ic ic-bold text-primary" style="width:18px;height:18px"><use href="#i-check"/></svg>
+                <span class="text-ink-muted">Can cook today?</span><span class="font-bold">No</span><span class="flex-1"></span>
+                <button type="button" aria-label="Change answer to “Can cook today?”" class="flex min-h-tap min-w-tap items-center justify-center rounded-full text-ink-muted hover:bg-surface"><svg class="ic" style="width:18px;height:18px"><use href="#i-pencil"/></svg></button>
+              </div>
+              <div class="flex items-center gap-2 rounded-btn bg-neutral-soft py-1 pl-3 pr-1 text-sm">
+                <svg class="ic ic-bold text-primary" style="width:18px;height:18px"><use href="#i-check"/></svg>
+                <span class="text-ink-muted">Health needs</span><span class="font-bold">Diabetes</span><span class="flex-1"></span>
+                <button type="button" aria-label="Change answer to “Health needs”" class="flex min-h-tap min-w-tap items-center justify-center rounded-full text-ink-muted hover:bg-surface"><svg class="ic" style="width:18px;height:18px"><use href="#i-pencil"/></svg></button>
+              </div>
+              <!-- PlanReadyCard (latest) -->
+              <div class="space-y-2">
+                <div class="flex justify-start"><div class="max-w-[90%] rounded-card rounded-bl-md border border-border bg-surface px-4 py-2.5"><p>Here’s your plan.</p></div></div>
+                <a href="#plan-full" class="flex min-h-tap items-center gap-3 rounded-card bg-surface p-4 border-2 border-primary">
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"><svg class="ic"><use href="#i-plan"/></svg></span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-sm font-bold uppercase tracking-wide text-primary">See your plan</span>
+                    <span class="block font-bold">Low-sugar hot meal</span>
+                    <span class="block text-sm text-ink-muted">Circle City Community Kitchen · 0.2 mi</span>
+                  </span>
+                  <svg class="ic text-ink-muted"><use href="#i-chevron"/></svg>
+                </a>
+                <div class="flex items-center justify-between px-1">
+                  <span class="text-sm text-ink-muted">2 questions asked</span>
+                  <button type="button" class="inline-flex min-h-tap items-center gap-1.5 rounded-btn px-3 font-bold text-primary"><svg class="ic" style="width:18px;height:18px"><use href="#i-refresh"/></svg>Start over</button>
+                </div>
+              </div>
+            </div>
+          </main>
+          <form class="border-t border-border bg-surface px-3 pt-2 pb-1" onsubmit="return false">
+            <div class="flex items-center gap-2">
+              <button type="button" aria-label="Voice input" class="flex min-h-tap min-w-tap items-center justify-center rounded-full text-ink-muted hover:bg-neutral-soft"><svg class="ic"><use href="#i-mic"/></svg></button>
+              <label for="chat-input-4" class="sr-only">Message</label>
+              <input id="chat-input-4" placeholder="Type a message…" autocomplete="off" class="min-h-tap min-w-0 flex-1 rounded-btn border border-border-strong bg-bg px-3 disabled:opacity-60" />
+              <button type="submit" disabled aria-label="Send" class="flex min-h-tap min-w-tap items-center justify-center rounded-full bg-primary text-white disabled:opacity-40"><svg class="ic"><use href="#i-send"/></svg></button>
+            </div>
+            <p class="px-1 pt-1 text-sm text-ink-muted" aria-live="polite">Don't include your name or phone number.</p>
+          </form>
+          <div data-g-shell="chat"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>chat-plan-ready</b> · Scenario A done. Answered questions collapse to rows with a pencil. The plan card links to <code>/plan</code>; only the latest card has the primary border, the count and Start over.</figcaption>
+    </figure>
+
+    <!-- chat-correct -->
+    <figure class="g-frame" id="chat-correct" data-route="/chat" data-state="correcting an answer" data-spec="§10.1, §8.1 correct()">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <header class="flex items-center justify-between px-4 pt-3 pb-2">
+            <div class="flex select-none items-center gap-2"><svg class="ic" style="width:32px;height:32px"><use href="#i-logo"/></svg><span class="text-lg font-bold">FoodPath</span></div>
+            <button type="button" aria-label="Switch language. Current: English" class="no-print min-h-tap rounded-full border border-border-strong bg-surface px-4 text-sm"><span class="font-bold">EN</span><span class="text-ink-muted"> · </span><span class="text-ink-muted">ES</span></button>
+          </header>
+          <main class="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+            <div role="log" aria-live="polite" aria-label="Conversation" class="flex flex-col gap-3 pt-2">
+              <div class="flex justify-end"><div class="max-w-[85%] rounded-card rounded-br-md bg-primary px-4 py-2.5 text-white">I need food today</div></div>
+              <div class="flex items-center gap-2 rounded-btn bg-neutral-soft py-1 pl-3 pr-1 text-sm">
+                <svg class="ic ic-bold text-primary" style="width:18px;height:18px"><use href="#i-check"/></svg>
+                <span class="text-ink-muted">Can cook today?</span><span class="font-bold">No</span><span class="flex-1"></span>
+                <button type="button" aria-label="Change answer to “Can cook today?”" class="flex min-h-tap min-w-tap items-center justify-center rounded-full text-ink-muted hover:bg-surface"><svg class="ic" style="width:18px;height:18px"><use href="#i-pencil"/></svg></button>
+              </div>
+              <!-- AnsweredRow in editing mode -->
+              <div class="space-y-2 rounded-card border-2 border-primary bg-surface p-3">
+                <p class="font-bold">Is there a health need I should plan around?</p>
+                <p class="mt-2 inline-flex items-start gap-1.5 rounded-[999px] bg-info-soft px-3 py-1.5 text-sm text-info"><svg class="ic mt-px" style="width:18px;height:18px"><use href="#i-info"/></svg><span><span class="font-bold">Why I'm asking: </span>Some free meals are high in sugar or salt. This changes which place and food I suggest.</span></p>
+                <p class="text-sm text-ink-muted">Pick a new answer:</p>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="min-h-tap rounded-btn border border-border-strong bg-surface px-4 font-bold text-primary disabled:opacity-50">Diabetes</button>
+                  <button type="button" class="min-h-tap rounded-btn border border-border-strong bg-surface px-4 font-bold text-primary disabled:opacity-50">High blood pressure</button>
+                  <button type="button" class="min-h-tap rounded-btn border border-border-strong bg-surface px-4 font-bold text-primary disabled:opacity-50">Food allergy</button>
+                  <button type="button" class="min-h-tap rounded-btn border border-border-strong bg-surface px-4 font-bold text-primary disabled:opacity-50">None of these</button>
+                  <button type="button" class="min-h-tap rounded-btn px-4 text-ink-muted underline">Cancel</button>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-start"><div class="max-w-[90%] rounded-card rounded-bl-md border border-border bg-surface px-4 py-2.5"><p>Here’s your plan.</p></div></div>
+                <a href="#plan-full" class="flex min-h-tap items-center gap-3 rounded-card bg-surface p-4 border-2 border-primary">
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"><svg class="ic"><use href="#i-plan"/></svg></span>
+                  <span class="min-w-0 flex-1"><span class="block text-sm font-bold uppercase tracking-wide text-primary">See your plan</span><span class="block font-bold">Low-sugar hot meal</span><span class="block text-sm text-ink-muted">Circle City Community Kitchen · 0.2 mi</span></span>
+                  <svg class="ic text-ink-muted"><use href="#i-chevron"/></svg>
+                </a>
+              </div>
+              <!-- After a correction, the row reads: ✓ Health needs  High blood pressure  (changed) -->
+              <div class="flex items-center gap-2 rounded-btn bg-neutral-soft py-1 pl-3 pr-1 text-sm min-h-tap" data-g="example: corrected row">
+                <svg class="ic ic-bold text-primary" style="width:18px;height:18px"><use href="#i-check"/></svg>
+                <span class="text-ink-muted">Health needs</span><span class="font-bold">High blood pressure</span><span class="text-ink-muted">(changed)</span><span class="flex-1"></span>
+              </div>
+            </div>
+          </main>
+          <div data-g-shell="chat"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>chat-correct</b> · Tapping the pencil (or a need chip, or "Answer in chat" on the Plan page) opens the row in edit mode. Picking an option sends a <code>correction</code> turn. The last row shows how a corrected answer looks. (Chat input omitted.)</figcaption>
+    </figure>
+
+    <!-- chat-answer -->
+    <figure class="g-frame" id="chat-answer" data-route="/chat" data-state="knowledge answer (scenario C)" data-spec="§10.1, §11.3">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <header class="flex items-center justify-between px-4 pt-3 pb-2">
+            <div class="flex select-none items-center gap-2"><svg class="ic" style="width:32px;height:32px"><use href="#i-logo"/></svg><span class="text-lg font-bold">FoodPath</span></div>
+            <button type="button" aria-label="Switch language. Current: English" class="no-print min-h-tap rounded-full border border-border-strong bg-surface px-4 text-sm"><span class="font-bold">EN</span><span class="text-ink-muted"> · </span><span class="text-ink-muted">ES</span></button>
+          </header>
+          <main class="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+            <div role="log" aria-live="polite" aria-label="Conversation" class="flex flex-col gap-3 pt-2">
+              <div class="flex justify-end"><div class="max-w-[85%] rounded-card rounded-br-md bg-primary px-4 py-2.5 text-white">What does low sodium mean?</div></div>
+              <!-- AnswerBubble -->
+              <div class="space-y-2">
+                <div class="flex justify-start"><div class="max-w-[90%] rounded-card rounded-bl-md border border-border bg-surface px-4 py-2.5">
+                  <p>“Low sodium” means 140 mg of sodium or less per serving. Sodium mostly comes from salt. Eating less can help keep blood pressure down. On a label, 5% Daily Value or less is low; 20% or more is high.</p>
+                  <div class="mt-3">
+                    <p class="text-sm font-bold text-ink-muted">Sources</p>
+                    <ul class="mt-1 flex flex-wrap gap-2">
+                      <li><a href="https://www.fda.gov/food/nutrition-education-resources-materials/sodium-your-diet" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-tap items-center gap-1.5 rounded-[999px] border border-border-strong px-3 text-sm"><svg class="ic" style="width:16px;height:16px"><use href="#i-book"/></svg>U.S. FDA: Sodium in your diet<svg class="ic" style="width:14px;height:14px"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+                      <li><a href="https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/sodium" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-tap items-center gap-1.5 rounded-[999px] border border-border-strong px-3 text-sm"><svg class="ic" style="width:16px;height:16px"><use href="#i-book"/></svg>American Heart Association<svg class="ic" style="width:14px;height:14px"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+                    </ul>
+                  </div>
+                </div></div>
+                <div class="flex flex-wrap gap-2 pl-1">
+                  <button type="button" class="min-h-tap rounded-btn border border-border-strong bg-surface px-4 font-bold text-primary disabled:opacity-50">Find low-sodium meals near me</button>
+                </div>
+              </div>
+            </div>
+          </main>
+          <form class="border-t border-border bg-surface px-3 pt-2 pb-1" onsubmit="return false">
+            <div class="flex items-center gap-2">
+              <button type="button" aria-label="Voice input" class="flex min-h-tap min-w-tap items-center justify-center rounded-full text-ink-muted hover:bg-neutral-soft"><svg class="ic"><use href="#i-mic"/></svg></button>
+              <label for="chat-input-6" class="sr-only">Message</label>
+              <input id="chat-input-6" placeholder="Type a message…" autocomplete="off" class="min-h-tap min-w-0 flex-1 rounded-btn border border-border-strong bg-bg px-3 disabled:opacity-60" />
+              <button type="submit" disabled aria-label="Send" class="flex min-h-tap min-w-tap items-center justify-center rounded-full bg-primary text-white disabled:opacity-40"><svg class="ic"><use href="#i-send"/></svg></button>
+            </div>
+            <p class="px-1 pt-1 text-sm text-ink-muted" aria-live="polite">Don't include your name or phone number.</p>
+          </form>
+          <div data-g-shell="chat"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>chat-answer</b> · Scenario C. An answer with sources and a follow-up chip (sends its text); no plan is made. Plan tab stays on the empty state.</figcaption>
+    </figure>
+
+    <!-- chat-skip -->
+    <figure class="g-frame" id="chat-skip" data-route="/chat" data-state="skipped question (scenario E)" data-spec="§10.1, §11.7 E">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <header class="flex items-center justify-between px-4 pt-3 pb-2">
+            <div class="flex select-none items-center gap-2"><svg class="ic" style="width:32px;height:32px"><use href="#i-logo"/></svg><span class="text-lg font-bold">FoodPath</span></div>
+            <button type="button" aria-label="Switch language. Current: English" class="no-print min-h-tap rounded-full border border-border-strong bg-surface px-4 text-sm"><span class="font-bold">EN</span><span class="text-ink-muted"> · </span><span class="text-ink-muted">ES</span></button>
+          </header>
+          <main class="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+            <div role="log" aria-live="polite" aria-label="Conversation" class="flex flex-col gap-3 pt-2">
+              <div class="flex justify-end"><div class="max-w-[85%] rounded-card rounded-br-md bg-primary px-4 py-2.5 text-white">I need food today</div></div>
+              <!-- Skipped AnsweredRow: blank space instead of ✓, italic muted "Skipped" -->
+              <div class="flex items-center gap-2 rounded-btn bg-neutral-soft py-1 pl-3 pr-1 text-sm">
+                <span class="h-[18px] w-[18px] shrink-0" aria-hidden="true"></span>
+                <span class="text-ink-muted">Can cook today?</span><span class="italic text-ink-muted">Skipped</span><span class="flex-1"></span>
+                <button type="button" aria-label="Change answer to “Can cook today?”" class="flex min-h-tap min-w-tap items-center justify-center rounded-full text-ink-muted hover:bg-surface"><svg class="ic" style="width:18px;height:18px"><use href="#i-pencil"/></svg></button>
+              </div>
+              <div class="flex items-center gap-2 rounded-btn bg-neutral-soft py-1 pl-3 pr-1 text-sm">
+                <svg class="ic ic-bold text-primary" style="width:18px;height:18px"><use href="#i-check"/></svg>
+                <span class="text-ink-muted">Health needs</span><span class="font-bold">None of these</span><span class="flex-1"></span>
+                <button type="button" aria-label="Change answer to “Health needs”" class="flex min-h-tap min-w-tap items-center justify-center rounded-full text-ink-muted hover:bg-surface"><svg class="ic" style="width:18px;height:18px"><use href="#i-pencil"/></svg></button>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-start"><div class="max-w-[90%] rounded-card rounded-bl-md border border-border bg-surface px-4 py-2.5"><p>Here’s your plan.</p></div></div>
+                <a href="#plan-skip" class="flex min-h-tap items-center gap-3 rounded-card bg-surface p-4 border-2 border-primary">
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"><svg class="ic"><use href="#i-plan"/></svg></span>
+                  <span class="min-w-0 flex-1"><span class="block text-sm font-bold uppercase tracking-wide text-primary">See your plan</span><span class="block font-bold">Hot lunch</span><span class="block text-sm text-ink-muted">Circle City Community Kitchen · 0.2 mi</span></span>
+                  <svg class="ic text-ink-muted"><use href="#i-chevron"/></svg>
+                </a>
+                <div class="flex items-center justify-between px-1">
+                  <span class="text-sm text-ink-muted">2 questions asked</span>
+                  <button type="button" class="inline-flex min-h-tap items-center gap-1.5 rounded-btn px-3 font-bold text-primary"><svg class="ic" style="width:18px;height:18px"><use href="#i-refresh"/></svg>Start over</button>
+                </div>
+              </div>
+            </div>
+          </main>
+          <div data-g-shell="chat"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>chat-skip</b> · Scenario E. A skipped question is never asked again; the plan shows the assumption it made instead. Skipped questions count toward "questions asked". (Chat input omitted.)</figcaption>
+    </figure>
+
+    <!-- chat-error -->
+    <figure class="g-frame" id="chat-error" data-route="/chat" data-state="error (?fail=once)" data-spec="§10.1, §7.2, §12 errors">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <header class="flex items-center justify-between px-4 pt-3 pb-2">
+            <div class="flex select-none items-center gap-2"><svg class="ic" style="width:32px;height:32px"><use href="#i-logo"/></svg><span class="text-lg font-bold">FoodPath</span></div>
+            <button type="button" aria-label="Switch language. Current: English" class="no-print min-h-tap rounded-full border border-border-strong bg-surface px-4 text-sm"><span class="font-bold">EN</span><span class="text-ink-muted"> · </span><span class="text-ink-muted">ES</span></button>
+          </header>
+          <main class="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+            <div role="log" aria-live="polite" aria-label="Conversation" class="flex flex-col gap-3 pt-2">
+              <div class="flex justify-end"><div class="max-w-[85%] rounded-card rounded-br-md bg-primary px-4 py-2.5 text-white">I need food today</div></div>
+              <!-- ErrorBubble -->
+              <div class="flex justify-start"><div class="max-w-[90%] rounded-card rounded-bl-md border border-border bg-surface px-4 py-2.5">
+                <p>FoodPath is busy right now. Please try again.</p>
+                <button type="button" class="mt-2 inline-flex min-h-tap items-center gap-2 rounded-btn border border-border-strong px-4 font-bold text-primary"><svg class="ic" style="width:18px;height:18px"><use href="#i-refresh"/></svg>Try again</button>
+              </div></div>
+            </div>
+          </main>
+          <form class="border-t border-border bg-surface px-3 pt-2 pb-1" onsubmit="return false">
+            <div class="flex items-center gap-2">
+              <button type="button" aria-label="Voice input" class="flex min-h-tap min-w-tap items-center justify-center rounded-full text-ink-muted hover:bg-neutral-soft"><svg class="ic"><use href="#i-mic"/></svg></button>
+              <label for="chat-input-8" class="sr-only">Message</label>
+              <input id="chat-input-8" placeholder="Type a message…" autocomplete="off" class="min-h-tap min-w-0 flex-1 rounded-btn border border-border-strong bg-bg px-3 disabled:opacity-60" />
+              <button type="submit" disabled aria-label="Send" class="flex min-h-tap min-w-tap items-center justify-center rounded-full bg-primary text-white disabled:opacity-40"><svg class="ic"><use href="#i-send"/></svg></button>
+            </div>
+            <!-- After tapping the mic, this line reads "Voice input is coming soon." for 2.5 s -->
+            <p class="px-1 pt-1 text-sm text-ink-muted" aria-live="polite">Voice input is coming soon.</p>
+          </form>
+          <div data-g-shell="chat"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>chat-error</b> · The server's <code>error.message</code> is shown when present; otherwise the timeout / network / generic copy. Try again resends the last turn. The hint line shows the mic placeholder message.</figcaption>
+    </figure>
+
+    <!-- chat-revised -->
+    <figure class="g-frame" id="chat-revised" data-route="/chat" data-state="revised plan (scenario B)" data-spec="§10.1">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <header class="flex items-center justify-between px-4 pt-3 pb-2">
+            <div class="flex select-none items-center gap-2"><svg class="ic" style="width:32px;height:32px"><use href="#i-logo"/></svg><span class="text-lg font-bold">FoodPath</span></div>
+            <button type="button" aria-label="Switch language. Current: English" class="no-print min-h-tap rounded-full border border-border-strong bg-surface px-4 text-sm"><span class="font-bold">EN</span><span class="text-ink-muted"> · </span><span class="text-ink-muted">ES</span></button>
+          </header>
+          <main class="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+            <div role="log" aria-live="polite" aria-label="Conversation" class="flex flex-col gap-3 pt-2">
+              <!-- Older plan card: border border-border opacity-80, no count / Start over -->
+              <div class="space-y-2">
+                <div class="flex justify-start"><div class="max-w-[90%] rounded-card rounded-bl-md border border-border bg-surface px-4 py-2.5"><p>Here’s your plan.</p></div></div>
+                <a href="#plan-full" class="flex min-h-tap items-center gap-3 rounded-card bg-surface p-4 border border-border opacity-80">
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"><svg class="ic"><use href="#i-plan"/></svg></span>
+                  <span class="min-w-0 flex-1"><span class="block text-sm font-bold uppercase tracking-wide text-primary">See your plan</span><span class="block font-bold">Low-sugar hot meal</span><span class="block text-sm text-ink-muted">Circle City Community Kitchen · 0.2 mi</span></span>
+                  <svg class="ic text-ink-muted"><use href="#i-chevron"/></svg>
+                </a>
+              </div>
+              <!-- Feedback turn shown as a user bubble -->
+              <div class="flex justify-end"><div class="max-w-[85%] rounded-card rounded-br-md bg-primary px-4 py-2.5 text-white">It's closed</div></div>
+              <!-- Revised PlanReadyCard -->
+              <div class="space-y-2">
+                <div class="flex justify-start"><div class="max-w-[90%] rounded-card rounded-bl-md border border-border bg-surface px-4 py-2.5">
+                  <p>I updated your plan.</p>
+                  <ul class="mt-1 list-disc space-y-0.5 pl-5 text-sm"><li>Switched to Mass Ave Neighborhood Lunch: Circle City Community Kitchen is closed</li></ul>
+                </div></div>
+                <a href="#plan-revised" class="flex min-h-tap items-center gap-3 rounded-card bg-surface p-4 border-2 border-primary">
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"><svg class="ic"><use href="#i-plan"/></svg></span>
+                  <span class="min-w-0 flex-1"><span class="block text-sm font-bold uppercase tracking-wide text-primary">See your plan</span><span class="block font-bold">Low-sugar hot meal</span><span class="block text-sm text-ink-muted">Mass Ave Neighborhood Lunch · 0.7 mi</span></span>
+                  <svg class="ic text-ink-muted"><use href="#i-chevron"/></svg>
+                </a>
+                <div class="flex items-center justify-between px-1">
+                  <span class="text-sm text-ink-muted">2 questions asked</span>
+                  <button type="button" class="inline-flex min-h-tap items-center gap-1.5 rounded-btn px-3 font-bold text-primary"><svg class="ic" style="width:18px;height:18px"><use href="#i-refresh"/></svg>Start over</button>
+                </div>
+              </div>
+            </div>
+          </main>
+          <div data-g-shell="chat"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>chat-revised</b> · After "It's closed" on the Plan page the chat log gains a user bubble and a revised plan card with the change list. Earlier cards dim. (Chat input omitted.)</figcaption>
+    </figure>
+  </div>
+
+  <!-- ===================================================================== -->
+  <h2 class="g-h2">Plan <small class="text-sm text-ink-muted">/plan · design.md §10.2</small></h2>
+  <div class="g-row">
+
+    <!-- plan-empty -->
+    <figure class="g-frame" id="plan-empty" data-route="/plan" data-state="no plan" data-spec="§10.2">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <!-- PageHeader -->
+          <header class="flex items-start gap-2 px-2 pt-3 pb-2">
+            <button type="button" aria-label="Back" class="no-print flex min-h-tap min-w-tap items-center justify-center rounded-full hover:bg-neutral-soft"><svg class="ic"><use href="#i-back"/></svg></button>
+            <div class="min-w-0 flex-1 pt-1.5"><h1 class="text-xl font-bold">Your plan for today</h1></div>
+          </header>
+          <main class="flex min-h-0 flex-1 flex-col items-center justify-center px-6 text-center">
+            <span class="flex h-16 w-16 items-center justify-center rounded-full bg-primary-soft text-primary"><svg class="ic" style="width:32px;height:32px"><use href="#i-plan"/></svg></span>
+            <h2 class="mt-4 text-xl font-bold">No plan yet</h2>
+            <p class="mt-1 text-ink-muted">Tell me what you need and I'll make a plan for today.</p>
+            <a href="#chat-empty" class="mt-6 flex min-h-[52px] items-center rounded-btn bg-primary px-6 font-bold text-white">Go to Chat</a>
+          </main>
+          <div data-g-shell="plan"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>plan-empty</b> · Shown on <code>/plan</code> (and, without the icon and body, on <code>/card</code>) when the session has no plan.</figcaption>
+    </figure>
+
+    <!-- plan-full -->
+    <figure class="g-frame" id="plan-full" data-route="/plan" data-state="plan (scenario A)" data-spec="§10.2, §11.4">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <header class="flex items-start gap-2 px-2 pt-3 pb-2">
+            <button type="button" aria-label="Back" class="no-print flex min-h-tap min-w-tap items-center justify-center rounded-full hover:bg-neutral-soft"><svg class="ic"><use href="#i-back"/></svg></button>
+            <div class="min-w-0 flex-1 pt-1.5">
+              <h1 class="text-xl font-bold">Your plan for today</h1>
+              <p class="text-sm text-ink-muted">Indianapolis · based on what you told me · 2 questions asked</p>
+            </div>
+          </header>
+          <main class="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pb-4" aria-busy="false">
+            <!-- Summary hero -->
+            <section aria-label="Your plan for today" class="rounded-card bg-primary p-4 text-white">
+              <p class="text-2xl font-bold">Low-sugar hot meal</p>
+              <p class="text-lg">at Circle City Community Kitchen</p>
+              <p class="mt-1 text-white/90">Lunch 11:00 AM – 1:00 PM · 0.2 mi · Free</p>
+            </section>
+            <!-- Needs row -->
+            <section aria-label="What you told me" class="flex flex-wrap items-center gap-2">
+              <span class="text-sm text-ink-muted">Based on:</span>
+              <button type="button" aria-label="Can't cook today. Change in chat" class="inline-flex min-h-tap items-center rounded-[999px] border-2 px-3 text-sm font-bold border-transparent bg-primary-soft text-primary">Can't cook today</button>
+              <button type="button" aria-label="Diabetes. Change in chat" class="inline-flex min-h-tap items-center rounded-[999px] border-2 px-3 text-sm font-bold border-transparent bg-primary-soft text-primary">Diabetes</button>
+            </section>
+            <!-- Check banner -->
+            <div role="note" class="rounded-card border border-info/30 bg-info-soft p-3 text-info">
+              <p class="flex items-center gap-2 font-bold"><svg class="ic" style="width:20px;height:20px"><use href="#i-alert"/></svg>1 thing to check before you go</p>
+              <ul class="mt-1 space-y-0.5">
+                <li class="flex items-center justify-between gap-2"><span>Today’s hours aren’t confirmed.</span><button type="button" class="min-h-tap shrink-0 px-1 text-sm font-bold underline">Step 2</button></li>
+              </ul>
+            </div>
+
+            <h2 class="pt-2 text-lg font-bold">Your steps</h2>
+            <ol class="space-y-3">
+              <!-- Step 1 · Prepare -->
+              <li id="g-step-1" class="relative scroll-mt-4 pl-12">
+                <span aria-hidden="true" class="absolute bottom-[-12px] left-[17px] top-10 w-0.5 bg-border-strong"></span>
+                <span aria-hidden="true" class="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full font-bold border-2 border-primary bg-surface text-primary">1</span>
+                <section aria-label="Step 1 of 3: Prepare" class="rounded-card border bg-surface p-4 border-border-strong">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-ink-muted"><span class="text-primary"><svg class="ic" style="width:16px;height:16px"><use href="#i-prepare"/></svg></span>Prepare</span>
+                    <span class="rounded-[999px] bg-neutral-soft px-2.5 py-0.5 text-sm font-bold">Now</span>
+                  </div>
+                  <h3 class="mt-1 text-lg font-bold">Get ready</h3>
+                  <div class="mt-1 space-y-2">
+                    <p>Nothing to bring. You're ready.</p>
+                    <p class="flex items-start gap-2"><svg class="ic mt-0.5 text-ink-muted" style="width:20px;height:20px"><use href="#i-cloud"/></svg>Rain likely after 12 PM. Bring an umbrella or a rain jacket.</p>
+                  </div>
+                  <button type="button" aria-pressed="false" class="no-print mt-3 inline-flex min-h-tap items-center gap-2 rounded-btn border border-border-strong px-3 text-sm font-bold">
+                    <span aria-hidden="true" class="flex h-5 w-5 items-center justify-center rounded border-2 border-border-strong"></span>Mark done
+                  </button>
+                </section>
+              </li>
+              <!-- Step 2 · Go -->
+              <li id="g-step-2" class="relative scroll-mt-4 pl-12">
+                <span aria-hidden="true" class="absolute bottom-[-12px] left-[17px] top-10 w-0.5 bg-border-strong"></span>
+                <span aria-hidden="true" class="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full font-bold border-2 border-primary bg-surface text-primary">2</span>
+                <section aria-label="Step 2 of 3: Go" class="rounded-card border bg-surface p-4 border-border-strong">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-ink-muted"><span class="text-primary"><svg class="ic" style="width:16px;height:16px"><use href="#i-walk"/></svg></span>Go</span>
+                    <span class="rounded-[999px] bg-neutral-soft px-2.5 py-0.5 text-sm font-bold">11:11 AM</span>
+                  </div>
+                  <h3 class="mt-1 text-lg font-bold">Go to Circle City Community Kitchen</h3>
+                  <div class="mt-1 space-y-2">
+                    <p class="font-bold">4-minute walk (0.2 mi)</p>
+                    <p>Leave by 11:11 AM, arrive by 11:15 AM</p>
+                    <p class="text-ink-muted">120 N Meridian St · Lunch 11:00 AM – 1:00 PM · Free</p>
+                    <p class="text-ink-muted">Hot lunch · low-sugar and low-salt options listed</p>
+                    <div class="rounded-btn bg-info-soft p-3 text-info">
+                      <p class="flex items-start gap-2 font-bold"><svg class="ic mt-0.5" style="width:20px;height:20px"><use href="#i-info"/></svg><span><span class="sr-only">Not confirmed: </span>Today’s hours aren’t confirmed.</span></p>
+                      <p class="mt-1 pl-7">If it’s closed when you get there, you could miss this meal. Call before you leave.</p>
+                      <div class="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-0 pl-7 text-sm">
+                        <span>Community Compass · Updated Oct 2</span>
+                        <a href="https://www.indyhunger.org/" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-tap items-center gap-1.5 rounded-btn font-bold underline underline-offset-2">Check source<svg class="ic" style="width:16px;height:16px"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+                        <a href="tel:3175550142" class="inline-flex min-h-tap items-center gap-1.5 rounded-btn font-bold underline underline-offset-2"><svg class="ic" style="width:16px;height:16px"><use href="#i-phone"/></svg>Call (317) 555-0142</a>
+                      </div>
+                    </div>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=39.7712,-86.1572&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" class="flex min-h-[52px] items-center justify-center gap-2 rounded-btn bg-primary px-4 font-bold text-white">Directions<svg class="ic" style="width:18px;height:18px"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+                    <p class="text-sm text-ink-muted">Sources: <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">OpenStreetMap<span class="sr-only"> (opens in a new tab)</span></a>, <a href="https://forecast.weather.gov/MapClick.php?lat=39.7684&amp;lon=-86.1581" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">National Weather Service<span class="sr-only"> (opens in a new tab)</span></a></p>
+                  </div>
+                  <button type="button" aria-pressed="false" class="no-print mt-3 inline-flex min-h-tap items-center gap-2 rounded-btn border border-border-strong px-3 text-sm font-bold">
+                    <span aria-hidden="true" class="flex h-5 w-5 items-center justify-center rounded border-2 border-border-strong"></span>Mark done
+                  </button>
+                </section>
+              </li>
+              <!-- Step 3 · Eat (last: no connector line) -->
+              <li id="g-step-3" class="relative scroll-mt-4 pl-12">
+                <span aria-hidden="true" class="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full font-bold border-2 border-primary bg-surface text-primary">3</span>
+                <section aria-label="Step 3 of 3: Eat" class="rounded-card border bg-surface p-4 border-border-strong">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-ink-muted"><span class="text-primary"><svg class="ic" style="width:16px;height:16px"><use href="#i-eat"/></svg></span>Eat</span>
+                  </div>
+                  <h3 class="mt-1 text-lg font-bold">Get your food</h3>
+                  <div class="mt-1 space-y-2">
+                    <p class="font-bold">Low-sugar hot meal</p>
+                    <p>You can't cook today, so a ready-to-eat meal makes sense. This kitchen lists low-sugar options. Ask for the plate without dessert.</p>
+                    <p class="rounded-btn bg-warn-soft px-3 py-2 text-warn"><span class="font-bold">Try to limit: </span>Sweet drinks, desserts, white bread</p>
+                  </div>
+                  <button type="button" aria-pressed="false" class="no-print mt-3 inline-flex min-h-tap items-center gap-2 rounded-btn border border-border-strong px-3 text-sm font-bold">
+                    <span aria-hidden="true" class="flex h-5 w-5 items-center justify-center rounded border-2 border-border-strong"></span>Mark done
+                  </button>
+                </section>
+              </li>
+            </ol>
+
+            <div class="pt-2">
+              <section aria-label="Something not right?" class="no-print">
+                <h2 class="mb-2 font-bold">Something not right?</h2>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="min-h-tap rounded-btn border border-border-strong bg-surface px-3 font-bold text-primary disabled:opacity-50">It's closed</button>
+                  <button type="button" class="min-h-tap rounded-btn border border-border-strong bg-surface px-3 font-bold text-primary disabled:opacity-50">Can't get there</button>
+                  <button type="button" aria-expanded="false" class="min-h-tap rounded-btn border border-border-strong bg-surface px-3 font-bold text-primary disabled:opacity-50">Something else is wrong</button>
+                </div>
+              </section>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <a href="#card-default" class="flex min-h-[52px] items-center justify-center rounded-btn border border-border-strong bg-surface px-3 font-bold text-primary">Save or share</a>
+              <a href="#map-plan" class="flex min-h-[52px] items-center justify-center rounded-btn border border-border-strong bg-surface px-3 font-bold text-primary">Other places</a>
+            </div>
+          </main>
+          <div data-g-shell="plan"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>plan-full</b> · Scenario A at 10:30 AM. Scroll inside the frame. Unresolved issues render inside the step for their section (prepare→1, go/travel→2, eat→3); the banner lists them with jump buttons. Transit swaps the walk icon for the bus icon (see the Components section).</figcaption>
+    </figure>
+
+    <!-- plan-revised -->
+    <figure class="g-frame" id="plan-revised" data-route="/plan" data-state="revised plan + step 1 done (scenario B)" data-spec="§10.2">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <header class="flex items-start gap-2 px-2 pt-3 pb-2">
+            <button type="button" aria-label="Back" class="no-print flex min-h-tap min-w-tap items-center justify-center rounded-full hover:bg-neutral-soft"><svg class="ic"><use href="#i-back"/></svg></button>
+            <div class="min-w-0 flex-1 pt-1.5"><h1 class="text-xl font-bold">Your plan for today</h1><p class="text-sm text-ink-muted">Indianapolis · based on what you told me · 2 questions asked</p></div>
+          </header>
+          <main class="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pb-4" aria-busy="false">
+            <!-- What changed -->
+            <section aria-label="What changed" aria-live="polite" class="rounded-card border-2 border-primary bg-primary-soft p-3">
+              <h2 class="flex items-center gap-2 font-bold text-primary"><svg class="ic" style="width:18px;height:18px"><use href="#i-refresh"/></svg>What changed</h2>
+              <ul class="mt-1 list-disc pl-6"><li>Switched to Mass Ave Neighborhood Lunch: Circle City Community Kitchen is closed</li></ul>
+            </section>
+            <section aria-label="Your plan for today" class="rounded-card bg-primary p-4 text-white">
+              <p class="text-2xl font-bold">Low-sugar hot meal</p>
+              <p class="text-lg">at Mass Ave Neighborhood Lunch</p>
+              <p class="mt-1 text-white/90">Lunch 11:30 AM – 1:30 PM · 0.7 mi · Free</p>
+            </section>
+            <section aria-label="What you told me" class="flex flex-wrap items-center gap-2">
+              <span class="text-sm text-ink-muted">Based on:</span>
+              <button type="button" aria-label="Can't cook today. Change in chat" class="inline-flex min-h-tap items-center rounded-[999px] border-2 px-3 text-sm font-bold border-transparent bg-primary-soft text-primary">Can't cook today</button>
+              <button type="button" aria-label="Diabetes. Change in chat" class="inline-flex min-h-tap items-center rounded-[999px] border-2 px-3 text-sm font-bold border-transparent bg-primary-soft text-primary">Diabetes</button>
+            </section>
+            <h2 class="pt-2 text-lg font-bold">Your steps</h2>
+            <ol class="space-y-3">
+              <!-- Step 1 DONE -->
+              <li class="relative scroll-mt-4 pl-12">
+                <span aria-hidden="true" class="absolute bottom-[-12px] left-[17px] top-10 w-0.5 bg-border-strong"></span>
+                <span aria-hidden="true" class="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full font-bold bg-primary text-white"><svg class="ic ic-bold" style="width:18px;height:18px"><use href="#i-check"/></svg></span>
+                <section aria-label="Step 1 of 3: Prepare" class="rounded-card border bg-surface p-4 border-border opacity-70">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-ink-muted"><span class="text-primary"><svg class="ic" style="width:16px;height:16px"><use href="#i-prepare"/></svg></span>Prepare</span>
+                    <span class="rounded-[999px] bg-neutral-soft px-2.5 py-0.5 text-sm font-bold">Now</span>
+                  </div>
+                  <h3 class="mt-1 text-lg font-bold line-through decoration-2">Get ready</h3>
+                  <div class="mt-1 space-y-2">
+                    <p>Nothing to bring. You're ready.</p>
+                    <p class="flex items-start gap-2"><svg class="ic mt-0.5 text-ink-muted" style="width:20px;height:20px"><use href="#i-cloud"/></svg>Rain likely after 12 PM. Bring an umbrella or a rain jacket.</p>
+                  </div>
+                  <button type="button" aria-pressed="true" class="no-print mt-3 inline-flex min-h-tap items-center gap-2 rounded-btn border border-border-strong px-3 text-sm font-bold">
+                    <span aria-hidden="true" class="flex h-5 w-5 items-center justify-center rounded border-2 border-primary bg-primary text-white"><svg class="ic ic-bold" style="width:14px;height:14px"><use href="#i-check"/></svg></span>Done
+                  </button>
+                </section>
+              </li>
+              <li class="relative scroll-mt-4 pl-12">
+                <span aria-hidden="true" class="absolute bottom-[-12px] left-[17px] top-10 w-0.5 bg-border-strong"></span>
+                <span aria-hidden="true" class="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full font-bold border-2 border-primary bg-surface text-primary">2</span>
+                <section aria-label="Step 2 of 3: Go" class="rounded-card border bg-surface p-4 border-border-strong">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-ink-muted"><span class="text-primary"><svg class="ic" style="width:16px;height:16px"><use href="#i-walk"/></svg></span>Go</span>
+                    <span class="rounded-[999px] bg-neutral-soft px-2.5 py-0.5 text-sm font-bold">11:31 AM</span>
+                  </div>
+                  <h3 class="mt-1 text-lg font-bold">Go to Mass Ave Neighborhood Lunch</h3>
+                  <div class="mt-1 space-y-2">
+                    <p class="font-bold">14-minute walk (0.7 mi)</p>
+                    <p>Leave by 11:31 AM, arrive by 11:45 AM</p>
+                    <p class="text-ink-muted">640 Massachusetts Ave · Lunch 11:30 AM – 1:30 PM · Free</p>
+                    <p class="text-ink-muted">Hot lunch · vegetable plate every day</p>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=39.7753,-86.1492&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" class="flex min-h-[52px] items-center justify-center gap-2 rounded-btn bg-primary px-4 font-bold text-white">Directions<svg class="ic" style="width:18px;height:18px"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+                    <p class="text-sm text-ink-muted">Sources: <a href="https://www.openstreetmap.org/" class="underline underline-offset-2">OpenStreetMap</a>, <a href="https://forecast.weather.gov/" class="underline underline-offset-2">National Weather Service</a></p>
+                  </div>
+                  <button type="button" aria-pressed="false" class="no-print mt-3 inline-flex min-h-tap items-center gap-2 rounded-btn border border-border-strong px-3 text-sm font-bold"><span aria-hidden="true" class="flex h-5 w-5 items-center justify-center rounded border-2 border-border-strong"></span>Mark done</button>
+                </section>
+              </li>
+              <li class="relative scroll-mt-4 pl-12">
+                <span aria-hidden="true" class="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full font-bold border-2 border-primary bg-surface text-primary">3</span>
+                <section aria-label="Step 3 of 3: Eat" class="rounded-card border bg-surface p-4 border-border-strong">
+                  <div class="flex items-center justify-between gap-2"><span class="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-ink-muted"><span class="text-primary"><svg class="ic" style="width:16px;height:16px"><use href="#i-eat"/></svg></span>Eat</span></div>
+                  <h3 class="mt-1 text-lg font-bold">Get your food</h3>
+                  <div class="mt-1 space-y-2">
+                    <p class="font-bold">Low-sugar hot meal</p>
+                    <p>You can't cook today, so a ready-to-eat meal makes sense. This kitchen lists low-sugar options. Ask for the plate without dessert.</p>
+                    <p class="rounded-btn bg-warn-soft px-3 py-2 text-warn"><span class="font-bold">Try to limit: </span>Sweet drinks, desserts, white bread</p>
+                  </div>
+                  <button type="button" aria-pressed="false" class="no-print mt-3 inline-flex min-h-tap items-center gap-2 rounded-btn border border-border-strong px-3 text-sm font-bold"><span aria-hidden="true" class="flex h-5 w-5 items-center justify-center rounded border-2 border-border-strong"></span>Mark done</button>
+                </section>
+              </li>
+            </ol>
+            <div class="pt-2">
+              <section aria-label="Something not right?" class="no-print">
+                <h2 class="mb-2 font-bold">Something not right?</h2>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="min-h-tap rounded-btn border border-border-strong bg-surface px-3 font-bold text-primary disabled:opacity-50">It's closed</button>
+                  <button type="button" class="min-h-tap rounded-btn border border-border-strong bg-surface px-3 font-bold text-primary disabled:opacity-50">Can't get there</button>
+                  <button type="button" aria-expanded="false" class="min-h-tap rounded-btn border border-border-strong bg-surface px-3 font-bold text-primary disabled:opacity-50">Something else is wrong</button>
+                </div>
+              </section>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <a href="#card-default" class="flex min-h-[52px] items-center justify-center rounded-btn border border-border-strong bg-surface px-3 font-bold text-primary">Save or share</a>
+              <a href="#map-plan" class="flex min-h-[52px] items-center justify-center rounded-btn border border-border-strong bg-surface px-3 font-bold text-primary">Other places</a>
+            </div>
+          </main>
+          <div data-g-shell="plan"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>plan-revised</b> · Scenario B: "What changed" sits at the top. No unresolved issues, so no banner. Step 1 is shown ticked to illustrate the done state (in the app, ticks reset for each new plan id).</figcaption>
+    </figure>
+
+    <!-- plan-skip -->
+    <figure class="g-frame" id="plan-skip" data-route="/plan" data-state="assumed need + ask issue (scenario E)" data-spec="§10.2, §11.4">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <header class="flex items-start gap-2 px-2 pt-3 pb-2">
+            <button type="button" aria-label="Back" class="no-print flex min-h-tap min-w-tap items-center justify-center rounded-full hover:bg-neutral-soft"><svg class="ic"><use href="#i-back"/></svg></button>
+            <div class="min-w-0 flex-1 pt-1.5"><h1 class="text-xl font-bold">Your plan for today</h1><p class="text-sm text-ink-muted">Indianapolis · based on what you told me · 2 questions asked</p></div>
+          </header>
+          <main class="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pb-4" aria-busy="false">
+            <section aria-label="Your plan for today" class="rounded-card bg-primary p-4 text-white">
+              <p class="text-2xl font-bold">Hot lunch</p>
+              <p class="text-lg">at Circle City Community Kitchen</p>
+              <p class="mt-1 text-white/90">Lunch 11:00 AM – 1:00 PM · 0.2 mi · Free</p>
+            </section>
+            <section aria-label="What you told me" class="flex flex-wrap items-center gap-2">
+              <span class="text-sm text-ink-muted">Based on:</span>
+              <button type="button" aria-label="Assumed: Can't cook. Change in chat" class="inline-flex min-h-tap items-center rounded-[999px] border-2 px-3 text-sm font-bold border-dashed border-primary bg-surface text-primary">Assumed: Can't cook</button>
+            </section>
+            <div role="note" class="rounded-card border border-info/30 bg-info-soft p-3 text-info">
+              <p class="flex items-center gap-2 font-bold"><svg class="ic" style="width:20px;height:20px"><use href="#i-alert"/></svg>2 things to check before you go</p>
+              <ul class="mt-1 space-y-0.5">
+                <li class="flex items-center justify-between gap-2"><span>Today’s hours aren’t confirmed.</span><button type="button" class="min-h-tap shrink-0 px-1 text-sm font-bold underline">Step 2</button></li>
+                <li class="flex items-center justify-between gap-2"><span>I don’t know if you can cook.</span><button type="button" class="min-h-tap shrink-0 px-1 text-sm font-bold underline">Step 3</button></li>
+              </ul>
+            </div>
+            <h2 class="pt-2 text-lg font-bold">Your steps</h2>
+            <ol class="space-y-3">
+              <li class="relative scroll-mt-4 pl-12" data-g="steps 1–2 identical to plan-full; only step 3 shown">
+                <span aria-hidden="true" class="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full font-bold border-2 border-primary bg-surface text-primary">3</span>
+                <section aria-label="Step 3 of 3: Eat" class="rounded-card border bg-surface p-4 border-border-strong">
+                  <div class="flex items-center justify-between gap-2"><span class="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-ink-muted"><span class="text-primary"><svg class="ic" style="width:16px;height:16px"><use href="#i-eat"/></svg></span>Eat</span></div>
+                  <h3 class="mt-1 text-lg font-bold">Get your food</h3>
+                  <div class="mt-1 space-y-2">
+                    <p class="font-bold">Hot lunch</p>
+                    <p>I assumed you can't cook, so I picked a ready-to-eat meal.</p>
+                    <div class="rounded-btn bg-info-soft p-3 text-info">
+                      <p class="flex items-start gap-2 font-bold"><svg class="ic mt-0.5" style="width:20px;height:20px"><use href="#i-info"/></svg><span><span class="sr-only">Not confirmed: </span>I don’t know if you can cook.</span></p>
+                      <p class="mt-1 pl-7">I assumed you can’t and picked a hot meal. If you can, a pantry could give you food for several days.</p>
+                      <div class="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-0 pl-7 text-sm">
+                        <button type="button" class="inline-flex min-h-tap items-center gap-1.5 rounded-btn font-bold underline underline-offset-2"><svg class="ic" style="width:16px;height:16px"><use href="#i-chat"/></svg>Answer in chat</button>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" aria-pressed="false" class="no-print mt-3 inline-flex min-h-tap items-center gap-2 rounded-btn border border-border-strong px-3 text-sm font-bold"><span aria-hidden="true" class="flex h-5 w-5 items-center justify-center rounded border-2 border-border-strong"></span>Mark done</button>
+                </section>
+              </li>
+            </ol>
+          </main>
+          <div data-g-shell="plan"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>plan-skip</b> · Scenario E. The assumed need is a dashed chip. The <code>ask</code> issue offers "Answer in chat", which reopens the question (<a href="#chat-correct">chat-correct</a>). Steps 1–2 are omitted here; they match plan-full.</figcaption>
+    </figure>
+  </div>
+
+  <!-- ===================================================================== -->
+  <h2 class="g-h2">Map <small class="text-sm text-ink-muted">/map · design.md §10.3 · the grey grid stands in for the Leaflet map</small></h2>
+  <div class="g-row">
+
+    <!-- map-plan -->
+    <figure class="g-frame" id="map-plan" data-route="/map" data-state="with plan (scenario A), fallback location" data-spec="§10.3, §11.4 fitFor">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <header class="flex items-start gap-2 px-2 pt-3 pb-2">
+            <button type="button" aria-label="Back" class="no-print flex min-h-tap min-w-tap items-center justify-center rounded-full hover:bg-neutral-soft"><svg class="ic"><use href="#i-back"/></svg></button>
+            <div class="min-w-0 flex-1 pt-1.5"><h1 class="text-xl font-bold">Places near you</h1><p class="text-sm text-ink-muted">Indianapolis · ranked for your plan</p></div>
+          </header>
+          <main class="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+            <p class="mb-2 flex items-center gap-1.5 text-sm text-ink-muted" role="status"><svg class="ic" style="width:16px;height:16px"><use href="#i-info"/></svg>Showing downtown Indianapolis.</p>
+            <!-- MapView: Leaflet MapContainer inside this region; markers are L.divIcon with .fa-marker -->
+            <div role="region" aria-label="Map of nearby places" class="h-[210px] overflow-hidden rounded-card border border-border">
+              <div class="g-map" data-g="Leaflet placeholder">
+                <span class="you" style="left:101px;top:102px" title="You are here"></span>
+                <span class="pin" style="left:107px;top:79px"><span class="fa-marker is-plan">1</span></span>
+                <span class="pin" style="left:217px;top:56px"><span class="fa-marker">2</span></span>
+                <span class="pin" style="left:294px;top:60px"><span class="fa-marker">3</span></span>
+                <span class="pin" style="left:72px;top:102px"><span class="fa-marker">4</span></span>
+                <span class="pin" style="left:147px;top:94px"><span class="fa-marker">5</span></span>
+                <span class="pin" style="left:203px;top:97px"><span class="fa-marker">6</span></span>
+                <span class="pin" style="left:78px;top:149px"><span class="fa-marker">7</span></span>
+                <span class="pin" style="left:9px;top:9px"><span class="fa-marker">8</span></span>
+                <span class="pin" style="left:319px;top:171px"><span class="fa-marker">9</span></span>
+                <span class="attr">© OpenStreetMap</span>
+              </div>
+            </div>
+            <div role="group" aria-label="When" class="mt-3 flex flex-wrap gap-2">
+              <button type="button" aria-pressed="false" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-border-strong bg-surface">Open now</button>
+              <button type="button" aria-pressed="true" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-primary bg-primary font-bold text-white"><svg class="ic ic-bold" style="width:14px;height:14px"><use href="#i-check"/></svg>Today</button>
+              <button type="button" aria-pressed="false" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-border-strong bg-surface">This week</button>
+            </div>
+            <div role="group" aria-label="Type" class="mt-3 flex flex-wrap gap-2">
+              <button type="button" aria-pressed="false" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-border-strong bg-surface">Meals</button>
+              <button type="button" aria-pressed="false" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-border-strong bg-surface">Groceries</button>
+              <button type="button" aria-pressed="true" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-primary bg-primary font-bold text-white"><svg class="ic ic-bold" style="width:14px;height:14px"><use href="#i-check"/></svg>All</button>
+            </div>
+            <h2 class="sr-only">Places</h2>
+            <ol class="mt-3 space-y-2">
+              <!-- 1 · in_plan: expanded, Directions + Details -->
+              <li class="scroll-mt-2"><div class="rounded-card bg-surface border-2 border-primary">
+                <button type="button" aria-pressed="false" class="flex w-full gap-3 p-4 text-left">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold bg-primary text-white" aria-hidden="true">1</span>
+                  <span class="min-w-0 flex-1">
+                    <span class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><span class="font-bold">Circle City Community Kitchen</span><span class="inline-flex items-center gap-1 rounded-[999px] px-2.5 py-0.5 text-sm font-bold bg-primary text-white"><svg class="ic ic-bold" style="width:14px;height:14px"><use href="#i-check"/></svg>In your plan</span></span>
+                    <span class="block text-sm text-ink-muted">0.2 mi · 11:00 AM – 1:00 PM · Free</span>
+                    <span class="mt-1 block">Hot lunch · low-sugar and low-salt options listed</span>
+                  </span>
+                </button>
+                <div class="flex gap-2 px-4 pb-4">
+                  <a href="#" target="_blank" rel="noopener noreferrer" class="flex min-h-tap flex-1 items-center justify-center gap-1.5 rounded-btn bg-primary px-3 font-bold text-white">Directions<svg class="ic" style="width:16px;height:16px"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+                  <a href="#plan-full" class="flex min-h-tap flex-1 items-center justify-center rounded-btn border border-border-strong px-3 font-bold text-primary">Details</a>
+                </div>
+              </div></li>
+              <!-- 2 · no fit (fits, nothing to flag) -->
+              <li class="scroll-mt-2"><div class="rounded-card bg-surface border border-border">
+                <button type="button" aria-pressed="false" class="flex w-full gap-3 p-4 text-left">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold bg-neutral-soft text-ink" aria-hidden="true">2</span>
+                  <span class="min-w-0 flex-1">
+                    <span class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><span class="font-bold">Mass Ave Neighborhood Lunch</span></span>
+                    <span class="block text-sm text-ink-muted">0.7 mi · 11:30 AM – 1:30 PM · Free</span>
+                    <span class="mt-1 block">Hot lunch · vegetable plate every day</span>
+                  </span>
+                </button>
+              </div></li>
+              <li class="scroll-mt-2"><div class="rounded-card bg-surface border border-border">
+                <button type="button" aria-pressed="false" class="flex w-full gap-3 p-4 text-left">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold bg-neutral-soft text-ink" aria-hidden="true">3</span>
+                  <span class="min-w-0 flex-1">
+                    <span class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><span class="font-bold">Eastside Supper Table</span></span>
+                    <span class="block text-sm text-ink-muted">0.9 mi · 5:00 PM – 7:30 PM · Free</span>
+                    <span class="mt-1 block">Hot dinner · no ID needed</span>
+                  </span>
+                </button>
+              </div></li>
+              <!-- 4 · unsure: info-coloured reason -->
+              <li class="scroll-mt-2"><div class="rounded-card bg-surface border border-border">
+                <button type="button" aria-pressed="false" class="flex w-full gap-3 p-4 text-left">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold bg-neutral-soft text-ink" aria-hidden="true">4</span>
+                  <span class="min-w-0 flex-1">
+                    <span class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><span class="font-bold">Downtown Evening Meal</span><span class="inline-flex items-center gap-1 rounded-[999px] px-2.5 py-0.5 text-sm font-bold bg-info-soft text-info"><svg class="ic" style="width:14px;height:14px"><use href="#i-info"/></svg>Unsure</span></span>
+                    <span class="block text-sm text-ink-muted">0.1 mi · 5:00 PM – 7:00 PM · Free</span>
+                    <span class="mt-1 block">Hot dinner · photo ID checked at the door</span>
+                    <span class="mt-1 block text-sm text-info">Menu not listed</span>
+                  </span>
+                </button>
+              </div></li>
+              <!-- 5 · poor_fit with Open now -->
+              <li class="scroll-mt-2"><div class="rounded-card bg-surface border border-border">
+                <button type="button" aria-pressed="false" class="flex w-full gap-3 p-4 text-left">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold bg-neutral-soft text-ink" aria-hidden="true">5</span>
+                  <span class="min-w-0 flex-1">
+                    <span class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><span class="font-bold">City Market Fresh Bucks</span><span class="inline-flex items-center gap-1 rounded-[999px] px-2.5 py-0.5 text-sm font-bold bg-neutral-soft text-ink-muted">Poor fit</span></span>
+                    <span class="block text-sm text-ink-muted">0.2 mi · 9:00 AM – 2:00 PM · Low cost</span>
+                    <span class="block text-sm font-bold text-primary">Open now</span>
+                    <span class="mt-1 block">SNAP dollars count double on fruit and vegetables</span>
+                    <span class="mt-1 block text-sm text-ink-muted">Groceries · needs a kitchen</span>
+                  </span>
+                </button>
+              </div></li>
+              <li class="scroll-mt-2"><div class="rounded-card bg-surface border border-border">
+                <button type="button" aria-pressed="false" class="flex w-full gap-3 p-4 text-left">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold bg-neutral-soft text-ink" aria-hidden="true">6</span>
+                  <span class="min-w-0 flex-1">
+                    <span class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><span class="font-bold">Market Street Food Pantry</span><span class="inline-flex items-center gap-1 rounded-[999px] px-2.5 py-0.5 text-sm font-bold bg-neutral-soft text-ink-muted">Poor fit</span></span>
+                    <span class="block text-sm text-ink-muted">0.4 mi · 9:00 AM – 7:00 PM · Free</span>
+                    <span class="block text-sm font-bold text-primary">Open now</span>
+                    <span class="mt-1 block">Groceries · fresh produce, eggs, beans</span>
+                    <span class="mt-1 block text-sm text-ink-muted">Groceries · needs a kitchen</span>
+                  </span>
+                </button>
+              </div></li>
+              <li class="scroll-mt-2"><div class="rounded-card bg-surface border border-border">
+                <button type="button" aria-pressed="false" class="flex w-full gap-3 p-4 text-left">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold bg-neutral-soft text-ink" aria-hidden="true">7</span>
+                  <span class="min-w-0 flex-1">
+                    <span class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><span class="font-bold">Southside Mobile Produce Market</span><span class="inline-flex items-center gap-1 rounded-[999px] px-2.5 py-0.5 text-sm font-bold bg-neutral-soft text-ink-muted">Poor fit</span></span>
+                    <span class="block text-sm text-ink-muted">0.6 mi · 3:00 PM – 5:00 PM · Free</span>
+                    <span class="mt-1 block">Free produce truck · Thursdays</span>
+                    <span class="mt-1 block text-sm text-ink-muted">Groceries · needs a kitchen</span>
+                  </span>
+                </button>
+              </div></li>
+              <li class="scroll-mt-2"><div class="rounded-card bg-surface border border-border">
+                <button type="button" aria-pressed="false" class="flex w-full gap-3 p-4 text-left">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold bg-neutral-soft text-ink" aria-hidden="true">8</span>
+                  <span class="min-w-0 flex-1">
+                    <span class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><span class="font-bold">Canal Walk Community Café</span><span class="inline-flex items-center gap-1 rounded-[999px] px-2.5 py-0.5 text-sm font-bold bg-neutral-soft text-ink-muted">Poor fit</span></span>
+                    <span class="block text-sm text-ink-muted">1.1 mi · 7:00 AM – 9:30 AM · Low cost</span>
+                    <span class="mt-1 block">Breakfast · pay what you can</span>
+                    <span class="mt-1 block text-sm text-ink-muted">Closed for the rest of today</span>
+                  </span>
+                </button>
+              </div></li>
+              <li class="scroll-mt-2"><div class="rounded-card bg-surface border border-border">
+                <button type="button" aria-pressed="false" class="flex w-full gap-3 p-4 text-left">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold bg-neutral-soft text-ink" aria-hidden="true">9</span>
+                  <span class="min-w-0 flex-1">
+                    <span class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><span class="font-bold">Fountain Square Pantry</span><span class="inline-flex items-center gap-1 rounded-[999px] px-2.5 py-0.5 text-sm font-bold bg-neutral-soft text-ink-muted">Poor fit</span></span>
+                    <span class="block text-sm text-ink-muted">1.3 mi · 10:00 AM – 2:00 PM · Free</span>
+                    <span class="block text-sm font-bold text-primary">Open now</span>
+                    <span class="mt-1 block">Groceries · diabetes-friendly box on request</span>
+                    <span class="mt-1 block text-sm text-ink-muted">Groceries · needs a kitchen</span>
+                  </span>
+                </button>
+              </div></li>
+            </ol>
+          </main>
+          <div data-g-shell="map"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>map-plan</b> · Ordered by fit (in plan → no flag → unsure → poor fit), then distance. Marker numbers match list numbers; the plan's marker uses <code>.fa-marker.is-plan</code>. "You are here" is a blue CircleMarker.</figcaption>
+    </figure>
+
+    <!-- map-noplan -->
+    <figure class="g-frame" id="map-noplan" data-route="/map" data-state="no plan, one site selected" data-spec="§10.3">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <header class="flex items-start gap-2 px-2 pt-3 pb-2">
+            <button type="button" aria-label="Back" class="no-print flex min-h-tap min-w-tap items-center justify-center rounded-full hover:bg-neutral-soft"><svg class="ic"><use href="#i-back"/></svg></button>
+            <div class="min-w-0 flex-1 pt-1.5"><h1 class="text-xl font-bold">Places near you</h1><p class="text-sm text-ink-muted">Indianapolis · sorted by distance</p></div>
+          </header>
+          <main class="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+            <p class="mb-2 flex items-center gap-1.5 text-sm text-ink-muted" role="status"><svg class="ic" style="width:16px;height:16px"><use href="#i-info"/></svg>Showing downtown Indianapolis. Demo data covers Indianapolis only.</p>
+            <div role="region" aria-label="Map of nearby places" class="h-[210px] overflow-hidden rounded-card border border-border">
+              <div class="g-map" data-g="Leaflet placeholder">
+                <span class="you" style="left:101px;top:102px"></span>
+                <span class="pin" style="left:72px;top:102px"><span class="fa-marker">1</span></span>
+                <span class="pin" style="left:107px;top:79px"><span class="fa-marker">2</span></span>
+                <span class="pin" style="left:147px;top:94px"><span class="fa-marker">3</span></span>
+                <span class="pin sel" style="left:199px;top:93px;z-index:2"><span class="fa-marker is-selected">4</span></span>
+                <span class="pin" style="left:78px;top:149px"><span class="fa-marker">5</span></span>
+                <span class="pin" style="left:217px;top:56px"><span class="fa-marker">6</span></span>
+                <span class="pin" style="left:294px;top:60px"><span class="fa-marker">7</span></span>
+                <span class="pin" style="left:9px;top:9px"><span class="fa-marker">8</span></span>
+                <span class="pin" style="left:319px;top:171px"><span class="fa-marker">9</span></span>
+                <span class="attr">© OpenStreetMap</span>
+              </div>
+            </div>
+            <div role="group" aria-label="When" class="mt-3 flex flex-wrap gap-2">
+              <button type="button" aria-pressed="false" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-border-strong bg-surface">Open now</button>
+              <button type="button" aria-pressed="true" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-primary bg-primary font-bold text-white"><svg class="ic ic-bold" style="width:14px;height:14px"><use href="#i-check"/></svg>Today</button>
+              <button type="button" aria-pressed="false" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-border-strong bg-surface">This week</button>
+            </div>
+            <div role="group" aria-label="Type" class="mt-3 flex flex-wrap gap-2">
+              <button type="button" aria-pressed="false" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-border-strong bg-surface">Meals</button>
+              <button type="button" aria-pressed="false" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-border-strong bg-surface">Groceries</button>
+              <button type="button" aria-pressed="true" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-primary bg-primary font-bold text-white"><svg class="ic ic-bold" style="width:14px;height:14px"><use href="#i-check"/></svg>All</button>
+            </div>
+            <h2 class="sr-only">Places</h2>
+            <ol class="mt-3 space-y-2">
+              <li class="scroll-mt-2"><div class="rounded-card bg-surface border border-border">
+                <button type="button" aria-pressed="false" class="flex w-full gap-3 p-4 text-left">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold bg-neutral-soft text-ink" aria-hidden="true">1</span>
+                  <span class="min-w-0 flex-1"><span class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><span class="font-bold">Downtown Evening Meal</span></span><span class="block text-sm text-ink-muted">0.1 mi · 5:00 PM – 7:00 PM · Free</span><span class="mt-1 block">Hot dinner · photo ID checked at the door</span></span>
+                </button>
+              </div></li>
+              <li class="scroll-mt-2"><div class="rounded-card bg-surface border border-border">
+                <button type="button" aria-pressed="false" class="flex w-full gap-3 p-4 text-left">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold bg-neutral-soft text-ink" aria-hidden="true">2</span>
+                  <span class="min-w-0 flex-1"><span class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><span class="font-bold">Circle City Community Kitchen</span></span><span class="block text-sm text-ink-muted">0.2 mi · 11:00 AM – 1:00 PM · Free</span><span class="mt-1 block">Hot lunch · low-sugar and low-salt options listed</span></span>
+                </button>
+              </div></li>
+              <li class="scroll-mt-2"><div class="rounded-card bg-surface border border-border">
+                <button type="button" aria-pressed="false" class="flex w-full gap-3 p-4 text-left">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold bg-neutral-soft text-ink" aria-hidden="true">3</span>
+                  <span class="min-w-0 flex-1"><span class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><span class="font-bold">City Market Fresh Bucks</span></span><span class="block text-sm text-ink-muted">0.2 mi · 9:00 AM – 2:00 PM · Low cost</span><span class="block text-sm font-bold text-primary">Open now</span><span class="mt-1 block">SNAP dollars count double on fruit and vegetables</span></span>
+                </button>
+              </div></li>
+              <!-- 4 · selected: border-2 border-ink, expanded with Directions only -->
+              <li class="scroll-mt-2"><div class="rounded-card bg-surface border-2 border-ink">
+                <button type="button" aria-pressed="true" class="flex w-full gap-3 p-4 text-left">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold bg-primary text-white" aria-hidden="true">4</span>
+                  <span class="min-w-0 flex-1"><span class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><span class="font-bold">Market Street Food Pantry</span></span><span class="block text-sm text-ink-muted">0.4 mi · 9:00 AM – 7:00 PM · Free</span><span class="block text-sm font-bold text-primary">Open now</span><span class="mt-1 block">Groceries · fresh produce, eggs, beans</span></span>
+                </button>
+                <div class="flex gap-2 px-4 pb-4">
+                  <a href="#" target="_blank" rel="noopener noreferrer" class="flex min-h-tap flex-1 items-center justify-center gap-1.5 rounded-btn bg-primary px-3 font-bold text-white">Directions<svg class="ic" style="width:16px;height:16px"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+                </div>
+              </div></li>
+              <!-- remaining sites 5–9 follow the same pattern (sorted by distance) -->
+            </ol>
+          </main>
+          <div data-g-shell="map"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>map-noplan</b> · Without a plan there are no fit badges and the list is sorted by distance. Shown with the "far" fallback note (device located over 50 km away). Selecting a card or marker highlights both; the marker becomes <code>.is-selected</code> (38 px). Sites 5–9 are omitted.</figcaption>
+    </figure>
+
+    <!-- map-empty -->
+    <figure class="g-frame" id="map-empty" data-route="/map" data-state="no results (Open now + Meals at 10:30)" data-spec="§10.3">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <header class="flex items-start gap-2 px-2 pt-3 pb-2">
+            <button type="button" aria-label="Back" class="no-print flex min-h-tap min-w-tap items-center justify-center rounded-full hover:bg-neutral-soft"><svg class="ic"><use href="#i-back"/></svg></button>
+            <div class="min-w-0 flex-1 pt-1.5"><h1 class="text-xl font-bold">Places near you</h1><p class="text-sm text-ink-muted">Indianapolis · sorted by distance</p></div>
+          </header>
+          <main class="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+            <p class="mb-2 flex items-center gap-1.5 text-sm text-ink-muted" role="status"><svg class="ic" style="width:16px;height:16px"><use href="#i-info"/></svg>Showing downtown Indianapolis.</p>
+            <div role="region" aria-label="Map of nearby places" class="h-[210px] overflow-hidden rounded-card border border-border">
+              <div class="g-map" data-g="Leaflet placeholder"><span class="you" style="left:171px;top:97px"></span><span class="attr">© OpenStreetMap</span></div>
+            </div>
+            <div role="group" aria-label="When" class="mt-3 flex flex-wrap gap-2">
+              <button type="button" aria-pressed="true" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-primary bg-primary font-bold text-white"><svg class="ic ic-bold" style="width:14px;height:14px"><use href="#i-check"/></svg>Open now</button>
+              <button type="button" aria-pressed="false" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-border-strong bg-surface">Today</button>
+              <button type="button" aria-pressed="false" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-border-strong bg-surface">This week</button>
+            </div>
+            <div role="group" aria-label="Type" class="mt-3 flex flex-wrap gap-2">
+              <button type="button" aria-pressed="true" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-primary bg-primary font-bold text-white"><svg class="ic ic-bold" style="width:14px;height:14px"><use href="#i-check"/></svg>Meals</button>
+              <button type="button" aria-pressed="false" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-border-strong bg-surface">Groceries</button>
+              <button type="button" aria-pressed="false" class="flex min-h-tap items-center gap-1 rounded-[999px] border px-4 text-sm border-border-strong bg-surface">All</button>
+            </div>
+            <h2 class="sr-only">Places</h2>
+            <div class="mt-4 rounded-card border border-border bg-surface p-4 text-center">
+              <p>No places match.</p>
+              <button type="button" class="mt-2 min-h-tap rounded-btn border border-border-strong px-4 font-bold text-primary">Try “This week” and “All”</button>
+            </div>
+            <!-- Other async states (same position):
+                 <p class="mt-4 text-ink-muted" role="status">Loading places…</p>
+                 <p class="mt-4" role="alert">{errorMessage}</p>
+                 Before location resolves, the map region is replaced by:
+                 <div class="flex h-[210px] items-center justify-center rounded-card border border-border bg-surface text-ink-muted" role="status">Finding your location…</div> -->
+            <p class="mt-4 text-ink-muted" role="status" data-g="example: loading state">Loading places…</p>
+          </main>
+          <div data-g-shell="map"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>map-empty</b> · No meal is open at 10:30 AM. The reset button sets This week + All. The loading text below it is an example of the loading state (not shown together in the app).</figcaption>
+    </figure>
+  </div>
+
+  <!-- ===================================================================== -->
+  <h2 class="g-h2">Action card <small class="text-sm text-ink-muted">/card · design.md §10.4</small></h2>
+  <div class="g-row">
+
+    <!-- card-default -->
+    <figure class="g-frame" id="card-default" data-route="/card" data-state="health details hidden (default)" data-spec="§10.4, lib/card.ts">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <header class="flex items-start gap-2 px-2 pt-3 pb-2">
+            <button type="button" aria-label="Back" class="no-print flex min-h-tap min-w-tap items-center justify-center rounded-full hover:bg-neutral-soft"><svg class="ic"><use href="#i-back"/></svg></button>
+            <div class="min-w-0 flex-1 pt-1.5"><h1 class="text-xl font-bold">Action card</h1><p class="text-sm text-ink-muted">Keep it for later, or show it to a case worker.</p></div>
+          </header>
+          <main class="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pb-4">
+            <label class="no-print flex min-h-tap cursor-pointer items-center justify-between gap-3 rounded-card border border-border bg-surface p-3">
+              <span><span class="block font-bold">Include health details</span><span class="block text-sm text-ink-muted">Off: health details are left out of the card and the shared text.</span></span>
+              <input type="checkbox" role="switch" class="h-7 w-7 shrink-0 accent-primary" />
+            </label>
+            <article class="print-card rounded-card border-2 border-ink bg-surface p-4" aria-label="Action card">
+              <p class="mb-3 text-lg font-bold">FoodPath · Action card</p>
+              <dl>
+                <div class="border-t border-border py-3 first:border-t-0 first:pt-0"><dt class="text-sm font-bold uppercase tracking-wider text-ink-muted">What to look for</dt><dd class="mt-0.5"><p class="font-bold">A free hot meal</p></dd></div>
+                <div class="border-t border-border py-3 first:border-t-0 first:pt-0"><dt class="text-sm font-bold uppercase tracking-wider text-ink-muted">Where</dt><dd class="mt-0.5"><p class="font-bold">Circle City Community Kitchen</p><p>120 N Meridian St</p><p>Lunch 11:00 AM – 1:00 PM</p><p>(317) 555-0142</p></dd></div>
+                <div class="border-t border-border py-3 first:border-t-0 first:pt-0"><dt class="text-sm font-bold uppercase tracking-wider text-ink-muted">What to bring</dt><dd class="mt-0.5">None listed</dd></div>
+                <div class="border-t border-border py-3 first:border-t-0 first:pt-0"><dt class="text-sm font-bold uppercase tracking-wider text-ink-muted">How to get there</dt><dd class="mt-0.5"><p>4-minute walk (0.2 mi)</p><p>Leave by 11:11 AM, arrive by 11:15 AM</p><p>Rain likely after 12 PM. Bring an umbrella or a rain jacket.</p></dd></div>
+                <div class="border-t border-border py-3 first:border-t-0 first:pt-0"><dt class="text-sm font-bold uppercase tracking-wider text-ink-muted">Check before you go</dt><dd class="mt-0.5"><ul class="list-disc pl-5"><li>Today’s hours aren’t confirmed. If it’s closed when you get there, you could miss this meal. Call before you leave.</li></ul></dd></div>
+                <div class="border-t border-border py-3 first:border-t-0 first:pt-0"><dt class="text-sm font-bold uppercase tracking-wider text-ink-muted">Needs</dt><dd class="mt-0.5">Can't cook today</dd></div>
+              </dl>
+              <p class="mt-2 text-sm italic text-ink-muted">Health details hidden.</p>
+              <p class="mt-3 border-t border-border pt-2 text-sm text-ink-muted">Made on Oct 15, 2026 · Research prototype. Not medical or nutrition advice.</p>
+            </article>
+            <div class="no-print grid grid-cols-2 gap-2">
+              <button type="button" class="flex min-h-[52px] items-center justify-center gap-2 rounded-btn border border-border-strong bg-surface px-3 font-bold text-primary"><svg class="ic" style="width:20px;height:20px"><use href="#i-print"/></svg>Print or save as PDF</button>
+              <button type="button" class="flex min-h-[52px] items-center justify-center gap-2 rounded-btn bg-primary px-3 font-bold text-white"><svg class="ic" style="width:20px;height:20px"><use href="#i-share"/></svg>Share</button>
+            </div>
+          </main>
+          <div data-g-shell="card"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>card-default</b> · Scenario A with the toggle off. Because a sensitive need exists, the eat title becomes the generic "A free hot meal", reason and limits are dropped, eat-section checks are dropped and "Diabetes" is left out. No bottom-nav tab is active on <code>/card</code>.</figcaption>
+    </figure>
+
+    <!-- card-health -->
+    <figure class="g-frame" id="card-health" data-route="/card" data-state="health details included, after Share fallback" data-spec="§10.4">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <header class="flex items-start gap-2 px-2 pt-3 pb-2">
+            <button type="button" aria-label="Back" class="no-print flex min-h-tap min-w-tap items-center justify-center rounded-full hover:bg-neutral-soft"><svg class="ic"><use href="#i-back"/></svg></button>
+            <div class="min-w-0 flex-1 pt-1.5"><h1 class="text-xl font-bold">Action card</h1><p class="text-sm text-ink-muted">Keep it for later, or show it to a case worker.</p></div>
+          </header>
+          <main class="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pb-4">
+            <label class="no-print flex min-h-tap cursor-pointer items-center justify-between gap-3 rounded-card border border-border bg-surface p-3">
+              <span><span class="block font-bold">Include health details</span><span class="block text-sm text-ink-muted">Off: health details are left out of the card and the shared text.</span></span>
+              <input type="checkbox" role="switch" checked class="h-7 w-7 shrink-0 accent-primary" />
+            </label>
+            <article class="print-card rounded-card border-2 border-ink bg-surface p-4" aria-label="Action card">
+              <p class="mb-3 text-lg font-bold">FoodPath · Action card</p>
+              <dl>
+                <div class="border-t border-border py-3 first:border-t-0 first:pt-0"><dt class="text-sm font-bold uppercase tracking-wider text-ink-muted">What to look for</dt><dd class="mt-0.5"><p class="font-bold">Low-sugar hot meal</p><p>You can't cook today, so a ready-to-eat meal makes sense. This kitchen lists low-sugar options. Ask for the plate without dessert. Try to limit: Sweet drinks, desserts, white bread</p></dd></div>
+                <div class="border-t border-border py-3 first:border-t-0 first:pt-0"><dt class="text-sm font-bold uppercase tracking-wider text-ink-muted">Where</dt><dd class="mt-0.5"><p class="font-bold">Circle City Community Kitchen</p><p>120 N Meridian St</p><p>Lunch 11:00 AM – 1:00 PM</p><p>(317) 555-0142</p></dd></div>
+                <div class="border-t border-border py-3 first:border-t-0 first:pt-0"><dt class="text-sm font-bold uppercase tracking-wider text-ink-muted">What to bring</dt><dd class="mt-0.5">None listed</dd></div>
+                <div class="border-t border-border py-3 first:border-t-0 first:pt-0"><dt class="text-sm font-bold uppercase tracking-wider text-ink-muted">How to get there</dt><dd class="mt-0.5"><p>4-minute walk (0.2 mi)</p><p>Leave by 11:11 AM, arrive by 11:15 AM</p><p>Rain likely after 12 PM. Bring an umbrella or a rain jacket.</p></dd></div>
+                <div class="border-t border-border py-3 first:border-t-0 first:pt-0"><dt class="text-sm font-bold uppercase tracking-wider text-ink-muted">Check before you go</dt><dd class="mt-0.5"><ul class="list-disc pl-5"><li>Today’s hours aren’t confirmed. If it’s closed when you get there, you could miss this meal. Call before you leave.</li></ul></dd></div>
+                <div class="border-t border-border py-3 first:border-t-0 first:pt-0"><dt class="text-sm font-bold uppercase tracking-wider text-ink-muted">Needs</dt><dd class="mt-0.5">Can't cook today, Diabetes</dd></div>
+              </dl>
+              <p class="mt-3 border-t border-border pt-2 text-sm text-ink-muted">Made on Oct 15, 2026 · Research prototype. Not medical or nutrition advice.</p>
+            </article>
+            <div class="no-print grid grid-cols-2 gap-2">
+              <button type="button" class="flex min-h-[52px] items-center justify-center gap-2 rounded-btn border border-border-strong bg-surface px-3 font-bold text-primary"><svg class="ic" style="width:20px;height:20px"><use href="#i-print"/></svg>Print or save as PDF</button>
+              <button type="button" class="flex min-h-[52px] items-center justify-center gap-2 rounded-btn bg-primary px-3 font-bold text-white"><svg class="ic" style="width:20px;height:20px"><use href="#i-share"/></svg>Share</button>
+            </div>
+            <p role="status" class="no-print text-center text-sm">Copied. You can paste it in a message.</p>
+          </main>
+          <div data-g-shell="card"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>card-health</b> · Toggle on: full eat details and every need. The status line appears after Share falls back to the clipboard (no Web Share API). Print hides everything with <code>.no-print</code>, so only the article prints.</figcaption>
+    </figure>
+  </div>
+
+  <!-- ===================================================================== -->
+  <h2 class="g-h2">Inspector, gate, offline <small class="text-sm text-ink-muted">design.md §10.5–10.6</small></h2>
+  <div class="g-row">
+
+    <!-- inspector -->
+    <figure class="g-frame" id="inspector" data-route="any (?inspect=1)" data-state="inspector open (scenario A)" data-spec="§10.5">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <!-- Inspector bar: shown under nothing, above the page, whenever inspectOn -->
+          <div class="no-print flex items-center justify-between bg-ink px-4 text-sm text-white">
+            <span>Inspector</span>
+            <button type="button" class="min-h-tap px-2 font-bold underline">Open inspector</button>
+          </div>
+          <header class="flex items-center justify-between px-4 pt-3 pb-2">
+            <div class="flex select-none items-center gap-2"><svg class="ic" style="width:32px;height:32px"><use href="#i-logo"/></svg><span class="text-lg font-bold">FoodPath</span></div>
+          </header>
+          <main class="min-h-0 flex-1 px-4"></main>
+          <div data-g-shell="chat"></div>
+          <!-- Overlay + dialog (position: fixed in the app; absolute here to stay inside the frame) -->
+          <div class="no-print absolute inset-0 z-[1001] flex justify-end bg-ink/30">
+            <div role="dialog" aria-modal="true" aria-labelledby="inspector-title" class="h-full w-full max-w-sm overflow-y-auto bg-surface p-4 shadow-xl">
+              <div class="flex items-start justify-between">
+                <div><h2 id="inspector-title" class="text-xl font-bold">Inspector</h2><p class="text-sm text-ink-muted">Shared record from the backend (read-only)</p></div>
+                <button type="button" aria-label="Close inspector" class="flex min-h-tap min-w-tap items-center justify-center rounded-full hover:bg-neutral-soft"><svg class="ic"><use href="#i-close"/></svg></button>
+              </div>
+              <div class="mt-2 text-sm">
+                <section class="border-t border-border py-3">
+                  <h3 class="mb-1 text-sm font-bold uppercase tracking-wider text-ink-muted">Stated needs</h3>
+                  <ul class="space-y-1">
+                    <li><span class="font-bold">Can't cook today</span> <span class="rounded-[999px] bg-neutral-soft px-2">stated</span><span class="text-ink-muted"> · answered “No”</span></li>
+                    <li><span class="font-bold">Diabetes</span> <span class="rounded-[999px] bg-neutral-soft px-2">stated</span><span class="text-ink-muted"> · answered “Diabetes”</span></li>
+                  </ul>
+                </section>
+                <section class="border-t border-border py-3">
+                  <h3 class="mb-1 text-sm font-bold uppercase tracking-wider text-ink-muted">Evidence</h3>
+                  <ul class="list-disc space-y-1 pl-4">
+                    <li>Circle City Community Kitchen: Lunch 11:00 AM – 1:00 PM (not confirmed)<span class="text-ink-muted"> — Community Compass, 2026-10-02</span></li>
+                    <li>Circle City Community Kitchen: photo ID not required<span class="text-ink-muted"> — FoodPath demo site data, 2026-10-13</span></li>
+                    <li>Distance 0.2 mi, walking about 4 min<span class="text-ink-muted"> — OpenStreetMap</span></li>
+                    <li>Rain likely after 12 PM. Bring an umbrella or a rain jacket.<span class="text-ink-muted"> — National Weather Service, 2026-10-15</span></li>
+                  </ul>
+                </section>
+                <section class="border-t border-border py-3">
+                  <h3 class="mb-1 text-sm font-bold uppercase tracking-wider text-ink-muted">Unresolved issues</h3>
+                  <ul class="space-y-2"><li><span class="rounded-[999px] bg-info-soft px-2 font-bold text-info">verify</span> Today’s hours aren’t confirmed.<p class="text-ink-muted">→ If it’s closed when you get there, you could miss this meal. Call before you leave.</p></li></ul>
+                </section>
+                <section class="border-t border-border py-3">
+                  <h3 class="mb-1 text-sm font-bold uppercase tracking-wider text-ink-muted">Plan</h3>
+                  <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1"><dt class="text-ink-muted">Current plan</dt><dd>plan-1</dd><dt class="text-ink-muted">Changed last turn</dt><dd>—</dd><dt class="text-ink-muted">Questions asked</dt><dd>2</dd></dl>
+                </section>
+                <section class="border-t border-border py-3">
+                  <h3 class="mb-1 text-sm font-bold uppercase tracking-wider text-ink-muted">Meta</h3>
+                  <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 font-mono text-[14px]">
+                    <dt class="text-ink-muted">request_id</dt><dd class="break-all">3f2c9a1e-7b4d-4c1a-9e2f-5d8b6a0c4e17</dd>
+                    <dt class="text-ink-muted">assistant_impl</dt><dd class="break-all">mock-multi-agent</dd>
+                    <dt class="text-ink-muted">prompt_version</dt><dd class="break-all">mock-p0.2</dd>
+                    <dt class="text-ink-muted">rules_version</dt><dd class="break-all">mock-r0.2</dd>
+                    <dt class="text-ink-muted">latency_ms</dt><dd class="break-all">2140 ms</dd>
+                  </dl>
+                </section>
+                <details class="border-t border-border py-3"><summary class="min-h-tap cursor-pointer font-bold">Raw record</summary><pre class="mt-2 overflow-x-auto rounded-btn bg-neutral-soft p-2 text-[13px]">{ "needs": [ … ], "evidence": [ … ], "plan_id": "plan-1" }</pre></details>
+              </div>
+              <button type="button" class="mt-2 min-h-tap rounded-btn border border-border-strong px-4 font-bold">Turn off inspector</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>inspector</b> · Opened from the ink bar (or an 800 ms long press on the logo). In the app the overlay is <code>fixed inset-0</code>; clicking the backdrop or pressing Escape closes it, and focus moves to the close button. With no data yet it shows "Send a message to see the shared record."</figcaption>
+    </figure>
+
+    <!-- gate -->
+    <figure class="g-frame" id="gate" data-route="any (VITE_ACCESS_CODE set)" data-state="invite code, wrong code entered" data-spec="§10.6">
+      <div class="g-device">
+        <main class="mx-auto flex h-full max-w-md flex-col justify-center px-6" data-g="min-h-dvh in the app">
+          <div class="mb-8 flex items-center justify-between">
+            <svg class="ic" style="width:48px;height:48px"><use href="#i-logo"/></svg>
+            <button type="button" aria-label="Switch language. Current: English" class="no-print min-h-tap rounded-full border border-border-strong bg-surface px-4 text-sm"><span class="font-bold">EN</span><span class="text-ink-muted"> · </span><span class="text-ink-muted">ES</span></button>
+          </div>
+          <h1 class="text-2xl font-bold">Enter invite code</h1>
+          <p class="mt-1 text-ink-muted">This research demo is invite-only.</p>
+          <form class="mt-6 space-y-3" onsubmit="return false">
+            <label for="g-code" class="block font-bold">Invite code</label>
+            <input id="g-code" value="demo123" autocomplete="off" aria-invalid="true" aria-describedby="g-code-error" class="min-h-[52px] w-full rounded-btn border border-border-strong bg-surface px-3" />
+            <p id="g-code-error" role="alert" class="text-warn">That code didn't work. Please check and try again.</p>
+            <button type="submit" class="min-h-[52px] w-full rounded-btn bg-primary font-bold text-white">Continue</button>
+          </form>
+          <p class="mt-10 text-center text-sm text-ink-muted">Research prototype. Not medical or nutrition advice.</p>
+        </main>
+      </div>
+      <figcaption class="g-cap"><b>gate</b> · Wraps the whole app (no shell, no nav). Shown only when <code>VITE_ACCESS_CODE</code> is set and the code hasn't been entered this session. Cosmetic only; nginx basic auth is the real protection.</figcaption>
+    </figure>
+
+    <!-- offline -->
+    <figure class="g-frame" id="offline" data-route="any" data-state="offline" data-spec="§10.6, §13">
+      <div class="g-device">
+        <div class="flex h-full w-full max-w-md flex-col bg-bg shadow-[0_0_0_1px_#DCE0DA]">
+          <!-- OfflineBanner: between the Inspector bar and the page -->
+          <div role="status" class="flex items-center gap-2 bg-ink px-4 py-2 text-sm text-white"><svg class="ic" style="width:18px;height:18px"><use href="#i-offline"/></svg>You're offline. Anything already on screen stays visible.</div>
+          <header class="flex items-start gap-2 px-2 pt-3 pb-2">
+            <button type="button" aria-label="Back" class="no-print flex min-h-tap min-w-tap items-center justify-center rounded-full hover:bg-neutral-soft"><svg class="ic"><use href="#i-back"/></svg></button>
+            <div class="min-w-0 flex-1 pt-1.5"><h1 class="text-xl font-bold">Your plan for today</h1><p class="text-sm text-ink-muted">Indianapolis · based on what you told me · 2 questions asked</p></div>
+          </header>
+          <main class="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pb-4">
+            <section aria-label="Your plan for today" class="rounded-card bg-primary p-4 text-white">
+              <p class="text-2xl font-bold">Low-sugar hot meal</p>
+              <p class="text-lg">at Circle City Community Kitchen</p>
+              <p class="mt-1 text-white/90">Lunch 11:00 AM – 1:00 PM · 0.2 mi · Free</p>
+            </section>
+            <p class="text-sm text-ink-muted" data-g="rest of plan-full continues">… the rest of the plan stays readable (see plan-full).</p>
+          </main>
+          <div data-g-shell="plan"></div>
+        </div>
+      </div>
+      <figcaption class="g-cap"><b>offline</b> · The banner appears on any screen while <code>navigator.onLine</code> is false. The last plan stays visible because it lives in session state and sessionStorage.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<!-- ================= SHARED SHELL TEMPLATES (stamped into every [data-g-shell]) ================= -->
+<!-- Disclaimer + BottomNav: always the last two children of the Shell column. -->
+<template id="tpl-shell">
+  <!-- Disclaimer -->
+  <p class="no-print bg-bg px-4 py-1.5 text-center text-sm text-ink-muted">Research prototype. Not medical or nutrition advice.</p>
+  <!-- BottomNav. Active tab: font-bold text-primary, aria-current="page", icon stroke 2.5. Inactive: text-ink-muted, stroke 2. -->
+  <nav aria-label="Main" class="no-print border-t border-border bg-surface pb-[env(safe-area-inset-bottom)]">
+    <ul class="grid grid-cols-3">
+      <li><a data-tab="chat" href="#chat-empty" class="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-sm text-ink-muted"><svg class="ic" style="width:22px;height:22px"><use href="#i-chat"/></svg>Chat</a></li>
+      <li><a data-tab="plan" href="#plan-full" class="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-sm text-ink-muted"><svg class="ic" style="width:22px;height:22px"><use href="#i-plan"/></svg>Plan</a></li>
+      <li><a data-tab="map" href="#map-plan" class="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-sm text-ink-muted"><svg class="ic" style="width:22px;height:22px"><use href="#i-map"/></svg>Map</a></li>
+    </ul>
+  </nav>
+</template>
+
+<script>
+  // Gallery-only: stamp the shell template into each frame and mark the active tab.
+  const tpl = document.getElementById('tpl-shell');
+  document.querySelectorAll('[data-g-shell]').forEach((slot) => {
+    const active = slot.getAttribute('data-g-shell');
+    const frag = tpl.content.cloneNode(true);
+    frag.querySelectorAll('[data-tab]').forEach((a) => {
+      if (a.dataset.tab === active) {
+        a.classList.remove('text-ink-muted');
+        a.classList.add('font-bold', 'text-primary');
+        a.setAttribute('aria-current', 'page');
+        a.querySelector('svg').classList.add('ic-bold');
+      }
+    });
+    slot.replaceWith(frag);
+  });
+</script>
+</body>
+</html>

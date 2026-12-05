@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-size: 17px; }
+  body { @apply bg-bg font-sans text-base text-ink antialiased; }
+  :focus-visible { outline: 3px solid #17201c; outline-offset: 2px; border-radius: 6px; }
+  button:disabled { cursor: not-allowed; }
+}
+/* iOS zooms the page into any field under 16px when it is tapped: fields on touch screens stay at 16px or more */
+@media (pointer: coarse) {
+  input, select, textarea { font-size: max(16px, 1em) !important; }
+  /* iOS draws date fields its own way and ignores min-height: the same 44px row as the buttons beside them */
+  input[type="date"] { -webkit-appearance: none; appearance: none; height: 44px; line-height: 44px; }
+}
+/* the phone app (platform.appView): no grey flash on taps, no rubber-band of the whole page, no text-selection
+ * callouts on the controls; the conversation and the lists still scroll inside their own panes */
+.app-view { -webkit-tap-highlight-color: transparent; }
+.app-view body { overscroll-behavior: none; }
+.app-view nav, .app-view button, .app-view header { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.app-view input, .app-view select, .app-view textarea { font-size: max(16px, 1em) !important; }
+
+/* the map's filter dropdowns: drawn by the page, not the system, so they match the other filters' height and arrow */
+select.fa-select {
+  -webkit-appearance: none; appearance: none; padding-right: 1.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2317201c' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.6rem center;
+}
+
+.fa-marker {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
+  border-radius: 999px; background: #fff; color: #17201c; border: 2px solid #17201c;
+  font: 700 15px/1 'Atkinson Hyperlegible', system-ui, sans-serif; box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+}
+.fa-marker.is-plan { background: #1e6a4c; border-color: #fff; color: #fff; }
+.fa-marker.is-selected { background: #17201c; border-color: #fff; color: #fff; font-size: 17px; }
+.leaflet-div-icon.fa-icon { background: none; border: 0; }
+@media print {
+  .no-print, .leaflet-container { display: none !important; }
+  html, body { background: #fff !important; }
+  .print-card { border-color: #000 !important; break-inside: avoid; }
+  #root, #root * { height: auto !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; }
+}

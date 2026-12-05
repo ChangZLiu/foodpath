@@ -1,0 +1,25 @@
+{
+ "generator": "evaluation/personas/generate_cases.py",
+ "seed": 2,
+ "profiles": 48,
+ "cases": 213,
+ "by_origin_type": {
+  "new_pantry": 94,
+  "covered": 73,
+  "sparse": 46
+ },
+ "week": [
+  "2026-12-07",
+  "2026-12-12"
+ ],
+ "sites_version": "in211-in-20261127-geo",
+ "pools": {
+  "new_pantry_anchors": 109,
+  "covered_anchors": 181,
+  "sparse_zips": 317
+ },
+ "fixed": {
+  "time_of_day": "any time on the case's date",
+  "max_minutes": 40
+ }
+}

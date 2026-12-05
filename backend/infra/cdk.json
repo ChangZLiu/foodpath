@@ -1,0 +1,43 @@
+{
+  "app": "../../.venv312/bin/python app.py",
+  "watch": {
+    "include": [
+      "app.py",
+      "stacks/**"
+    ]
+  },
+  "context": {
+    "region": "us-east-1",
+    "prefix": "FoodPath",
+    "waf": false,
+    "wafTurnRatePer5Min": 300,
+    "dailyCap": 3000,
+    "spendEconomyUsdDay": 7.0,
+    "spendPauseUsdDay": 10.0,
+    "reservedConcurrency": 0,
+    "monthlyBudgetUsd": 75,
+    "alertEmail": "",
+    "seedDemoSites": false,
+    "destroyDataOnDelete": false,
+    "frontendDir": "../../frontend/dist",
+    "cms": true,
+    "cmsFrontendDir": "../../cms-frontend/dist",
+    "cmsModelId": "anthropic.claude-opus-5-5",
+    "cmsFallbackModelId": "anthropic.claude-opus-4-8",
+    "cmsPhotoRetentionDays": 30,
+    "@aws-cdk/core:defaultCrossStackReferences": "strong",
+    "userStore": "dynamodb",
+    "auroraMaxAcu": 2,
+    "auroraAutoPauseMinutes": 120,
+    "requireSignIn": false,
+    "nutritionQa": true,
+    "selfSignUp": true,
+    "llmBackend": "openrouter",
+    "travel": "google",
+    "modelId": "qwen/qwen3-32b",
+    "priceInPerM": 0.14,
+    "priceOutPerM": 0.57,
+    "vision": "openrouter",
+    "visionModelId": "anthropic/claude-haiku-5.5"
+  }
+}

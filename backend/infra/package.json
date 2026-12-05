@@ -1,0 +1,16 @@
+{
+  "name": "foodpath-infra",
+  "private": true,
+  "description": "CDK CLI for the FoodPath stacks (the app itself is Python: app.py)",
+  "scripts": {
+    "synth": "cdk synth",
+    "diff": "cdk diff --all",
+    "deploy": "scripts/deploy.sh"
+  },
+  "devDependencies": {
+    "aws-cdk": "2.1147.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
